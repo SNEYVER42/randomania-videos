@@ -917,5 +917,68 @@
   "gen": "bricks",
   "file": "videos/088_bricks.mp4",
   "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "KURT",
+  "caption": "7 bilye, tek parkur, tek kazanan 🏁\nBilyeni şimdi seç 🏁 Değiştirmek yasak!",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 446136,
+  "gen": "race",
+  "file": "videos/089_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "BÜYÜCÜ",
+  "caption": "5 savaşçı, tek arena, tek kazanan ⚔️\nTek kazanan çıkacak ⚔️ Senin favorin kim?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 516349,
+  "gen": "survival",
+  "file": "videos/090_survival.mp4",
+  "posted": false
+ },
+ {
+  "kind": "battle",
+  "title": "GEZEGEN SAVAŞI",
+  "winner": "MARS",
+  "caption": "GEZEGEN SAVAŞI ⚔️ 4 takım, tek kazanan!\nYıldızı kapan büyüyor ⭐ Senin takımın şanslı mı?",
+  "tags": "#renksavaşı #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 656733,
+  "gen": "battle",
+  "file": "videos/091_battle.mp4",
+  "posted": false
+ },
+ {
+  "kind": "trail",
+  "title": "İP SANATI",
+  "caption": "Top her çarptığı yere bir ip bağlıyor 🧵\nBu desen nasıl bitecek? Yorumla 👇",
+  "tags": "#stringart #oddlysatisfying #sanat #simülasyon #keşfet #reels",
+  "seed": 784593,
+  "gen": "grow",
+  "file": "videos/092_grow.mp4",
+  "posted": false
+ },
+ {
+  "kind": "bricks",
+  "title": "TUĞLA KIRICI",
+  "caption": "30 tuğla, 40 saniye ⏱️\n+2 halkaları yakalayınca işler hızlanıyor 🚀",
+  "tags": "#tuğlakırıcı #oddlysatisfying #oyun #simülasyon #keşfet #reels",
+  "seed": 81596,
+  "gen": "bricks",
+  "file": "videos/093_bricks.mp4",
+  "posted": false
+ },
+ {
+  "kind": "split",
+  "title": "BÖLÜNEN TOPLAR",
+  "caption": "Kaçan her top ikiye bölünüyor 🤯\nKaos sayacı çalışıyor 📈 Bir sayı tahmin et 👇",
+  "tags": "#simülasyon #fizik #satisfying #kaos #keşfet #reels",
+  "seed": 483131,
+  "gen": "escape",
+  "file": "videos/094_escape.mp4",
+  "posted": false
  }
 ]
