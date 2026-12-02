@@ -62,5 +62,70 @@
   "gen": "battle",
   "file": "videos/006_battle.mp4",
   "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "ATEŞ",
+  "caption": "6 savaşçı, tek arena, tek kazanan ⚔️\nSavaşçını seç, yoruma yaz 👇 Son kalan kim olacak?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 372771,
+  "gen": "survival",
+  "file": "videos/007_survival.mp4",
+  "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "ROKET",
+  "caption": "6 bilye, tek parkur, tek kazanan 🏁\nBilyeni seç, yoruma yaz 👇 Sonuna kadar izle!",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 204081,
+  "gen": "race",
+  "file": "videos/008_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "battle",
+  "title": "TATLI SAVAŞI",
+  "winner": "LAVANTA",
+  "caption": "TATLI SAVAŞI ⚔️ 4 takım, tek kazanan!\nTakımını seç, yoruma yaz 👇 Sonuna kadar izle, tahminin tutacak mı?",
+  "tags": "#renksavaşı #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 627096,
+  "gen": "battle",
+  "file": "videos/009_battle.mp4",
+  "posted": false
+ },
+ {
+  "kind": "rings",
+  "title": "HALKA KAÇIŞI",
+  "caption": "7 dönen halka, tek top 🌀\nSence kaç saniyede kaçar? Tahminini yaz 👇",
+  "tags": "#simülasyon #fizik #satisfying #oddlysatisfying #keşfet #reels",
+  "seed": 777863,
+  "gen": "escape",
+  "file": "videos/010_escape.mp4",
+  "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "ROKET",
+  "caption": "8 bilye, tek parkur, tek kazanan 🏁\nBilyeni seç, yoruma yaz 👇 Sonuna kadar izle!",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 156480,
+  "gen": "race",
+  "file": "videos/011_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "TOPRAK",
+  "caption": "7 savaşçı, tek arena, tek kazanan ⚔️\nSavaşçını seç, yoruma yaz 👇 Son kalan kim olacak?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 211009,
+  "gen": "survival",
+  "file": "videos/012_survival.mp4",
+  "posted": false
  }
 ]
