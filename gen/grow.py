@@ -15,7 +15,7 @@ def make(seed, out):
     ink = (25, 25, 30) if light else (240, 240, 245)
     G = rnd.uniform(700, 1100)
     ball = dict(x=CX + rnd.uniform(-80, 80), y=CY - 150, vx=rnd.uniform(-260, 260), vy=0, r=rnd.choice([8, 10, 12]))
-    growk = rnd.uniform(1.04, 1.08) if mode == "grow" else 1.0
+    growk = rnd.uniform(1.03, 1.06) if mode == "grow" else 1.0
     if shape == "hex":
         poly = [(CX + R * math.cos(i * math.pi / 3), CY + R * math.sin(i * math.pi / 3)) for i in range(6)]
     elif shape == "square":

@@ -4,7 +4,7 @@ from common import *
 NAMES = [["ATEŞ", "BUZ", "ŞİMŞEK", "ZEHİR", "GÖLGE", "ALTIN", "OKYANUS", "LAV"],
          ["KAPLAN", "PENGUEN", "KARTAL", "FLAMİNGO", "KURT", "PANDA", "TİLKİ", "BAYKUŞ"],
          ["ROKET", "KOMETA", "NEBULA", "AY", "YILDIZ", "ATOM", "LAZER", "TURBO"]]
-COLS = [(255, 90, 40), (120, 210, 255), (255, 230, 60), (140, 255, 90), (170, 110, 255), (255, 200, 80), (40, 120, 255), (255, 60, 120)]
+COLS = [(255, 90, 40), (120, 210, 255), (255, 230, 60), (140, 255, 90), (170, 110, 255), (255, 255, 255), (40, 90, 255), (255, 60, 160)]
 X0, X1 = 50, 670
 
 def build(rnd, L):
