@@ -545,5 +545,67 @@
   "gen": "escape",
   "file": "videos/052_escape.mp4",
   "posted": false
+ },
+ {
+  "kind": "territory",
+  "title": "BÖLGE SAVAŞI",
+  "caption": "ATEŞ vs BUZ 🟥🟦\nBölgeni seç, sonuna kadar izle ⏱️",
+  "tags": "#bölgesavaşı #simülasyon #oddlysatisfying #kimkazanır #keşfet #reels",
+  "seed": 697044,
+  "gen": "territory",
+  "file": "videos/053_territory.mp4",
+  "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "KAPLAN",
+  "caption": "8 bilye, tek parkur, tek kazanan 🏁\nBilyeni şimdi seç 🏁 Değiştirmek yasak!",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 995562,
+  "gen": "race",
+  "file": "videos/054_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "grow",
+  "title": "BÜYÜYEN TOP",
+  "caption": "Her zıplamada biraz daha büyüyor 🎵\nSesi aç 🔊 Her zıplama yeni bir nota",
+  "tags": "#oddlysatisfying #fizik #müzik #simülasyon #keşfet #reels",
+  "seed": 353766,
+  "gen": "grow",
+  "file": "videos/055_grow.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "TİMSAH",
+  "caption": "6 savaşçı, tek arena, tek kazanan ⚔️\nTek kazanan çıkacak ⚔️ Senin favorin kim?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 951693,
+  "gen": "survival",
+  "file": "videos/056_survival.mp4",
+  "posted": false
+ },
+ {
+  "kind": "territory",
+  "title": "BÖLGE SAVAŞI",
+  "caption": "YEŞİL vs MOR 🟥🟦\nToplar rakip bölgeyi boyuyor 🟥🟦 Süre bitince kim önde?",
+  "tags": "#bölgesavaşı #simülasyon #oddlysatisfying #kimkazanır #keşfet #reels",
+  "seed": 901812,
+  "gen": "territory",
+  "file": "videos/057_territory.mp4",
+  "posted": false
+ },
+ {
+  "kind": "trail",
+  "title": "İP SANATI",
+  "caption": "Top her çarptığı yere bir ip bağlıyor 🧵\nRastgele zıplamalardan çıkan sanat 🎨 Ne görüyorsun?",
+  "tags": "#stringart #oddlysatisfying #sanat #simülasyon #keşfet #reels",
+  "seed": 596403,
+  "gen": "grow",
+  "file": "videos/058_grow.mp4",
+  "posted": false
  }
 ]
