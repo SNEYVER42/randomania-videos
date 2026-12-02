@@ -980,5 +980,67 @@
   "gen": "escape",
   "file": "videos/094_escape.mp4",
   "posted": false
+ },
+ {
+  "kind": "territory",
+  "title": "BÖLGE SAVAŞI",
+  "caption": "ALTIN vs GÜMÜŞ 🟥🟦\nBölgeni seç, sonuna kadar izle ⏱️",
+  "tags": "#bölgesavaşı #simülasyon #oddlysatisfying #kimkazanır #keşfet #reels",
+  "seed": 671599,
+  "gen": "territory",
+  "file": "videos/095_territory.mp4",
+  "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "ATEŞ",
+  "caption": "5 bilye, tek parkur, tek kazanan 🏁\nFotofiniş olabilir 📸 Tahminini yaz",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 82022,
+  "gen": "race",
+  "file": "videos/096_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "grow",
+  "title": "BÜYÜYEN TOP",
+  "caption": "Her zıplamada biraz daha büyüyor 🎵\nSonunu tahmin et: kaç zıplama? 👇",
+  "tags": "#oddlysatisfying #fizik #müzik #simülasyon #keşfet #reels",
+  "seed": 78880,
+  "gen": "grow",
+  "file": "videos/097_grow.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "ŞÖVALYE",
+  "caption": "8 savaşçı, tek arena, tek kazanan ⚔️\nBüyük olan mı güçlü, hızlı olan mı? 🤔",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 715445,
+  "gen": "survival",
+  "file": "videos/098_survival.mp4",
+  "posted": false
+ },
+ {
+  "kind": "territory",
+  "title": "BÖLGE SAVAŞI",
+  "caption": "KIRMIZI vs MAVİ vs YEŞİL vs SARI 🟥🟦\nBölgeni seç, sonuna kadar izle ⏱️",
+  "tags": "#bölgesavaşı #simülasyon #oddlysatisfying #kimkazanır #keşfet #reels",
+  "seed": 731656,
+  "gen": "territory",
+  "file": "videos/099_territory.mp4",
+  "posted": false
+ },
+ {
+  "kind": "trail",
+  "title": "İP SANATI",
+  "caption": "Top her çarptığı yere bir ip bağlıyor 🧵\nBu desen nasıl bitecek? Yorumla 👇",
+  "tags": "#stringart #oddlysatisfying #sanat #simülasyon #keşfet #reels",
+  "seed": 847491,
+  "gen": "grow",
+  "file": "videos/100_grow.mp4",
+  "posted": false
  }
 ]
