@@ -6,14 +6,23 @@ from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAN = os.path.join(ROOT, "videos.json")
-ORDER = ["battle", "escape", "race", "survival", "escape", "battle", "survival", "race"]
+ORDER = ["territory", "battle", "grow", "escape", "bricks", "race", "survival", "grow", "territory", "escape", "bricks", "battle", "race", "grow", "survival", "escape"]
 
 def load():
     return json.load(open(MAN)) if os.path.exists(MAN) else []
 
+FONTS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf",
+         "/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf", "/usr/share/fonts/truetype/google-fonts/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+         "/usr/share/fonts/truetype/google-fonts/ofl/comicrelief/ComicRelief-Bold.ttf"]
+
 def job(args):
     kind, seed, path = args
+    import common
+    fonts = [f for f in FONTS if os.path.exists(f)]
+    common.FB = random.Random(seed).choice(fonts); common._fc.clear()
     m = importlib.import_module(kind).make(seed, path)
+    import captions
+    m["caption"] = captions.pick(m.get("kind", kind), seed, m["caption"])
     m["seed"] = seed; m["gen"] = kind; m["file"] = "videos/" + os.path.basename(path)
     return m
 

@@ -191,5 +191,110 @@
   "gen": "escape",
   "file": "videos/018_escape.mp4",
   "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "ŞİMŞEK",
+  "caption": "5 bilye, tek parkur, tek kazanan 🏁\nBilyeni seç, yoruma yaz 👇 Sonuna kadar izle!",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 189082,
+  "gen": "race",
+  "file": "videos/019_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "AKREP",
+  "caption": "8 savaşçı, tek arena, tek kazanan ⚔️\nSavaşçını seç, yoruma yaz 👇 Son kalan kim olacak?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 8494,
+  "gen": "survival",
+  "file": "videos/020_survival.mp4",
+  "posted": false
+ },
+ {
+  "kind": "rings",
+  "title": "HALKA KAÇIŞI",
+  "caption": "7 dönen halka, tek top 🌀\nSence kaç saniyede kaçar? Tahminini yaz 👇",
+  "tags": "#simülasyon #fizik #satisfying #oddlysatisfying #keşfet #reels",
+  "seed": 840842,
+  "gen": "escape",
+  "file": "videos/021_escape.mp4",
+  "posted": false
+ },
+ {
+  "kind": "battle",
+  "title": "TATLI SAVAŞI",
+  "winner": "LAVANTA",
+  "caption": "TATLI SAVAŞI ⚔️ 4 takım, tek kazanan!\nTakımını seç, yoruma yaz 👇 Sonuna kadar izle, tahminin tutacak mı?",
+  "tags": "#renksavaşı #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 577016,
+  "gen": "battle",
+  "file": "videos/022_battle.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "IŞIK",
+  "caption": "8 savaşçı, tek arena, tek kazanan ⚔️\nTek kazanan çıkacak ⚔️ Senin favorin kim?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 820541,
+  "gen": "survival",
+  "file": "videos/023_survival.mp4",
+  "posted": false
+ },
+ {
+  "kind": "trail",
+  "title": "İP SANATI",
+  "caption": "Top her çarptığı yere bir ip bağlıyor 🧵\nRastgele zıplamalardan çıkan sanat 🎨 Ne görüyorsun?",
+  "tags": "#stringart #oddlysatisfying #sanat #simülasyon #keşfet #reels",
+  "seed": 617348,
+  "gen": "grow",
+  "file": "videos/024_grow.mp4",
+  "posted": false
+ },
+ {
+  "kind": "territory",
+  "title": "BÖLGE SAVAŞI",
+  "caption": "GÜNDÜZ vs GECE 🟥🟦\nToplar rakip bölgeyi boyuyor 🟥🟦 Süre bitince kim önde?",
+  "tags": "#bölgesavaşı #simülasyon #oddlysatisfying #kimkazanır #keşfet #reels",
+  "seed": 915063,
+  "gen": "territory",
+  "file": "videos/025_territory.mp4",
+  "posted": false
+ },
+ {
+  "kind": "split",
+  "title": "BÖLÜNEN TOPLAR",
+  "caption": "Kaçan her top ikiye bölünüyor 🤯\nKaçan her top ikiye bölünüyor 🤯 Sonunda kaç top kalır?",
+  "tags": "#simülasyon #fizik #satisfying #kaos #keşfet #reels",
+  "seed": 761247,
+  "gen": "escape",
+  "file": "videos/026_escape.mp4",
+  "posted": false
+ },
+ {
+  "kind": "bricks",
+  "title": "TUĞLA KIRICI",
+  "caption": "30 tuğla, 45 saniye ⏱️\nSüre yetecek mi? ⏱️ Tahminin?",
+  "tags": "#tuğlakırıcı #oddlysatisfying #oyun #simülasyon #keşfet #reels",
+  "seed": 434373,
+  "gen": "bricks",
+  "file": "videos/027_bricks.mp4",
+  "posted": false
+ },
+ {
+  "kind": "battle",
+  "title": "MEYVE SAVAŞI",
+  "winner": "ERİK",
+  "caption": "MEYVE SAVAŞI ⚔️ 3 takım, tek kazanan!\nYıldızı kapan büyüyor ⭐ Senin takımın şanslı mı?",
+  "tags": "#renksavaşı #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 568912,
+  "gen": "battle",
+  "file": "videos/028_battle.mp4",
+  "posted": false
  }
 ]

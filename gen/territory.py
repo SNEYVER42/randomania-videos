@@ -30,8 +30,16 @@ def make(seed, out):
     wr = Writer(out); au = Audio(dur + 5); SUB = 4; dt = 1 / FPS / SUB
     hist = []; conf = confetti(rnd, [c for _, c in teams]); bg = (8, 8, 12)
     tfont = F(30)
+    boost_t = dur * rnd.uniform(.45, .6); boost_team = None
     for fr in range(int((dur + 4) * FPS)):
         t = fr / FPS
+        if boost_team is None and t >= boost_t:
+            cnt0 = [sum(row.count(q) for row in grid) for q in range(k)]
+            boost_team = min(range(k), key=lambda q: cnt0[q])
+            src = next(b for b in balls if b["t"] == boost_team)
+            for q in range(2):
+                a = rnd.uniform(0, 6.28); balls.append(dict(x=src["x"], y=src["y"], vx=420 * math.cos(a), vy=420 * math.sin(a), t=boost_team))
+            au.chord(t, 523)
         if t < dur:
             for s in range(SUB):
                 for b in balls:
@@ -68,6 +76,7 @@ def make(seed, out):
         rem = max(0, dur - t)
         ctext(d, 260, f"{rem:04.1f}", F(48), (255, 255, 255) if rem > 5 else (255, 80, 80))
         if t < 3.5: ctext(d, 150, hook, F(54), (255, 255, 255))
+        elif boost_team is not None and 0 <= t - boost_t < 2: ctext(d, 150, f"{teams[boost_team][0]} +2 TOP!", F(54), teams[boost_team][1])
         elif rem <= 5 and rem > 0: ctext(d, 150, "SON 5 SANİYE!", F(50), (255, 80, 80))
         watermark(d)
         if t >= dur:

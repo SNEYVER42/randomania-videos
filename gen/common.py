@@ -19,6 +19,8 @@ BGS = [(6, 6, 14), (10, 4, 18), (2, 10, 16), (14, 8, 4), (4, 4, 4)]
 
 def ctext(d, y, s, fnt, fill, x=None):
     tw = d.textlength(s, font=fnt)
+    if x is None and tw > W - 40:
+        fnt = F(fnt.size * (W - 40) / tw); tw = d.textlength(s, font=fnt)
     d.text(((W - tw) / 2 if x is None else x - tw / 2, y), s, font=fnt, fill=fill)
 
 def glow_add(img, glow, r=12):
