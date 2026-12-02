@@ -670,5 +670,67 @@
   "gen": "grow",
   "file": "videos/064_grow.mp4",
   "posted": false
+ },
+ {
+  "kind": "bricks",
+  "title": "TUĞLA KIRICI",
+  "caption": "32 tuğla, 50 saniye ⏱️\nSüre yetecek mi? ⏱️ Tahminin?",
+  "tags": "#tuğlakırıcı #oddlysatisfying #oyun #simülasyon #keşfet #reels",
+  "seed": 255057,
+  "gen": "bricks",
+  "file": "videos/065_bricks.mp4",
+  "posted": false
+ },
+ {
+  "kind": "rings",
+  "title": "HALKA KAÇIŞI",
+  "caption": "6 dönen halka, tek top 🌀\nTek top, dönen halkalar 🌀 Kaç saniyede kaçar?",
+  "tags": "#simülasyon #fizik #satisfying #oddlysatisfying #keşfet #reels",
+  "seed": 97058,
+  "gen": "escape",
+  "file": "videos/066_escape.mp4",
+  "posted": false
+ },
+ {
+  "kind": "territory",
+  "title": "BÖLGE SAVAŞI",
+  "caption": "YEŞİL vs MOR 🟥🟦\nYarıda gelen sürpriz her şeyi değiştirebilir 👀",
+  "tags": "#bölgesavaşı #simülasyon #oddlysatisfying #kimkazanır #keşfet #reels",
+  "seed": 69329,
+  "gen": "territory",
+  "file": "videos/067_territory.mp4",
+  "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "AY",
+  "caption": "5 bilye, tek parkur, tek kazanan 🏁\nÖndeki her zaman kazanmaz 👀 Kim birinci?",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 336597,
+  "gen": "race",
+  "file": "videos/068_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "trail",
+  "title": "İP SANATI",
+  "caption": "Top her çarptığı yere bir ip bağlıyor 🧵\nHer çarpma yeni bir ip 🧵 Sonunda neye benzeyecek?",
+  "tags": "#stringart #oddlysatisfying #sanat #simülasyon #keşfet #reels",
+  "seed": 868353,
+  "gen": "grow",
+  "file": "videos/069_grow.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "KURT",
+  "caption": "5 savaşçı, tek arena, tek kazanan ⚔️\nTek kazanan çıkacak ⚔️ Senin favorin kim?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 893280,
+  "gen": "survival",
+  "file": "videos/070_survival.mp4",
+  "posted": false
  }
 ]
