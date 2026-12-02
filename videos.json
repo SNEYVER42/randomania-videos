@@ -1,0 +1,66 @@
+[
+ {
+  "kind": "battle",
+  "title": "GEZEGEN SAVAŞI",
+  "winner": "JÜPİTER",
+  "caption": "GEZEGEN SAVAŞI ⚔️ 4 takım, tek kazanan!\nTakımını seç, yoruma yaz 👇 Sonuna kadar izle, tahminin tutacak mı?",
+  "tags": "#renksavaşı #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 952433,
+  "gen": "battle",
+  "file": "videos/001_battle.mp4",
+  "posted": false
+ },
+ {
+  "kind": "split",
+  "title": "BÖLÜNEN TOPLAR",
+  "caption": "Kaçan her top ikiye bölünüyor 🤯\nSonunda içeride kaç top kalır? Tahminini yaz 👇",
+  "tags": "#simülasyon #fizik #satisfying #kaos #keşfet #reels",
+  "seed": 31211,
+  "gen": "escape",
+  "file": "videos/002_escape.mp4",
+  "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "PENGUEN",
+  "caption": "8 bilye, tek parkur, tek kazanan 🏁\nBilyeni seç, yoruma yaz 👇 Sonuna kadar izle!",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 22313,
+  "gen": "race",
+  "file": "videos/003_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "GORİL",
+  "caption": "5 savaşçı, tek arena, tek kazanan ⚔️\nSavaşçını seç, yoruma yaz 👇 Son kalan kim olacak?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 679744,
+  "gen": "survival",
+  "file": "videos/004_survival.mp4",
+  "posted": false
+ },
+ {
+  "kind": "rings",
+  "title": "HALKA KAÇIŞI",
+  "caption": "9 dönen halka, tek top 🌀\nSence kaç saniyede kaçar? Tahminini yaz 👇",
+  "tags": "#simülasyon #fizik #satisfying #oddlysatisfying #keşfet #reels",
+  "seed": 388152,
+  "gen": "escape",
+  "file": "videos/005_escape.mp4",
+  "posted": false
+ },
+ {
+  "kind": "battle",
+  "title": "RENK SAVAŞI",
+  "winner": "TURUNCU",
+  "caption": "RENK SAVAŞI ⚔️ 5 takım, tek kazanan!\nTakımını seç, yoruma yaz 👇 Sonuna kadar izle, tahminin tutacak mı?",
+  "tags": "#renksavaşı #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 385879,
+  "gen": "battle",
+  "file": "videos/006_battle.mp4",
+  "posted": false
+ }
+]
