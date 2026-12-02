@@ -1352,5 +1352,68 @@
   "gen": "bricks",
   "file": "videos/130_bricks.mp4",
   "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "YILDIZ",
+  "caption": "5 bilye, tek parkur, tek kazanan 🏁\nBilyeni şimdi seç 🏁 Değiştirmek yasak!",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 288931,
+  "gen": "race",
+  "file": "videos/131_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "ZEHİR",
+  "caption": "8 savaşçı, tek arena, tek kazanan ⚔️\nTek kazanan çıkacak ⚔️ Senin favorin kim?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 503541,
+  "gen": "survival",
+  "file": "videos/132_survival.mp4",
+  "posted": false
+ },
+ {
+  "kind": "battle",
+  "title": "MEYVE SAVAŞI",
+  "winner": "ÜZÜM",
+  "caption": "MEYVE SAVAŞI ⚔️ 5 takım, tek kazanan!\nSadece bir renk kalacak. Seninki hangisi? 👇",
+  "tags": "#renksavaşı #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 556063,
+  "gen": "battle",
+  "file": "videos/133_battle.mp4",
+  "posted": false
+ },
+ {
+  "kind": "grow",
+  "title": "BÜYÜYEN TOP",
+  "caption": "Her zıplamada biraz daha büyüyor 🎵\nSesi aç 🔊 Her zıplama yeni bir nota",
+  "tags": "#oddlysatisfying #fizik #müzik #simülasyon #keşfet #reels",
+  "seed": 324192,
+  "gen": "grow",
+  "file": "videos/134_grow.mp4",
+  "posted": false
+ },
+ {
+  "kind": "bricks",
+  "title": "TUĞLA KIRICI",
+  "caption": "40 tuğla, 50 saniye ⏱️\nSüre yetecek mi? ⏱️ Tahminin?",
+  "tags": "#tuğlakırıcı #oddlysatisfying #oyun #simülasyon #keşfet #reels",
+  "seed": 75572,
+  "gen": "bricks",
+  "file": "videos/135_bricks.mp4",
+  "posted": false
+ },
+ {
+  "kind": "rings",
+  "title": "HALKA KAÇIŞI",
+  "caption": "8 dönen halka, tek top 🌀\nBoşluğu yakalamak göründüğü kadar kolay değil 😮‍💨 Tahminin?",
+  "tags": "#simülasyon #fizik #satisfying #oddlysatisfying #keşfet #reels",
+  "seed": 25434,
+  "gen": "escape",
+  "file": "videos/136_escape.mp4",
+  "posted": false
  }
 ]
