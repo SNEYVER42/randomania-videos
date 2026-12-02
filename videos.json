@@ -732,5 +732,67 @@
   "gen": "survival",
   "file": "videos/070_survival.mp4",
   "posted": false
+ },
+ {
+  "kind": "territory",
+  "title": "BÖLGE SAVAŞI",
+  "caption": "GÜNDÜZ vs GECE 🟥🟦\nYarıda gelen sürpriz her şeyi değiştirebilir 👀",
+  "tags": "#bölgesavaşı #simülasyon #oddlysatisfying #kimkazanır #keşfet #reels",
+  "seed": 963412,
+  "gen": "territory",
+  "file": "videos/071_territory.mp4",
+  "posted": false
+ },
+ {
+  "kind": "grow",
+  "title": "BÜYÜYEN TOP",
+  "caption": "Her zıplamada biraz daha büyüyor 🎵\nSonunu tahmin et: kaç zıplama? 👇",
+  "tags": "#oddlysatisfying #fizik #müzik #simülasyon #keşfet #reels",
+  "seed": 522970,
+  "gen": "grow",
+  "file": "videos/072_grow.mp4",
+  "posted": false
+ },
+ {
+  "kind": "split",
+  "title": "BÖLÜNEN TOPLAR",
+  "caption": "Kaçan her top ikiye bölünüyor 🤯\nKaos sayacı çalışıyor 📈 Bir sayı tahmin et 👇",
+  "tags": "#simülasyon #fizik #satisfying #kaos #keşfet #reels",
+  "seed": 198625,
+  "gen": "escape",
+  "file": "videos/073_escape.mp4",
+  "posted": false
+ },
+ {
+  "kind": "bricks",
+  "title": "TUĞLA KIRICI",
+  "caption": "40 tuğla, 50 saniye ⏱️\nSüre yetecek mi? ⏱️ Tahminin?",
+  "tags": "#tuğlakırıcı #oddlysatisfying #oyun #simülasyon #keşfet #reels",
+  "seed": 388594,
+  "gen": "bricks",
+  "file": "videos/074_bricks.mp4",
+  "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "ATOM",
+  "caption": "5 bilye, tek parkur, tek kazanan 🏁\nFotofiniş olabilir 📸 Tahminini yaz",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 885570,
+  "gen": "race",
+  "file": "videos/075_race.mp4",
+  "posted": false
+ },
+ {
+  "kind": "survival",
+  "title": "SON KALAN",
+  "winner": "RÜZGAR",
+  "caption": "7 savaşçı, tek arena, tek kazanan ⚔️\nToplardaki sayılar can ❤️ Kim son kalır?",
+  "tags": "#sonkalan #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 802301,
+  "gen": "survival",
+  "file": "videos/076_survival.mp4",
+  "posted": false
  }
 ]
