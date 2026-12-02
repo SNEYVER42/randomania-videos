@@ -794,5 +794,67 @@
   "gen": "survival",
   "file": "videos/076_survival.mp4",
   "posted": false
+ },
+ {
+  "kind": "battle",
+  "title": "HAYVAN SAVAŞI",
+  "winner": "AHTAPOT",
+  "caption": "HAYVAN SAVAŞI ⚔️ 5 takım, tek kazanan!\nTakımını şimdi seç, sonra izle. Değiştirmek yok 😏",
+  "tags": "#renksavaşı #simülasyon #kimkazanır #satisfying #keşfet #reels",
+  "seed": 585552,
+  "gen": "battle",
+  "file": "videos/077_battle.mp4",
+  "posted": false
+ },
+ {
+  "kind": "grow",
+  "title": "BÜYÜYEN TOP",
+  "caption": "Her zıplamada biraz daha büyüyor 🎵\nSesi aç 🔊 Her zıplama yeni bir nota",
+  "tags": "#oddlysatisfying #fizik #müzik #simülasyon #keşfet #reels",
+  "seed": 881964,
+  "gen": "grow",
+  "file": "videos/078_grow.mp4",
+  "posted": false
+ },
+ {
+  "kind": "bricks",
+  "title": "TUĞLA KIRICI",
+  "caption": "52 tuğla, 45 saniye ⏱️\nSüre yetecek mi? ⏱️ Tahminin?",
+  "tags": "#tuğlakırıcı #oddlysatisfying #oyun #simülasyon #keşfet #reels",
+  "seed": 547691,
+  "gen": "bricks",
+  "file": "videos/079_bricks.mp4",
+  "posted": false
+ },
+ {
+  "kind": "rings",
+  "title": "HALKA KAÇIŞI",
+  "caption": "7 dönen halka, tek top 🌀\nHer halka kırılınca bir adım daha yakın 🔓 Başarabilecek mi?",
+  "tags": "#simülasyon #fizik #satisfying #oddlysatisfying #keşfet #reels",
+  "seed": 975761,
+  "gen": "escape",
+  "file": "videos/080_escape.mp4",
+  "posted": false
+ },
+ {
+  "kind": "territory",
+  "title": "BÖLGE SAVAŞI",
+  "caption": "ALTIN vs GÜMÜŞ 🟥🟦\nToplar rakip bölgeyi boyuyor 🟥🟦 Süre bitince kim önde?",
+  "tags": "#bölgesavaşı #simülasyon #oddlysatisfying #kimkazanır #keşfet #reels",
+  "seed": 262427,
+  "gen": "territory",
+  "file": "videos/081_territory.mp4",
+  "posted": false
+ },
+ {
+  "kind": "race",
+  "title": "BİLYE YARIŞI",
+  "winner": "ATEŞ",
+  "caption": "5 bilye, tek parkur, tek kazanan 🏁\nÖndeki her zaman kazanmaz 👀 Kim birinci?",
+  "tags": "#bilyeyarışı #marblerace #simülasyon #satisfying #keşfet #reels",
+  "seed": 167400,
+  "gen": "race",
+  "file": "videos/082_race.mp4",
+  "posted": false
  }
 ]
