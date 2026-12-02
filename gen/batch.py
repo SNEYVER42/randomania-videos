@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAN = os.path.join(ROOT, "videos.json")
-ORDER = ["territory", "battle", "grow", "escape", "bricks", "race", "survival", "grow", "territory", "escape", "bricks", "battle", "race", "grow", "survival", "escape"]
+ORDER = ["territory", "grow", "escape", "bricks", "race", "survival", "battle", "grow", "bricks", "escape", "territory", "race", "grow", "survival"]
 
 def load():
     return json.load(open(MAN)) if os.path.exists(MAN) else []

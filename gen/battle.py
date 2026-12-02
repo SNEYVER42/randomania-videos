@@ -81,7 +81,12 @@ def simulate(rnd, k, R0, conv, shape):
 
 def make(seed, out):
     rnd0 = random.Random(seed)
-    theme, names, pal = rnd0.choice(THEMES)
+    try:
+        import json, os
+        used = [m["title"] for m in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "videos.json")))]
+    except Exception: used = []
+    least = min(used.count(f"{t[0]} SAVAŞI") for t in THEMES)
+    theme, names, pal = rnd0.choice([t for t in THEMES if used.count(f"{t[0]} SAVAŞI") == least])
     k = rnd0.choice([3, 4, 4, 5])
     shape = rnd0.choice(["circle", "circle", "square"])
     idx = rnd0.sample(range(6), k)
