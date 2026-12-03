@@ -91,7 +91,7 @@ class Captions:
                 x = (W - tw) / 2
                 pop = ease((t - s0) / 0.12)
                 for i, w, wd in zip(grp, txt, widths):
-                    act = self.words[i][1] <= t < self.words[i][2] + 0.08
+                    act = self.words[i][1] - 0.03 <= t < self.words[i][2] + 0.03
                     col = self.hl if act else self.fg
                     dy = -6 if act else 0
                     d.text((x, self.y + dy + 20 * (1 - pop)), w, font=fnt, fill=col, stroke_width=7, stroke_fill=(10, 10, 14))
@@ -135,7 +135,10 @@ class Audio:
 def render(out, text, segname, scenes, bg_fn, dur_pad=1.6, cap_kw=None, overlay_fn=None, pad_base=110):
     """scenes: cümle sayısı kadar draw fonksiyonu: fn(img, d, ts, sd, t). bg_fn(t) -> Image"""
     dur, sil = load_segs("/home/claude/nar/segs.txt", segname)
-    words = word_times(text, dur, sil, lead=0.15)
+    WJ = json.load(open("/home/claude/nar/words.json")) if os.path.exists("/home/claude/nar/words.json") else {}
+    key = segname[2:]
+    if key in WJ: words = [(w, s + 0.15, e + 0.15) for w, s, e in WJ[key]]
+    else: words = word_times(text, dur, sil, lead=0.15)
     st = sentences(words)
     starts = [words[i][1] for i in st]
     assert len(starts) == len(scenes), (segname, len(starts), len(scenes))
