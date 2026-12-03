@@ -16,10 +16,11 @@
   "yt_title": "Bahçende altın bulsaydın ne olurdu? 💰 #shorts",
   "tt": "Bahçende bir küp altın buldun 💰 Sen olsan haber verir miydin, saklar mıydın? 👇 #define #altın #hazine #keşfet",
   "posted": {
-   "instagram": false,
-   "youtube": false,
-   "tiktok": false
-  }
+   "instagram": true,
+   "youtube": true,
+   "tiktok": true
+  },
+  "not": "elle paylasilacak (test)"
  },
  {
   "file": "final/v9_tarih_yeralti.mp4",
