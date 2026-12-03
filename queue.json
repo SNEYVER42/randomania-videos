@@ -39,10 +39,11 @@
   "yt_title": "Yerin 85 metre altında 20.000 kişilik şehir: Derinkuyu 🕯️ #shorts",
   "tt": "Yerin 85 metre altında 20.000 kişilik şehir 🕯️ Sen kaç gün dayanırdın? 👇 #derinkuyu #kapadokya #tarih #keşfet",
   "posted": {
-   "instagram": false,
-   "youtube": false,
-   "tiktok": false
-  }
+   "instagram": true,
+   "youtube": true,
+   "tiktok": true
+  },
+  "not": "yerine yumurta-kafa surumu paylasilacak"
  },
  {
   "file": "final/v9_gizem_ruya.mp4",
