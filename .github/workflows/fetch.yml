@@ -17,6 +17,7 @@ jobs:
               [ -z "$name" ] && continue
               [ -f "scenes/$name" ] && continue
               curl -sSL -A "Mozilla/5.0" -o "scenes/$name" "$url" || true
+              if head -c 8 "scenes/$name" | grep -q '^https'; then u2=$(cat "scenes/$name"); curl -sSL -A "Mozilla/5.0" -o "scenes/$name" "$u2" || true; fi
               file "scenes/$name"
             done < "$f"
           done
