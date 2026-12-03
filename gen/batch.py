@@ -41,8 +41,19 @@ def main():
     os.makedirs(os.path.join(ROOT, "videos"), exist_ok=True)
     nxt = len(man) + 1; rnd = random.Random(time.time())
     todo = []
+    wpath = os.path.join(ROOT, "weights.json")
+    weights = json.load(open(wpath)) if os.path.exists(wpath) else {}
+    pool = []
+    for k in set(ORDER):
+        if k.startswith("_"): continue
+        pool += [k] * max(1, int(round(weights.get(k, 1.0) * 4)))
+    last = None
     for q in range(count):
-        kind = ORDER[(len(man) + q) % len(ORDER)]
+        if weights:
+            kind = rnd.choice([k for k in pool if k != last] or pool)
+        else:
+            kind = ORDER[(len(man) + q) % len(ORDER)]
+        last = kind
         while True:
             seed = rnd.randint(1000, 999999)
             if (kind, seed) not in used: used.add((kind, seed)); break
