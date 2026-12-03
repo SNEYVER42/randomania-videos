@@ -99,10 +99,10 @@ class Captions:
                 return
 
 class Writer:
-    def __init__(self, path, crf="18"):
+    def __init__(self, path, crf="10"):
         self.path = path
         self.p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                                   "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", crf,
+                                   "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-tune", "animation", "-crf", crf, "-x264-params", "aq-mode=3",
                                    "-pix_fmt", "yuv420p", path + ".v.mp4"], stdin=subprocess.PIPE)
     def add(self, img): self.p.stdin.write(img.tobytes())
     def finish(self, audio):
@@ -158,3 +158,52 @@ def render(out, text, segname, scenes, bg_fn, dur_pad=1.6, cap_kw=None, overlay_
         wr.add(img)
     wr.finish(au.a)
     return dict(words=words, starts=starts, total=total)
+
+# ---------- 2x süper örnekleme (kenar yumuşatma) ----------
+SS = 2
+_orig_new = Image.new
+def _new(mode, size, *a, **k):
+    if tuple(size) == (W, H): size = (W * SS, H * SS)
+    return _orig_new(mode, size, *a, **k)
+Image.new = _new
+_orig_draw = ImageDraw.Draw
+_fcache = {}
+def _sf(font, s):
+    key = (font.path, font.size * s)
+    if key not in _fcache: _fcache[key] = ImageFont.truetype(font.path, int(font.size * s))
+    return _fcache[key]
+def _sc(v, s):
+    if isinstance(v, (int, float)): return v * s
+    if isinstance(v, (list, tuple)): return type(v)(_sc(x, s) for x in v) if not isinstance(v, tuple) else tuple(_sc(x, s) for x in v)
+    return v
+class SSDraw:
+    def __init__(self, img):
+        self.d = _orig_draw(img); self.s = img.width / W
+    def _k(self, k):
+        s = self.s
+        for key in ("width", "radius", "stroke_width"):
+            if key in k and k[key]: k[key] = int(round(k[key] * s))
+        if "font" in k and k["font"] is not None: k["font"] = _sf(k["font"], s)
+        return k
+    def text(self, xy, txt, **k): return self.d.text(_sc(xy, self.s), txt, **self._k(k))
+    def textlength(self, txt, font=None, **k): return self.d.textlength(txt, font=_sf(font, self.s)) / self.s
+    def line(self, xy, **k): return self.d.line(_sc(list(xy), self.s), **self._k(k))
+    def polygon(self, xy, **k): return self.d.polygon(_sc(list(xy), self.s), **self._k(k))
+    def ellipse(self, xy, **k): return self.d.ellipse(_sc(xy, self.s), **self._k(k))
+    def rectangle(self, xy, **k): return self.d.rectangle(_sc(xy, self.s), **self._k(k))
+    def rounded_rectangle(self, xy, **k): return self.d.rounded_rectangle(_sc(xy, self.s), **self._k(k))
+    def arc(self, xy, start, end, **k): return self.d.arc(_sc(xy, self.s), start, end, **self._k(k))
+    def point(self, xy, **k):
+        x, y = xy; s = self.s; return self.d.rectangle((x * s, y * s, x * s + s - 1, y * s + s - 1), **k)
+import sys as _sys
+def _draw(img, *a, **k):
+    caller = _sys._getframe(1).f_globals.get("__name__", "")
+    if img.width == W * SS and not caller.startswith("PIL"): return SSDraw(img)
+    return _orig_draw(img, *a, **k)
+ImageDraw.Draw = _draw
+_orig_add = Writer.add
+def _add(self, img):
+    if img.width != W: img = img.resize((W, H), Image.LANCZOS)
+    _orig_add(self, img)
+Writer.add = _add
+_orig_blur = ImageFilter.GaussianBlur
