@@ -1,0 +1,27 @@
+name: fetch-scenes
+on:
+  push:
+    paths: ['fetch/*.txt']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p scenes
+          for f in fetch/*.txt; do
+            while read name url; do
+              [ -z "$name" ] && continue
+              [ -f "scenes/$name" ] && continue
+              curl -sSL -A "Mozilla/5.0" -o "scenes/$name" "$url" || true
+              file "scenes/$name"
+            done < "$f"
+          done
+      - name: Commit
+        run: |
+          git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
+          git add scenes; git diff --cached --quiet || git commit -m "scenes"
+          git pull --rebase -q; git push
