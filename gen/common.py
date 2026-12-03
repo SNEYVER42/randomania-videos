@@ -15,6 +15,8 @@ PALETTES = {
     "pastel": [(255, 140, 160), (130, 190, 255), (140, 235, 170), (255, 225, 120), (205, 160, 255), (255, 180, 120)],
     "sunset": [(255, 94, 98), (255, 160, 60), (255, 220, 90), (240, 80, 170), (130, 90, 230), (60, 200, 220)],
 }
+CRF = "25"
+VF = []
 BGS = [(6, 6, 14), (10, 4, 18), (2, 10, 16), (14, 8, 4), (4, 4, 4)]
 
 def ctext(d, y, s, fnt, fill, x=None):
@@ -35,7 +37,7 @@ class Writer:
         self.path = path; self.tmp = path + ".tmp.mp4"
         self.p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                                    "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
-                                   "-crf", "25", "-pix_fmt", "yuv420p", self.tmp], stdin=subprocess.PIPE)
+                                   "-crf", CRF, "-pix_fmt", "yuv420p"] + VF + [self.tmp], stdin=subprocess.PIPE)
         self.n = 0
     def add(self, img): self.p.stdin.write(img.tobytes()); self.n += 1
     def finish(self, audio):
