@@ -24,3 +24,17 @@
 - @gizemarsivii "Katil evde neden saatlerce kaldı?" (Setagaya, 2000) → 16 B beğeni. Minimal 3D üstten animasyon, "GİZEM ARŞİVİ" rozeti, yer/tarih etiketi ("TOKYO · SETAGAYA"), "Dosya 032" numaralı seri, açıklamada kaynak listesi, sonda "Sence neden…?" sorusu.
 - @magarafelaketleri "Jackie Kotarac | Part 1" → AI içeriği etiketli olmasına rağmen 1 saatte 3 B beğeni; "devamı için takip et".
 **Ders:** "Dedem…" birinci ağızdan Anadolu hikâyesi çok güçlü (kripto serimiz bu kalıba uyuyor). Numaralı dosya/seri formatı ve AI etiketi izlenmeye engel değil.
+
+## Üretim teknikleri → bizim karşılığımız (2026-12-04)
+| Gördüğümüz video | Nasıl yapılmış (tahmin) | Bizde nasıl yaparız |
+|---|---|---|
+| Şahmaran Efsanesi P1 (84 B, @tarihin.algoritmasi) | AI gerçekçi/sinematik görseller (Midjourney/Gemini tarzı), hafif Ken Burns, alt-orta beyaz altyazı, erkek anlatıcı, 85 sn, PART serisi | YAPABİLİRİZ: Gemini görsel + Ken Burns + ElevenLabs ses (G1 hattı, kripto videosu gibi) |
+| Dedem gassaldı (167 B/8 sa, @paranormalgercekler) | 2D/2.5D animasyon karakter, birinci ağız anlatım, korku müziği | YAPABİLİRİZ: Gemini illüstrasyon + hafif hareket/parallax; veya yumurta-kafa 3D |
+| Gizem Arşivi "Dosya 032" (16 B) | Minimal 3D üstten şehir maketi animasyonu (low-poly), seri rozeti, yer/tarih etiketi | YAPABİLİRİZ: cizgi-kit/three.js izometrik maket (Derinkuyu motoru gibi) |
+| Denizli'nin adı (12,6 B, @bilgi.shorts) | Hareketli tipografi + harita silüeti + renkli vurgu kelime, koyu düz arka plan | YAPABİLİRİZ: engines/grafik (PIL) veya HTML/Canvas hareketli tipografi |
+| JFK gizemli kadın (48 B) | Stok/haber görüntüleri + üstte kırmızı konturlu sabit başlık + köşede yuvarlak anlatıcı yüzü (CapCut) | KISMEN: stok görüntü kullanamayız (telif); başlık şeridi + Gemini görsellerle karşılık |
+| Ya olsaydın nesne POV (Fuse Tea, 4 B) | Basit 2D çizgi karakter animasyonu, kelime altyazı | YAPABİLİRİZ: kare-ustasi / çizgi 2D |
+| Piri Reis (YT 1,3 Mn) | Gerçek arşiv harita görseli + yakınlaştırma + altyazı | YAPABİLİRİZ: kamu malı arşiv görseli/kodla harita + Ken Burns |
+| Paranormal "kameraya yakalanan" (YT 1-2 Mn) | Gerçek amatör video derlemesi | YAPMAYALIM: başkasının görüntüsü, telif + sahte iddia riski |
+
+**Ortak kalıp:** ilk kare büyük soru başlık, kelime kelime altyazı, 30-90 sn, PART/Dosya numarası, sonda soru.
