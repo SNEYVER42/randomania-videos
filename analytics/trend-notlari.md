@@ -18,3 +18,9 @@
 - Üstte kalıcı büyük başlık şeridi (kırmızı kontur), video boyunca dursun.
 - Başlıklar soru: "… gerçekten var mıydı?", "… nasıl kayboldu?"
 - Kripto serisinde her bölüm sonunda "Devamı gelsin mi?".
+
+### Instagram Reels (aynı gün)
+- @paranormalgercekler "Dedem kırk yıl köyün gassalıydı… 'Beni değil, seni yıkıyorlar.'" → 8 saatte 167 B beğeni. Animasyonlu, birinci ağızdan "Dedem…" anlatım, Anadolu köy korku hikâyesi, son replik çarpıcı, "Sen hiç böyle bir hikâye duydun mu?" sorusu; yorumlar esprili (çok etkileşim).
+- @gizemarsivii "Katil evde neden saatlerce kaldı?" (Setagaya, 2000) → 16 B beğeni. Minimal 3D üstten animasyon, "GİZEM ARŞİVİ" rozeti, yer/tarih etiketi ("TOKYO · SETAGAYA"), "Dosya 032" numaralı seri, açıklamada kaynak listesi, sonda "Sence neden…?" sorusu.
+- @magarafelaketleri "Jackie Kotarac | Part 1" → AI içeriği etiketli olmasına rağmen 1 saatte 3 B beğeni; "devamı için takip et".
+**Ders:** "Dedem…" birinci ağızdan Anadolu hikâyesi çok güçlü (kripto serimiz bu kalıba uyuyor). Numaralı dosya/seri formatı ve AI etiketi izlenmeye engel değil.
