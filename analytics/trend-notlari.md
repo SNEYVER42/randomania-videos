@@ -38,3 +38,15 @@
 | Paranormal "kameraya yakalanan" (YT 1-2 Mn) | Gerçek amatör video derlemesi | YAPMAYALIM: başkasının görüntüsü, telif + sahte iddia riski |
 
 **Ortak kalıp:** ilk kare büyük soru başlık, kelime kelime altyazı, 30-90 sn, PART/Dosya numarası, sonda soru.
+
+## 2026-12-04 (2. tur) — EN ÖNEMLİ BULGU: interaktif seçimli seri
+- IG @sensec.tv "40 gün. 500.000 TL. Tek şart: üç kurala uymak." (Bu Kulede Üç Kural Var · Bölüm 1) → 3 saatte 259 B beğeni, AI içeriği etiketli. Düz 2D vektör illüstrasyon, büyük beyaz başlık. Sonda: "Kaan ne yapmalı? 🅰️ … 🅱️ …  En çok seçilen cevapla 2. bölüm geliyor." Yorumlar on binlerce beğeni.
+- IG @yazgi.evi "Bu uçakta tek bir kural var: kabin ışıkları kapalıyken uyuyun." → 3 saatte 240 B; aynı A/B seçim kalıbı; "uçak korkusu olan arkadaşına gönder".
+- IG @paralelsenaryolar "Bu köyde gece kimse kapısını kilitlemez. O kilitledi." → 20 B.
+- YT "Herkesin Rüyasına Giren Adam – korku animasyonu" 977 B (bizim rüya konumuz!) ; 2D webtoon tarzı karakter + gerçek haber ekran görüntüsü karışımı.
+- YT "Anadolu Rivayetleri" serisi (Gece saç taranmaz 579 B, Karabasan 364 B); "Annem 20 yıldır o odaya kimseyi sokmuyordu | Bölüm 1".
+- TT "Nasıl çalışır": GlassBox (bizim T2 tarzı) "Parasını iki kez sayana gönder" 10,7 B — bölüm kartları ("1 · KASETLER / İLK İPUCU"), HUD yazı; Debriyaj 3D kesit 89,7 B; BMR low-poly 3D motor "tek çekimde" 15,7 B.
+- TT tarih: Şahmaran Efsanesi P1 84 B (AI gerçekçi görsel, 85 sn); Denizli'nin adı 12,6 B (hareketli tipografi + harita).
+
+**Formül:** "[Yer]de tek bir kural var / [Süre]. [Para]. Tek şart: …" kanca → gerilim → sonda A/B seçim → "en çok seçilenle 2. bölüm". Paylaşım çağrısı: "… olan arkadaşına gönder".
+**Bizim için:** Kripto serisinin sonunu A/B seçime çevir (🅰️ Adrese git 🅱️ Gitme). Yeni seri fikri: "Tek Kural" serisi (dede evi, köy, otel…). Hepsi Gemini illüstrasyon + Ken Burns ile yapılabilir.
