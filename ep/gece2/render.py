@@ -50,7 +50,7 @@ for li, L in enumerate(lines):
     tot = sum(len(w) + 2 for w in ws); t = L["start"]; span = L["end"] - L["start"]
     for w in ws:
         dt = span * (len(w) + 2) / tot
-        words.append((t, t + dt, w.strip('.,?"').upper(), li)); t += dt
+        words.append((t, t + dt, w.strip('.,?"').replace('i','İ').upper(), li)); t += dt
 KEY = {"GİDELİM", "KİMSEYE", "BOMBOŞTU", "ARALIKTI", "BUZ", "SAATLE", "KELİME", "YAZI", "TELEFON", "ÇALIYORDU", "KENDİ", "GEÇ", "KALDIN", "ARKAMDAN", "KAÇAYIM", "YORUMLARA"}
 
 def scene_at(t):
