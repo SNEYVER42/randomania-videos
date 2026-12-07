@@ -1,0 +1,30 @@
+name: render-episode
+on:
+  push:
+    paths: ["ep/*/job.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq && pip install -q pillow numpy
+      - name: Render
+        run: |
+          mkdir -p final
+          for job in ep/*/job.json; do
+            d=$(dirname "$job"); name=$(jq -r .name "$job")
+            [ -f "final/$name.mp4" ] && continue
+            curl -sfL -o "$d/narr.mp3" "$(jq -r .audio_url "$job")" || { echo "audio download failed: $name"; continue; }
+            python "$d/timing.py" "$d/narr.mp3" > "$d/timings.json"; cat "$d/timings.json"
+            python "$d/render.py" "$d/timings.json" "$d/narr.mp3" "final/$name.mp4"
+            git add "$d/timings.json"
+          done
+      - name: Commit
+        run: |
+          git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
+          git add final; git diff --cached --quiet || git commit -m "Rendered episode"
+          git pull --rebase -q || true
+          git push
