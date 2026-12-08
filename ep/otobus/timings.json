@@ -1,0 +1,56 @@
+{
+ "dur": 34.56,
+ "gec": 0,
+ "lines": [
+  {
+   "text": "Tabelada son durak yazıyordu. Oysa sen yeni binmiştin.",
+   "start": 0.0,
+   "end": 4.42
+  },
+  {
+   "text": "Gece yarısı, sokak bomboş.",
+   "start": 4.42,
+   "end": 6.751
+  },
+  {
+   "text": "Son otobüse el kaldırıp biniyorsun.",
+   "start": 6.751,
+   "end": 9.05
+  },
+  {
+   "text": "İçeride birkaç yolcu var ama kimse konuşmuyor.",
+   "start": 9.05,
+   "end": 12.171
+  },
+  {
+   "text": "Bir kadın kıpırdamadan camdan bakıyor, yanındaki adam hiç göz kırpmıyor.",
+   "start": 12.171,
+   "end": 16.796
+  },
+  {
+   "text": "Şoföre nerede ineceğini soruyorsun. Cevap vermiyor.",
+   "start": 16.796,
+   "end": 20.168
+  },
+  {
+   "text": "Otobüs şehirden çıkıp karanlık bir yola giriyor.",
+   "start": 20.168,
+   "end": 24.36
+  },
+  {
+   "text": "Işıklar sönüyor. Yeniden yandığında bütün yolcular sana dönmüş.",
+   "start": 24.36,
+   "end": 27.511
+  },
+  {
+   "text": "Şoför aynadan bakıp fısıldıyor: Sonunda tamamlandık.",
+   "start": 27.511,
+   "end": 31.571
+  },
+  {
+   "text": "Sen inmeye çalışır mıydın? Yorumlara yaz.",
+   "start": 31.571,
+   "end": 34.56
+  }
+ ]
+}

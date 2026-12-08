@@ -1,0 +1,46 @@
+{
+ "dur": 26.8,
+ "gec": 0,
+ "lines": [
+  {
+   "text": "Kedi düşerken havada dönüyor.",
+   "start": 0.0,
+   "end": 2.006
+  },
+  {
+   "text": "Hem de bir saniyeden kısa sürede.",
+   "start": 2.006,
+   "end": 4.205
+  },
+  {
+   "text": "İç kulağındaki denge organı hangi yönün aşağı olduğunu anında algılıyor.",
+   "start": 4.205,
+   "end": 10.302
+  },
+  {
+   "text": "Önce başını çeviriyor, sonra ön gövdesini, en son arka gövdesini.",
+   "start": 10.302,
+   "end": 13.535
+  },
+  {
+   "text": "Bunu çok esnek omurgası sayesinde yapıyor.",
+   "start": 13.535,
+   "end": 17.145
+  },
+  {
+   "text": "Sihir değil, tamamen fizik.",
+   "start": 17.145,
+   "end": 19.531
+  },
+  {
+   "text": "Ama dikkat: bu refleks her düşüşte onu korumuyor. Yüksekten düşmek kediler için de tehlikeli.",
+   "start": 19.531,
+   "end": 24.942
+  },
+  {
+   "text": "Kedin var mı? Etiketle.",
+   "start": 24.942,
+   "end": 26.8
+  }
+ ]
+}

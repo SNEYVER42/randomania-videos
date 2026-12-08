@@ -1,0 +1,46 @@
+{
+ "dur": 28.64,
+ "gec": 0,
+ "lines": [
+  {
+   "text": "Uçaklardaki kara kutu siyah değil.",
+   "start": 0.0,
+   "end": 2.387
+  },
+  {
+   "text": "Parlak turuncu.",
+   "start": 2.387,
+   "end": 3.731
+  },
+  {
+   "text": "Bu cihazlar uçuş verilerini ve kokpitteki konuşmaları kaydediyor.",
+   "start": 3.731,
+   "end": 8.0
+  },
+  {
+   "text": "Kazadan sonra yanmış bir enkazın içinde ya da denizin dibinde bulunmaları gerekiyor.",
+   "start": 8.0,
+   "end": 13.357
+  },
+  {
+   "text": "Bu yüzden göze en çabuk çarpan renge boyanıyorlar, üstlerinde yansıtıcı bantlar da var.",
+   "start": 13.357,
+   "end": 19.082
+  },
+  {
+   "text": "Peki adı neden kara kutu? İşin ilginci, bunu kimse kesin olarak bilmiyor.",
+   "start": 19.082,
+   "end": 24.538
+  },
+  {
+   "text": "Adı kara, kendisi turuncu.",
+   "start": 24.538,
+   "end": 26.695
+  },
+  {
+   "text": "Biliyor muydun? Yorumlara yaz.",
+   "start": 26.695,
+   "end": 28.64
+  }
+ ]
+}

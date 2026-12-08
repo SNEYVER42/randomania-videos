@@ -1,0 +1,51 @@
+{
+ "dur": 32.8,
+ "gec": 0,
+ "lines": [
+  {
+   "text": "Gece yarısı bir yabancı aradı. Adımı biliyordu.",
+   "start": 0.0,
+   "end": 3.636
+  },
+  {
+   "text": "Ekranda tanımadığın bir numara var. Açıyorsun.",
+   "start": 3.636,
+   "end": 6.789
+  },
+  {
+   "text": "Karşıdaki adam önce adını söylüyor, sonra pardon, yanlış numara diyor.",
+   "start": 6.789,
+   "end": 11.727
+  },
+  {
+   "text": "Tam kapatacakken yeniden konuşuyor: Bu gece ışıkları sakın kapatma.",
+   "start": 11.727,
+   "end": 16.429
+  },
+  {
+   "text": "Pencereye koşuyorsun. Sokak bomboş.",
+   "start": 16.429,
+   "end": 18.857
+  },
+  {
+   "text": "Perdeyi çekip telefona dönüyorsun.",
+   "start": 18.857,
+   "end": 20.904
+  },
+  {
+   "text": "Bu kez fısıldıyor: Pencereye bakmana gerek yok. Ben zaten içerideyim.",
+   "start": 20.904,
+   "end": 25.688
+  },
+  {
+   "text": "Hat kapanıyor. Ve koridorun ışığı, kendiliğinden sönüyor.",
+   "start": 25.688,
+   "end": 29.688
+  },
+  {
+   "text": "Sence adam gerçekten evde miydi? Yorumlara yaz.",
+   "start": 29.688,
+   "end": 32.8
+  }
+ ]
+}

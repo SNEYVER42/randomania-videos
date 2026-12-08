@@ -1,0 +1,41 @@
+{
+ "dur": 29.44,
+ "gec": 0,
+ "lines": [
+  {
+   "text": "Telefonuna yirmi dört saat dokunmazsan bir milyon senin.",
+   "start": 0.0,
+   "end": 3.832
+  },
+  {
+   "text": "İlk saatler kolay geçiyor. Üç saat.",
+   "start": 3.832,
+   "end": 7.959
+  },
+  {
+   "text": "Sekiz saat.",
+   "start": 7.959,
+   "end": 10.284
+  },
+  {
+   "text": "Sonra telefon titremeye başlıyor. Mesajlar birikiyor, aramalar geliyor.",
+   "start": 10.284,
+   "end": 13.046
+  },
+  {
+   "text": "On dokuzuncu saatte ekranda annenden bir mesaj beliriyor: Acil, beni ara.",
+   "start": 13.046,
+   "end": 21.391
+  },
+  {
+   "text": "Bu bir sınav mı, yoksa gerçek mi? Para bir yanda, annen bir yanda.",
+   "start": 21.391,
+   "end": 25.405
+  },
+  {
+   "text": "A, telefonu aç. B, dayan. Yorumlara sadece A ya da B yaz.",
+   "start": 25.405,
+   "end": 29.44
+  }
+ ]
+}

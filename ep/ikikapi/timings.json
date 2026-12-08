@@ -1,0 +1,41 @@
+{
+ "dur": 30.48,
+ "gec": 0,
+ "lines": [
+  {
+   "text": "Bir kapı özgürlük, biri ölüm. Tek soru hakkın var.",
+   "start": 0.0,
+   "end": 4.147
+  },
+  {
+   "text": "İki bekçi var. Biri hep doğruyu söylüyor, öbürü hep yalan.",
+   "start": 4.147,
+   "end": 8.472
+  },
+  {
+   "text": "Hangisinin hangisi olduğunu bilmiyorsun.",
+   "start": 8.472,
+   "end": 10.947
+  },
+  {
+   "text": "Durdur ve düşün. Üç, iki, bir.",
+   "start": 10.947,
+   "end": 14.274
+  },
+  {
+   "text": "Cevap: herhangi birine şunu sor: Öbür bekçiye özgürlük kapısını sorsam hangisini gösterirdi?",
+   "start": 14.274,
+   "end": 21.842
+  },
+  {
+   "text": "Sonra gösterdiği kapının tersinden geç. Çünkü iki bekçi de sana ölüm kapısını gösterecek.",
+   "start": 21.842,
+   "end": 27.845
+  },
+  {
+   "text": "Sen baştan çözebildin mi? Yorumlara yaz.",
+   "start": 27.845,
+   "end": 30.48
+  }
+ ]
+}

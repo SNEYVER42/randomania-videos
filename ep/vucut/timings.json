@@ -1,0 +1,41 @@
+{
+ "dur": 29.2,
+ "gec": 0,
+ "lines": [
+  {
+   "text": "Vücudun yedi yılda baştan yenilendiğini duydun mu?",
+   "start": 0.0,
+   "end": 4.297
+  },
+  {
+   "text": "Doğru değil.",
+   "start": 4.297,
+   "end": 6.908
+  },
+  {
+   "text": "Her doku kendi hızında yenileniyor. Bağırsak yüzeyi birkaç günde, deri birkaç haftada değişiyor.",
+   "start": 6.908,
+   "end": 11.062
+  },
+  {
+   "text": "Kırmızı kan hücreleri yaklaşık dört ayda yenileniyor. Kemikler ise yıllar alıyor.",
+   "start": 11.062,
+   "end": 16.566
+  },
+  {
+   "text": "Ama asıl şaşırtıcı olan şu: beynindeki nöronların çoğu ve göz merceğinin merkezi doğduğun günden beri seninle.",
+   "start": 16.566,
+   "end": 24.267
+  },
+  {
+   "text": "Yani sen, eskiyle yeninin karışımısın.",
+   "start": 24.267,
+   "end": 27.356
+  },
+  {
+   "text": "Sen de yedi yıla inanıyor muydun?",
+   "start": 27.356,
+   "end": 29.2
+  }
+ ]
+}
