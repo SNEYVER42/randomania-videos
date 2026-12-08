@@ -1,0 +1,146 @@
+{
+ "label": "RANDOMANIA · YANLIŞ NUMARA · B1",
+ "lines": [
+  "Gece yarısı bir yabancı aradı. Adımı biliyordu.",
+  "Ekranda tanımadığın bir numara var. Açıyorsun.",
+  "Karşıdaki adam önce adını söylüyor, sonra pardon, yanlış numara diyor.",
+  "Tam kapatacakken yeniden konuşuyor: Bu gece ışıkları sakın kapatma.",
+  "Pencereye koşuyorsun. Sokak bomboş.",
+  "Perdeyi çekip telefona dönüyorsun.",
+  "Bu kez fısıldıyor: Pencereye bakmana gerek yok. Ben zaten içerideyim.",
+  "Hat kapanıyor. Ve koridorun ışığı, kendiliğinden sönüyor.",
+  "Sence adam gerçekten evde miydi? Yorumlara yaz."
+ ],
+ "shots": [
+  [
+   0,
+   0,
+   2
+  ],
+  [
+   0,
+   0.5,
+   0
+  ],
+  [
+   1,
+   0,
+   2
+  ],
+  [
+   1,
+   0.6,
+   1
+  ],
+  [
+   2,
+   0,
+   1
+  ],
+  [
+   3,
+   0,
+   6
+  ],
+  [
+   4,
+   0,
+   5
+  ],
+  [
+   5,
+   0,
+   3
+  ],
+  [
+   6,
+   0,
+   4
+  ],
+  [
+   7,
+   0,
+   4
+  ]
+ ],
+ "final_img": 6,
+ "focus": [
+  [
+   0.6,
+   0.6
+  ],
+  [
+   0.5,
+   0.4
+  ],
+  [
+   0.5,
+   0.4
+  ],
+  [
+   0.5,
+   0.6
+  ],
+  [
+   0.7,
+   0.4
+  ],
+  [
+   0.4,
+   0.5
+  ],
+  [
+   0.5,
+   0.35
+  ]
+ ],
+ "strong": [
+  4
+ ],
+ "flicker": [
+  4,
+  5
+ ],
+ "gec_line": 6,
+ "dark_line": 7,
+ "keys": [
+  "YABANCI",
+  "ADIMI",
+  "BİLİYORDU",
+  "AÇIYORSUN",
+  "YANLIŞ",
+  "IŞIKLARI",
+  "SAKIN",
+  "BOMBOŞ",
+  "FISILDIYOR",
+  "İÇERİDEYİM",
+  "SÖNÜYOR",
+  "EVDE",
+  "YORUMLARA"
+ ],
+ "pills": [
+  {
+   "line": 1,
+   "text": "BİLİNMEYEN NUMARA",
+   "col": "r",
+   "y": 420
+  },
+  {
+   "line": 3,
+   "text": "IŞIKLARI KAPATMA",
+   "col": "k",
+   "tc": "y",
+   "y": 420
+  }
+ ],
+ "final": [
+  [
+   "EVDEYDİ",
+   "r"
+  ],
+  [
+   "BLÖF YAPTI",
+   "k"
+  ]
+ ]
+}

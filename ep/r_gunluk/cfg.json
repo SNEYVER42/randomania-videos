@@ -1,0 +1,154 @@
+{
+ "label": "RANDOMANIA · DEDEMİN GÜNLÜĞÜ · B1",
+ "lines": [
+  "Dedemin günlüğündeki son cümle: dolabı açma.",
+  "Tavan arasındaki tozlu bir sandıktan sararmış bir günlük çıkıyor.",
+  "İlk sayfalarda sıradan anılar ve sulu boya manzaralar var.",
+  "Sayfalar ilerledikçe çizimler kararıyor.",
+  "Aynı cümle tekrar tekrar yazılmış: O gece yine ses geldi.",
+  "Son sayfada tek bir uyarı var: Dolabı açma.",
+  "Başını kaldırıyorsun. Köşedeki eski dolabın kapağı aralık.",
+  "Fenerini kaldırıyorsun.",
+  "Tam o anda, içeriden üç kez tık sesi geliyor.",
+  "Açmalı mıyım? İkinci bölüm, yorumlara göre."
+ ],
+ "shots": [
+  [
+   0,
+   0,
+   3
+  ],
+  [
+   0,
+   0.5,
+   6
+  ],
+  [
+   1,
+   0,
+   1
+  ],
+  [
+   1,
+   0.5,
+   2
+  ],
+  [
+   2,
+   0,
+   3
+  ],
+  [
+   3,
+   0,
+   3
+  ],
+  [
+   4,
+   0,
+   4
+  ],
+  [
+   5,
+   0,
+   4
+  ],
+  [
+   6,
+   0,
+   5
+  ],
+  [
+   7,
+   0,
+   0
+  ],
+  [
+   8,
+   0,
+   6
+  ]
+ ],
+ "final_img": 6,
+ "focus": [
+  [
+   0.4,
+   0.6
+  ],
+  [
+   0.6,
+   0.6
+  ],
+  [
+   0.6,
+   0.6
+  ],
+  [
+   0.4,
+   0.4
+  ],
+  [
+   0.6,
+   0.65
+  ],
+  [
+   0.45,
+   0.5
+  ],
+  [
+   0.75,
+   0.4
+  ]
+ ],
+ "strong": [
+  6
+ ],
+ "flicker": [
+  5,
+  6
+ ],
+ "gec_line": 8,
+ "knocks": 3,
+ "knock_line": 8,
+ "keys": [
+  "SON",
+  "DOLABI",
+  "AÇMA",
+  "GÜNLÜK",
+  "KARARIYOR",
+  "SES",
+  "GELDİ",
+  "UYARI",
+  "ARALIK",
+  "FENERİNİ",
+  "ÜÇ",
+  "TIK",
+  "AÇMALI",
+  "İKİNCİ"
+ ],
+ "pills": [
+  {
+   "line": 5,
+   "text": "DOLABI AÇMA",
+   "col": "r",
+   "y": 420
+  },
+  {
+   "line": 4,
+   "text": "O GECE YİNE SES GELDİ",
+   "col": "k",
+   "tc": "y",
+   "y": 420
+  }
+ ],
+ "final": [
+  [
+   "AÇ",
+   "g"
+  ],
+  [
+   "AÇMA",
+   "r"
+  ]
+ ]
+}
