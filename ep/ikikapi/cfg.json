@@ -1,0 +1,99 @@
+{
+ "label": "MERAK KÖŞESİ · İKİ KAPI",
+ "lines": [
+  "Bir kapı özgürlük, biri ölüm. Tek soru hakkın var.",
+  "İki bekçi var. Biri hep doğruyu söylüyor, öbürü hep yalan.",
+  "Hangisinin hangisi olduğunu bilmiyorsun.",
+  "Durdur ve düşün. Üç, iki, bir.",
+  "Cevap: herhangi birine şunu sor: Öbür bekçiye özgürlük kapısını sorsam hangisini gösterirdi?",
+  "Sonra gösterdiği kapının tersinden geç. Çünkü iki bekçi de sana ölüm kapısını gösterecek.",
+  "Sen baştan çözebildin mi? Yorumlara yaz."
+ ],
+ "shots": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   1
+  ],
+  [
+   2,
+   0,
+   2
+  ],
+  [
+   3,
+   0,
+   3
+  ],
+  [
+   4,
+   0,
+   4
+  ],
+  [
+   5,
+   0,
+   5
+  ]
+ ],
+ "final_img": 5,
+ "focus": [
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ]
+ ],
+ "strong": [],
+ "gec_line": 4,
+ "keys": [
+  "ÖZGÜRLÜK",
+  "ÖLÜM",
+  "TEK",
+  "DOĞRUYU",
+  "YALAN",
+  "BİLMİYORSUN",
+  "DÜŞÜN",
+  "ÜÇ",
+  "İKİ",
+  "BİR",
+  "CEVAP",
+  "TERSİNDEN",
+  "ÇÖZEBİLDİN"
+ ],
+ "pills": [],
+ "final": [
+  [
+   "ÇÖZDÜM",
+   "g"
+  ],
+  [
+   "ÇÖZEMEDİM",
+   "r"
+  ]
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "label": "BUNU BİLİYOR MUSUN? · AY",
+ "lines": [
+  "Ay bu gece yok olsa, ilk değişen şey karanlık olmazdı.",
+  "İlk değişen denizler olurdu. Gelgitlerin asıl sebebi Ay'ın çekimi.",
+  "Güneş de gelgit yaratıyor ama çok daha zayıf, yani med cezir küçülürdü.",
+  "Sonra geceler çok daha karanlık olurdu ve gece avlanan canlıların düzeni bozulurdu.",
+  "Ama asıl tehlike uzun vadede. Ay, Dünya'nın eksenini dengede tutuyor.",
+  "O olmadan mevsimler binlerce yıl içinde savrulabilirdi.",
+  "Yani Ay sadece süs değil, bir denge taşı.",
+  "Sence Ay olmadan yaşam kurulabilir miydi?"
+ ],
+ "shots": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   1
+  ],
+  [
+   2,
+   0,
+   2
+  ],
+  [
+   3,
+   0,
+   3
+  ],
+  [
+   4,
+   0,
+   4
+  ],
+  [
+   5,
+   0,
+   5
+  ],
+  [
+   6,
+   0,
+   6
+  ]
+ ],
+ "final_img": 0,
+ "focus": [
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ]
+ ],
+ "strong": [
+  0
+ ],
+ "gec_line": 4,
+ "keys": [
+  "YOK",
+  "KARANLIK",
+  "DENİZLER",
+  "GELGİTLERİN",
+  "ZAYIF",
+  "KÜÇÜLÜRDÜ",
+  "BOZULURDU",
+  "TEHLİKE",
+  "EKSENİNİ",
+  "MEVSİMLER",
+  "SAVRULABİLİRDİ",
+  "DENGE",
+  "TAŞI"
+ ],
+ "pills": [],
+ "final": [
+  [
+   "KURULURDU",
+   "g"
+  ],
+  [
+   "KURULAMAZDI",
+   "r"
+  ]
+ ]
+}

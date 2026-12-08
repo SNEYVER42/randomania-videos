@@ -1,0 +1,110 @@
+{
+ "label": "BUNU BİLİYOR MUSUN? · KARA KUTU",
+ "lines": [
+  "Uçaklardaki kara kutu siyah değil.",
+  "Parlak turuncu.",
+  "Bu cihazlar uçuş verilerini ve kokpitteki konuşmaları kaydediyor.",
+  "Kazadan sonra yanmış bir enkazın içinde ya da denizin dibinde bulunmaları gerekiyor.",
+  "Bu yüzden göze en çabuk çarpan renge boyanıyorlar, üstlerinde yansıtıcı bantlar da var.",
+  "Peki adı neden kara kutu? İşin ilginci, bunu kimse kesin olarak bilmiyor.",
+  "Adı kara, kendisi turuncu.",
+  "Biliyor muydun? Yorumlara yaz."
+ ],
+ "shots": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   1
+  ],
+  [
+   2,
+   0,
+   2
+  ],
+  [
+   3,
+   0,
+   3
+  ],
+  [
+   4,
+   0,
+   4
+  ],
+  [
+   5,
+   0,
+   5
+  ],
+  [
+   6,
+   0,
+   6
+  ]
+ ],
+ "final_img": 1,
+ "focus": [
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ]
+ ],
+ "strong": [
+  1
+ ],
+ "gec_line": 1,
+ "keys": [
+  "KARA",
+  "SİYAH",
+  "DEĞİL",
+  "TURUNCU",
+  "KAYDEDİYOR",
+  "ENKAZIN",
+  "DENİZİN",
+  "YANSITICI",
+  "KİMSE",
+  "BİLMİYOR",
+  "KENDİSİ",
+  "BİLİYOR"
+ ],
+ "pills": [],
+ "final": [
+  [
+   "BİLİYORDUM",
+   "g"
+  ],
+  [
+   "İLK KEZ DUYDUM",
+   "o"
+  ]
+ ]
+}

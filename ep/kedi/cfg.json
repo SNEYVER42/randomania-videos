@@ -1,0 +1,108 @@
+{
+ "label": "BUNU BİLİYOR MUSUN? · KEDİLER",
+ "lines": [
+  "Kedi düşerken havada dönüyor.",
+  "Hem de bir saniyeden kısa sürede.",
+  "İç kulağındaki denge organı hangi yönün aşağı olduğunu anında algılıyor.",
+  "Önce başını çeviriyor, sonra ön gövdesini, en son arka gövdesini.",
+  "Bunu çok esnek omurgası sayesinde yapıyor.",
+  "Sihir değil, tamamen fizik.",
+  "Ama dikkat: bu refleks her düşüşte onu korumuyor. Yüksekten düşmek kediler için de tehlikeli.",
+  "Kedin var mı? Etiketle."
+ ],
+ "shots": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   1
+  ],
+  [
+   2,
+   0,
+   2
+  ],
+  [
+   3,
+   0,
+   3
+  ],
+  [
+   4,
+   0,
+   4
+  ],
+  [
+   5,
+   0,
+   5
+  ],
+  [
+   6,
+   0,
+   6
+  ]
+ ],
+ "final_img": 5,
+ "focus": [
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ]
+ ],
+ "strong": [],
+ "gec_line": 6,
+ "keys": [
+  "HAVADA",
+  "DÖNÜYOR",
+  "SANİYEDEN",
+  "İÇ",
+  "KULAĞINDAKİ",
+  "DENGE",
+  "BAŞINI",
+  "ESNEK",
+  "FİZİK",
+  "DİKKAT",
+  "TEHLİKELİ",
+  "ETİKETLE"
+ ],
+ "pills": [],
+ "final": [
+  [
+   "KEDİM VAR",
+   "o"
+  ],
+  [
+   "YOK",
+   "k"
+  ]
+ ]
+}

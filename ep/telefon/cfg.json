@@ -1,0 +1,100 @@
+{
+ "label": "MERAK KÖŞESİ · TEK KURAL",
+ "lines": [
+  "Telefonuna yirmi dört saat dokunmazsan bir milyon senin.",
+  "İlk saatler kolay geçiyor. Üç saat.",
+  "Sekiz saat.",
+  "Sonra telefon titremeye başlıyor. Mesajlar birikiyor, aramalar geliyor.",
+  "On dokuzuncu saatte ekranda annenden bir mesaj beliriyor: Acil, beni ara.",
+  "Bu bir sınav mı, yoksa gerçek mi? Para bir yanda, annen bir yanda.",
+  "A, telefonu aç. B, dayan. Yorumlara sadece A ya da B yaz."
+ ],
+ "shots": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   1
+  ],
+  [
+   2,
+   0,
+   2
+  ],
+  [
+   3,
+   0,
+   3
+  ],
+  [
+   4,
+   0,
+   4
+  ],
+  [
+   5,
+   0,
+   5
+  ]
+ ],
+ "final_img": 5,
+ "focus": [
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ]
+ ],
+ "strong": [
+  4
+ ],
+ "gec_line": 4,
+ "keys": [
+  "YİRMİ",
+  "DÖRT",
+  "MİLYON",
+  "KOLAY",
+  "TİTREMEYE",
+  "ANNENDEN",
+  "ACİL",
+  "SINAV",
+  "GERÇEK",
+  "PARA",
+  "ANNEN",
+  "DAYAN"
+ ],
+ "pills": [],
+ "final": [
+  [
+   "A · TELEFONU AÇ",
+   "r"
+  ],
+  [
+   "B · DAYAN",
+   "g"
+  ]
+ ]
+}

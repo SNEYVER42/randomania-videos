@@ -1,0 +1,106 @@
+{
+ "label": "MERAK KÖŞESİ · 7 YIL EFSANESİ",
+ "lines": [
+  "Vücudun yedi yılda baştan yenilendiğini duydun mu?",
+  "Doğru değil.",
+  "Her doku kendi hızında yenileniyor. Bağırsak yüzeyi birkaç günde, deri birkaç haftada değişiyor.",
+  "Kırmızı kan hücreleri yaklaşık dört ayda yenileniyor. Kemikler ise yıllar alıyor.",
+  "Ama asıl şaşırtıcı olan şu: beynindeki nöronların çoğu ve göz merceğinin merkezi doğduğun günden beri seninle.",
+  "Yani sen, eskiyle yeninin karışımısın.",
+  "Sen de yedi yıla inanıyor muydun?"
+ ],
+ "shots": [
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   0,
+   1
+  ],
+  [
+   2,
+   0,
+   2
+  ],
+  [
+   3,
+   0,
+   3
+  ],
+  [
+   4,
+   0,
+   4
+  ],
+  [
+   4,
+   0.55,
+   5
+  ],
+  [
+   5,
+   0,
+   5
+  ]
+ ],
+ "final_img": 0,
+ "focus": [
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ],
+  [
+   0.5,
+   0.5
+  ]
+ ],
+ "strong": [
+  1
+ ],
+ "gec_line": 1,
+ "keys": [
+  "YEDİ",
+  "YILDA",
+  "DOĞRU",
+  "DEĞİL",
+  "GÜNDE",
+  "HAFTADA",
+  "DÖRT",
+  "YILLAR",
+  "ŞAŞIRTICI",
+  "NÖRONLARIN",
+  "MERCEĞİNİN",
+  "DOĞDUĞUN",
+  "KARIŞIMISIN"
+ ],
+ "pills": [],
+ "final": [
+  [
+   "İNANIYORDUM",
+   "o"
+  ],
+  [
+   "BİLİYORDUM",
+   "g"
+  ]
+ ]
+}
