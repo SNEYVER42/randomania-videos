@@ -122,8 +122,6 @@ def env(x, att=.3, rel=.5):
     e = np.ones(len(x)); A, R = int(att*SR), int(rel*SR); e[:A] = np.linspace(0,1,A); e[-R:] = np.linspace(1,0,R); return x * e
 L = lambda k: lines[k]["start"]
 s10 = sL
-hum = 0.04 * np.sin(2*np.pi*120*tt) * (rng.random(N) > .02)         # fluorescent hum
-a += hum
 d = np.arange(int(.9*SR))/SR                                          # elevator ding on door open
 add(env((np.sin(2*np.pi*1320*d) + .5*np.sin(2*np.pi*1760*d)) * np.exp(-d*4) * .12, .005, .3), ST[1])
 add(env(noise(1.2, .05) * .6, .05, .6), ST[1] + .1)                   # door slide
@@ -136,6 +134,6 @@ with wave.open("/tmp/bed.wav", "w") as wv:
     wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(SR); wv.writeframes((a * 32767).astype(np.int16).tobytes())
 
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", "/tmp/v.mp4", "-i", sys.argv[2], "-i", "/tmp/bed.wav", "-filter_complex",
-    "[1:a]adelay=150:all=1,volume=1.7[n];[2:a]volume=0.8[b];[n][b]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]",
+    "[1:a]adelay=150:all=1,volume=1.7[n];[2:a]volume=0.3[b];[n][b]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]",
     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-t", str(DUR), "-movflags", "+faststart", sys.argv[3]], check=True)
 print("rendered", sys.argv[3], DUR)
