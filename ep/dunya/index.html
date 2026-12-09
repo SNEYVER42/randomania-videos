@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+const W=1080,H=1920,cv=document.getElementById('c'),g=cv.getContext('2d');
+window.DURATION=32.4;
+const FONT='"Inter Display","Inter","DejaVu Sans",sans-serif';
+const WORDS=[["Dünya",0,.4],["dursa",.48,.8],["bile",.84,1.12],["hava",1.28,1.52],["durmaz:",1.6,2.48],["ekvatorda",2.56,3.2],["saatte",3.36,3.76],["bin",3.84,3.92],["altı",4,4.16],["yüz",4.24,4.32],["yetmiş",4.4,4.72],["kilometreyle",4.8,5.44],["esen",5.6,5.76],["bir",5.84,5.92],["rüzgâr.",5.96,6.48],["Çünkü",6.88,7.2],["gezegenle",7.28,7.84],["birlikte",7.92,8.32],["o",8.48,8.56],["hızla",8.6,8.88],["dönüyorsun.",8.92,9.6],["Zemin",10,10.32],["durur,",10.4,10.8],["ama",11.04,11.28],["hava,",11.36,11.76],["okyanus",12,12.56],["ve",12.72,12.88],["sen",12.96,13.2],["durmazsın.",13.44,14.08],["Rüzgâr",14.48,14.88],["binaları",14.96,15.44],["yıkar,",15.52,16.08],["ormanları",16.28,16.64],["söker.",16.72,17.2],["Okyanuslar",17.52,18.08],["kıtaların",18.24,18.64],["üstüne",18.72,19.04],["taşar.",19.16,19.52],["Sonra",20,20.4],["garip",20.56,20.8],["bir",20.84,20.88],["şey",20.96,21.12],["olur:",21.2,21.84],["Dünya",21.92,22.24],["Güneş",22.32,22.6],["etrafında",22.64,23.12],["dönmeye",23.2,23.6],["devam",23.68,23.92],["eder,",24,24.56],["ama",24.64,24.72],["kendi",24.8,25.12],["etrafında",25.2,25.68],["dönmez.",25.76,26.24],["Yani",26.64,26.96],["gündüz",27.12,27.52],["ve",27.56,27.6],["gece",27.68,28],["altışar",28.16,28.56],["ay",28.64,28.72],["sürer.",28.8,29.4],["Neyse",29.68,30],["ki",30.08,30.24],["Dünya",30.48,30.8],["bir",30.96,31.04],["anda",31.12,31.28],["durmaz.",31.36,32.16]];
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},seg=(t,a,b)=>sm((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k;
+function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const R=rng(11),STARS=[...Array(240)].map(()=>({x:R()*W,y:R()*H,r:R()*1.5+.3,p:R()*6.28,d:R()*.6+.2}));
+const WIND=[...Array(70)].map(()=>({y:R(),s:R()*.6+.7,o:R(),l:R()*120+80}));
+function text(s,x,y,size,col='#fff',al='center',alpha=1,stroke=0){g.save();g.globalAlpha=alpha;g.font=`800 ${size}px ${FONT}`;g.textAlign=al;g.textBaseline='middle';if(stroke){g.lineWidth=stroke;g.strokeStyle='rgba(0,0,0,.85)';g.lineJoin='round';g.strokeText(s,x,y)}g.fillStyle=col;g.fillText(s,x,y);g.restore()}
+function glow(x,y,r,c0,c1){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+// continents: lon,lat (rad), half-width lon, half-height lat
+const LAND=[[0,.5,.55,.35],[.2,-.1,.35,.5],[-.9,.35,.45,.3],[-.8,-.45,.25,.35],[1.8,.4,.6,.3],[2.4,-.5,.3,.2],[3.1,.1,.3,.3],[-2.2,.5,.4,.25]];
+function globe(cx,cy,r,rot,opts={}){
+ const lit=opts.lit??1,ang=opts.ang??-2.2,flood=opts.flood??0;
+ g.save();g.beginPath();g.arc(cx,cy,r,0,7);g.clip();
+ const oc=g.createRadialGradient(cx-r*.3,cy-r*.3,r*.1,cx,cy,r*1.1);oc.addColorStop(0,'#2a7bd6');oc.addColorStop(1,'#0c3478');g.fillStyle=oc;g.fillRect(cx-r,cy-r,2*r,2*r);
+ LAND.forEach(([lo,la,w,h])=>{const L=lo+rot,z=Math.cos(L);if(z<-.2)return;const x=cx+r*Math.cos(la)*Math.sin(L),y=cy-r*Math.sin(la);
+  g.fillStyle=flood>0?`rgb(${mix(70,40,flood)|0},${mix(150,110,flood)|0},${mix(70,150,flood)|0})`:'#58a85c';g.beginPath();g.ellipse(x,y,r*w*Math.max(.15,z)*.9,r*h*.8,0,0,7);g.fill()});
+ if(flood>0){g.fillStyle=`rgba(40,120,220,${flood*.5})`;g.fillRect(cx-r,cy-r,2*r,2*r)}
+ // equator line
+ g.strokeStyle='rgba(255,230,120,.8)';g.lineWidth=5;g.setLineDash([14,10]);g.beginPath();g.ellipse(cx,cy,r,r*.04,0,0,7);g.stroke();g.setLineDash([]);
+ // shading
+ const lx=cx+Math.cos(ang)*r*.9,ly=cy+Math.sin(ang)*r*.9;const sh=g.createRadialGradient(lx,ly,r*.2,cx-Math.cos(ang)*r*.3,cy-Math.sin(ang)*r*.3,r*1.5);sh.addColorStop(0,'rgba(0,0,10,0)');sh.addColorStop(1,`rgba(0,0,10,${.15+.75*(1-lit)})`);g.fillStyle=sh;g.fillRect(cx-r,cy-r,2*r,2*r);
+ g.restore();g.strokeStyle='rgba(150,210,255,.4)';g.lineWidth=3;g.beginPath();g.arc(cx,cy,r+2,0,7);g.stroke();
+}
+function windStreaks(t,a,y0,y1,speed,x0=0,x1=W){
+ WIND.forEach(w=>{const y=mix(y0,y1,w.y);const x=((t*speed*w.s*340+w.o*(x1-x0))%(x1-x0+300))+x0-150;g.strokeStyle=`rgba(200,230,255,${.55*a})`;g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(x-w.l,y);g.lineTo(x,y);g.stroke()})
+}
+const rotAt=t=>{ // spinning until stop (~.9), decel
+ if(t<.9)return t*1.4; const d=Math.min(t-.9,.5);return .9*1.4+1.4*(d-d*d/1.0)}; // quick decel
+function frame(t){
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#070b24');bg.addColorStop(1,'#02030c');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ STARS.forEach(s=>{g.fillStyle=`rgba(255,255,255,${.3+.3*Math.sin(t*s.d*3+s.p)})`;g.beginPath();g.arc(s.x,s.y,s.r,0,7);g.fill()});
+ const GX=540,GY=820,GR=310;
+ // ---------- scene 1: 0 - 10 (globe + equator speed)
+ const s1=1-seg(t,9.6,10.2);
+ if(s1>0){
+  g.save();g.globalAlpha=s1;
+  const rot=rotAt(t);
+  globe(GX,GY,GR,rot);
+  // wind across globe after stop
+  const wa=seg(t,1.0,1.6);windStreaks(t,wa,GY-60,GY+60,1.3,0,W);
+  // title
+  if(t<2.6){const a=seg(t,0,.25)*(1-seg(t,2.2,2.6));g.save();g.globalAlpha=a;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,230,W,240);g.restore();text('DÜNYA',540,310,150,'#8fd0ff','center',a,10);text('DURURSA',540,430,120,'#fff','center',a,10)}
+  // speed counter
+  if(t>2.5){const a=seg(t,2.5,3.0);const v=Math.round(mix(0,1670,seg(t,3.4,5.0)));
+   g.fillStyle=`rgba(8,10,30,${.72*a})`;g.strokeStyle=`rgba(255,230,120,${.8*a})`;g.lineWidth=3;g.beginPath();g.roundRect(240,1230,600,270,34);g.fill();g.stroke();
+   text('EKVATORDA',540,1280,38,'#ffe27a','center',a);text(String(v),540,1366,120,'#fff','center',a);text('km/saat',540,1450,44,'#cfe0ff','center',a)}
+  // "you" at equator 6.9-9.6
+  if(t>6.9){const a=seg(t,6.9,7.4);const px=GX+GR*Math.sin(.0),py=GY-14;g.fillStyle=`rgba(255,120,90,${a})`;g.beginPath();g.arc(px,py-40,16,0,7);g.fill();g.fillRect(px-9,py-26,18,34);
+   g.strokeStyle=`rgba(255,230,120,${a})`;g.lineWidth=6;g.beginPath();g.moveTo(px+30,py-10);g.lineTo(px+130,py-10);g.lineTo(px+112,py-24);g.moveTo(px+130,py-10);g.lineTo(px+112,py+4);g.stroke();text('SEN',px,py-90,40,'#fff','center',a,6)}
+  g.restore();
+ }
+ // ---------- scene 2: 10 - 14.3 ground stops, air & you don't
+ const s2=seg(t,10,10.5)*(1-seg(t,14.3,14.8));
+ if(s2>0){
+  g.save();g.globalAlpha=s2;
+  // ground strip
+  g.fillStyle='#3d6b3a';g.fillRect(0,1180,W,260);g.fillStyle='#2a4a29';g.fillRect(0,1180,W,14);
+  text('ZEMİN: 0',270,1315,60,'#d9f5d4','center',1,8);
+  // wind + stick figure sliding
+  windStreaks(t,1,980,1130,1.6);
+  const fx=((t-10)*150+120)%700+100;g.fillStyle='#ff7a5a';g.beginPath();g.arc(fx,1010,22,0,7);g.fill();g.fillRect(fx-12,1032,24,80);
+  g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.moveTo(fx+36,1070);g.lineTo(fx+190,1070);g.lineTo(fx+160,1046);g.moveTo(fx+190,1070);g.lineTo(fx+160,1094);g.stroke();
+  const a1=seg(t,11.0,11.5),a2=seg(t,12,12.5),a3=seg(t,12.9,13.4);
+  text('HAVA: 1670',680,820,64,'#cfe6ff','center',a1,8);text('OKYANUS: 1670',680,900,64,'#7fcfff','center',a2,8);text('SEN: 1670',680,980-100,0,'#fff','center',0);
+  text('SEN: 1670',540,1500,70,'#ffb09a','center',a3,10);
+  text('km/saat',540,1562,40,'#fff','center',a3*.85,6);
+  g.restore();
+ }
+ // ---------- scene 3: 14.3 - 17.6 wind topples buildings/trees
+ const s3=seg(t,14.3,14.8)*(1-seg(t,17.4,17.9));
+ if(s3>0){
+  g.save();g.globalAlpha=s3;
+  const fall=seg(t,14.9,17.0);
+  g.fillStyle='#16203a';g.fillRect(0,1300,W,120);
+  const B=[[130,260],[280,380],[440,300],[600,440],[770,330],[910,280]];
+  B.forEach(([x,h],i)=>{const k=cl(fall*1.4-i*.12);const ang=k*1.4;g.save();g.translate(x,1300);g.rotate(ang);g.fillStyle=`rgb(${60+i*8},${80+i*6},${130})`;g.fillRect(-45,-h,90,h);g.fillStyle='rgba(255,230,130,.7)';for(let r=0;r<h/50;r++){g.fillRect(-28,-h+14+r*50,16,22);g.fillRect(8,-h+14+r*50,16,22)}g.restore()});
+  // trees
+  const tx=[60,520,990];tx.forEach((x,i)=>{const k=seg(t,16.2,17.2);g.save();g.translate(x+k*(80+i*30),1300-k*(120+i*30));g.rotate(k*1.6);g.fillStyle='#5b3d24';g.fillRect(-8,-100,16,100);g.fillStyle='#2f8a3f';g.beginPath();g.arc(0,-130,46,0,7);g.fill();g.restore()});
+  windStreaks(t,1,860,1270,2.2);
+  text('RÜZGÂR',540,640,110,'#e0f0ff','center',seg(t,14.5,15),10);
+  g.restore();
+ }
+ // ---------- scene 4: 17.5 - 20 flood
+ const s4=seg(t,17.5,18)*(1-seg(t,19.8,20.3));
+ if(s4>0){
+  g.save();g.globalAlpha=s4;
+  const fl=seg(t,18.0,19.4);globe(GX,GY,GR,2.3,{flood:fl});
+  text('OKYANUSLAR',540,380,110,'#7fd0ff','center',seg(t,17.6,18.1),10);
+  text('KITALARIN ÜSTÜNE TAŞAR',540,1250,56,'#ffffff','center',seg(t,18.6,19.2),8);
+  g.restore();
+ }
+ // ---------- scene 5: 20 - 29.8 orbit with fixed lit side
+ const s5=seg(t,19.9,20.5)*(1-seg(t,29.4,29.9));
+ if(s5>0){
+  g.save();g.globalAlpha=s5;
+  const SX=240,SY=820;
+  glow(SX,SY,420,'rgba(255,190,60,.55)','rgba(255,120,0,0)');glow(SX,SY,130,'#fff4c8','#ffb830');
+  const th=-.7+ (t-20)*.35;const ex=SX+560*Math.cos(th*.25-.1)+0, ey=SY+160*Math.sin(th*.8);
+  // orbit ellipse
+  g.setLineDash([6,14]);g.strokeStyle='rgba(180,210,255,.35)';g.lineWidth=2;g.beginPath();g.ellipse(SX,SY+0,560,230,0,-1.1,1.1);g.stroke();g.setLineDash([]);
+  const ex2=SX+ex-SX+ (0),ey2=ey;
+  // Earth faces sun always: lit side toward sun
+  globe(ex2+0,ey2,150,0,{ang:Math.atan2(SY-ey2,SX-ex2)+3.14159*0,lit:.9});
+  // after "dönmez": fixed face arrows
+  const f=seg(t,24.6,25.6);
+  const fo=1-seg(t,26.3,26.8);if(f>0&&fo>0){g.strokeStyle=`rgba(255,230,120,${f*fo})`;g.lineWidth=5;g.beginPath();g.arc(ex2,ey2,200,.4,1.6);g.stroke();text('Güneş etrafında döner',ex2-20,ey2-230,40,'#ffe9a8','center',f*fo,6);text('kendi etrafında dönmez',ex2-20,ey2+250,40,'#cfe0ff','center',seg(t,25.2,26.0)*fo,6)}
+  // day/night 26.6-29.4
+  const d=seg(t,26.6,27.2);
+  if(d>0){text('GÜNDÜZ',300,1260,96,'#ffd66a','center',d,10);text('6 AY',300,1350,110,'#fff','center',seg(t,27.4,28.0),10);text('GECE',780,1250,96,'#9fb4ff','center',seg(t,27.7,28.2),10);text('6 AY',780,1350,110,'#fff','center',seg(t,28.3,28.9),10)}
+  g.restore();
+ }
+ // ---------- scene 6: end
+ const s6=seg(t,29.6,30.3);
+ if(s6>0){
+  g.save();g.globalAlpha=s6*(1-seg(t,32.0,32.4));
+  g.fillStyle='rgba(2,3,12,.88)';g.fillRect(0,0,W,H);
+  globe(GX,GY,GR,t*.5,{lit:1});
+  text('NEYSE Kİ',540,1250,70,'#cfd8ff','center',seg(t,29.7,30.3),8);
+  text('BİR ANDA',540,1340,120,'#fff','center',seg(t,30.4,31.0),10);text('DURMAZ',540,1460,120,'#8fd0ff','center',seg(t,31.3,31.9),10);
+  g.restore();
+ }
+ // caption
+ let cw=null;for(const w of WORDS){if(t>=w[1]-.02&&t<=w[2]+.35)cw=w}
+ if(cw){const s=cw[0].toLocaleUpperCase('tr').replace(/[.,:]/g,'');const pop=1+.12*(1-seg(t,cw[1],cw[1]+.12));g.save();g.translate(540,1650);g.scale(pop,pop);text(s,0,0,s.length>9?80:100,'#fff','center',1,14);g.restore()}
+ const v=g.createRadialGradient(540,960,600,540,960,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');g.fillStyle=v;g.fillRect(0,0,W,H);
+}
+window.seek=t=>frame(t);window.seek(0);
+</script></body></html>
