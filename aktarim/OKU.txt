@@ -1,0 +1,6 @@
+Yeni Claude hesabina sabitlenmis sayfalari tasimak icin:
+"aktarim/gemini-gorsel-tarzlari/ ve aktarim/skill-denemeleri/ klasorlerindeki dosyalari depodan cek;
+her klasoru index.html ve videolariyla birlikte ayri bir artifact olarak yayinla
+(basliklar: 'Gemini Görsel Tarzları', 'Skill Denemeleri') ve sabitle.
+Skill Denemeleri'nde eksik 6 video icin kart kalsin, video yoksa 'video yok' yazsin."
+Eksik videolar (cok buyuk, aktarilamadi): 1_randomania-studio, 2_yumurta-stili, 4_cizgi-short, 5_grafik, 9_claude-animasyon, 13_reels-animasyon

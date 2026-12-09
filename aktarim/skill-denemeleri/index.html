@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skill Denemeleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kısa, stüdyo vitrini. IDEA: film şeridi. PICTURE: 5 dikey video. COLOUR/TYPE: gece laciverti, sarı vurgu, Archivo. LAYOUT: yatay kaydırmalı şerit. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0e1230);--ink:light-dark(#141633,#f2f0ff);--ac:#ffc93c;--card:light-dark(#fff,#181d45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1{font:400 clamp(30px,6vw,46px)/1.05 "Archivo Black",sans-serif;margin:0 0 6px}
+</style></head><body>
+<style>.top{padding:24px max(5vw,16px) 8px}.top p{margin:0;opacity:.75}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px max(5vw,16px) 24px}
+.c{flex:0 0 min(78vw,300px);scroll-snap-align:center;background:var(--card);border-radius:18px;padding:10px;box-shadow:0 6px 18px #0002}
+.c video{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;display:block}
+.c h2{font:400 19px/1.2 "Archivo Black",sans-serif;margin:10px 4px 2px}.c p{margin:0 4px 6px;font-size:14px;opacity:.8}
+.nav{display:flex;gap:10px;padding:0 max(5vw,16px) 28px}.nav button{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--ac);color:#141633;font:600 16px Archivo}</style>
+<div class="top"><h1>Skill denemeleri</h1><p>Her skill/paketten 10 saniye · 2K · seslendirmesiz</p></div>
+<div class="strip" id="s">
+<div class="c"><video src="1_randomania-studio.mp4" controls playsinline preload="metadata"></video><h2>randomania-studio</h2><p>2D Canvas motoru · Kar Fırtınası'ndan</p></div>
+<div class="c"><video src="2_yumurta-stili.mp4" controls playsinline preload="metadata"></video><h2>yumurta-stili</h2><p>3D yumurta kafa · 30 Gün'den</p></div>
+<div class="c"><video src="3_kare-ustasi.mp4" controls playsinline preload="metadata"></video><h2>kare-ustasi</h2><p>Düz 2D · "Su musluğa nasıl gelir?" (yeni)</p></div>
+<div class="c"><video src="4_cizgi-short.mp4" controls playsinline preload="metadata"></video><h2>cizgi-short</h2><p>3D çizgi dünya · skill'in kendi örnek hikâyesi</p></div>
+<div class="c"><video src="5_grafik.mp4" controls playsinline preload="metadata"></video><h2>grafik motoru</h2><p>Hızlı bilgi diyagramı · Türk kahvesi'nden</p></div>
+<div class="c"><video src="6_lemo-opuscar.mp4" controls playsinline preload="metadata"></video><h2>lemo-opuscar</h2><p>Art Deco stili · paketin örnek filmi (yeniden render)</p></div>
+<div class="c"><video src="7_onetake.mp4" controls playsinline preload="metadata"></video><h2>onetake</h2><p>Kesmesiz tek çekim · paketin örneği</p></div>
+<div class="c"><video src="8_vox-collage.mp4" controls playsinline preload="metadata"></video><h2>VOX-COLLAGE-BROLL</h2><p>Kağıt kolaj · paketin örneği</p></div>
+<div class="c"><video src="9_claude-animasyon.mp4" controls playsinline preload="metadata"></video><h2>Claude Animasyon Sistemi</h2><p>Çöp adam hikâye · paketin örneği</p></div>
+<div class="c"><video src="10_openmontage.mp4" controls playsinline preload="metadata"></video><h2>OpenMontage</h2><p>Ajanlı kurgu · paketin örneği</p></div>
+<div class="c"><video src="11_hyperframes.mp4" controls playsinline preload="metadata"></video><h2>hyperframes</h2><p>HTML'den video · örnek</p></div>
+<div class="c"><video src="12_video-shotcraft.mp4" controls playsinline preload="metadata"></video><h2>video-shotcraft</h2><p>Çekim planı akışı · paketin örneği</p></div>
+<div class="c"><video src="13_reels-animasyon.mp4" controls playsinline preload="metadata"></video><h2>reels-animasyon</h2><p>3D çizgi dünya · örnek hikâye (yeni render)</p></div>
+<div class="c"><video src="14_siluet-stili.mp4" controls playsinline preload="metadata" style="aspect-ratio:16/9"></video><h2>siluet-stili (yeni)</h2><p>Siluet çöp adam · 16:9 · paketin örnek hikâyesi (yeniden render)</p></div>
+<div class="c"><video src="15_clipify.mp4" controls playsinline preload="metadata"></video><h2>clipify (yeni)</h2><p>Opus tarzı kelime vurgulu altyazı · 100. Kat üstünde · sesli</p></div>
+<div class="c"><h2>Yapılamayanlar</h2><p>cop-adam-short (örnek hikâyesi yok), ClaudeAnimationBase (p5/p5.brush kurulu değil, internet kapalı), MoneyPrinterTurbo (stok video API ister), capcut-edit (konuşan kafa videosu ister), furkanxtopal (skia kurulu değil), video-use (kurgu aracı, kendi görüntüsü yok), remotion ve motion-canvas (kurulum gerekiyor), Çöp Adam PDF (yalnız talimat).</p></div>
+</div>
+<div class="nav"><button id="p">← Önceki</button><button id="n">Sonraki →</button></div>
+<script>{const s=document.getElementById('s');const go=d=>s.scrollBy({left:d*(s.querySelector('.c').offsetWidth+16),behavior:'smooth'});
+document.getElementById('p').onclick=()=>go(-1);document.getElementById('n').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});}</script>
+</body></html>
