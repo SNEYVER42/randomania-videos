@@ -2,3 +2,5 @@
 *.wav
 *.mux.mp4
 __pycache__/
+story20/ep/
+story20/audio/*.wav
