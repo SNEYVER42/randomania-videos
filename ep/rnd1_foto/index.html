@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:A;src:url(Anton-Regular.ttf)}html,body{margin:0;background:#000}canvas{display:block}</style>
+<span style="font-family:A;position:absolute;opacity:0">A</span><canvas id=c width=1080 height=1920></canvas><script>
+const W=[["Bu", 0.0, 0.16], ["makine", 0.28, 0.8], ["on", 0.88, 0.96], ["saniye", 1.04, 1.36], ["sonrasını", 1.44, 1.84], ["çekiyor", 1.92, 2.4], ["Bit", 2.72, 2.88], ["pazarında", 2.92, 3.36], ["buldun", 3.44, 4.08], ["içinde", 4.16, 4.48], ["yalnızca", 4.56, 5.04], ["dört", 5.12, 5.28], ["poz", 5.36, 5.52], ["var", 5.6, 6.04], ["İlk", 6.24, 6.4], ["fotoğrafı", 6.52, 6.96], ["masadaki", 7.12, 7.52], ["bardağa", 7.6, 7.92], ["çeviriyorsun", 8.0, 8.84], ["Fotoğraf", 9.04, 9.44], ["çıkıyor", 9.48, 10.24], ["bardak", 10.36, 10.56], ["devrilmiş", 10.64, 11.28], ["Oysa", 11.6, 11.88], ["bardak", 11.92, 12.24], ["ayakta", 12.28, 12.96], ["On", 13.2, 13.28], ["saniye", 13.44, 13.76], ["sonra", 13.84, 14.08], ["düşüyor", 14.12, 14.8], ["İkinci", 15.04, 15.36], ["fotoğraf", 15.44, 16.08], ["kapı", 16.24, 16.48], ["aralık", 16.56, 17.16], ["On", 17.36, 17.44], ["saniye", 17.6, 17.92], ["sonra", 18.0, 18.32], ["kapı", 18.48, 18.72], ["kendiliğinden", 18.8, 19.44], ["aralanıyor", 19.52, 20.32], ["Üçüncü", 20.56, 20.88], ["fotoğrafı", 21.0, 21.44], ["sandalyede", 21.6, 22.16], ["otururken", 22.24, 22.72], ["kendine", 22.76, 23.12], ["çeviriyorsun", 23.2, 23.84], ["Fotoğraf", 24.24, 24.64], ["çıkıyor", 24.68, 25.12], ["sandalye", 25.52, 25.96], ["boş", 26.0, 26.52], ["Sen", 26.72, 26.88], ["yoksun", 26.96, 27.6], ["Arkasında", 27.84, 28.32], ["tek", 28.4, 28.56], ["kelime", 28.64, 28.88], ["yazıyor", 28.92, 29.76], ["KAÇ", 29.84, 30.48], ["Ama", 30.72, 30.88], ["kalkamıyorsun", 30.92, 31.88], ["Makine", 32.08, 32.4], ["kendiliğinden", 32.48, 33.12], ["vızıldıyor", 33.16, 33.76], ["ve", 34.0, 34.08], ["dördüncü", 34.16, 34.56], ["fotoğrafı", 34.64, 35.08], ["tükürüyor", 35.12, 35.68], ["Fotoğrafta", 36.08, 36.64], ["sen", 36.76, 36.88], ["yerindesin", 36.96, 37.76], ["gözlerin", 37.84, 38.24], ["açık", 38.32, 38.84], ["Omzunda", 39.04, 39.44], ["bir", 39.52, 39.6], ["el", 39.68, 39.84], ["var", 39.96, 40.16], ["Arkana", 40.56, 40.88], ["bakarsan", 40.96, 41.44], ["ne", 41.52, 41.6], ["görürsün", 41.64, 42.48], ["kaçarsan", 42.56, 43.04], ["ne", 43.12, 43.2], ["olur", 43.28, 43.6]];const DURATION=53.6;window.DURATION=DURATION;
+const MAP=[10,9,2,1,3,4,5,6,7,8];const IM=[];for(let i=0;i<10;i++){const m=new Image();m.src='i'+String(MAP[i]).padStart(2,'0')+'.jpg';IM.push(m)}
+// [start,end,img(1-based),zoom0,zoom1,px0,px1,py0,py1]
+const S=[[0,2.6,3,1.0,1.18,0,0,0,0],[2.6,6.1,4,1.15,1.0,.3,-.3,0,0],[6.1,8.95,5,1.0,1.2,0,0,.2,-.2],[8.95,14.95,6,1.1,1.0,-.3,.3,0,0],
+[14.95,17.25,7,1.0,1.2,0,0,0,0],[17.25,20.45,8,1.2,1.0,.2,-.2,0,0],[20.45,24.1,9,1.0,1.2,0,0,-.2,.2],[24.1,27.75,10,1.15,1.0,-.3,.3,0,0],
+[27.75,30.6,2,1.0,1.25,0,0,0,0],[30.6,36.0,3,1.25,1.0,0,0,.2,-.2],[36.0,54,1,1.0,1.25,0,0,.3,-.2]];
+const FL=[9.0,16.2,24.2,35.1];
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+function ez(u){return u<0?0:u>1?1:u*u*(3-2*u)}
+function draw(im,s,t){const u=(t-s[0])/(s[1]-s[0]);const z=s[3]+(s[4]-s[3])*u;
+ const iw=im.naturalWidth||1125,ih=im.naturalHeight||2000;const k=Math.max(1080/iw,1920/ih)*z;const w=iw*k,h=ih*k;
+ const ox=(w-1080)/2,oy=(h-1920)/2;const px=(s[5]+(s[6]-s[5])*u)*ox,py=(s[7]+(s[8]-s[7])*u)*oy;
+ x.drawImage(im,-ox+px,-oy+py,w,h)}
+function fit(txt,font,maxw){let sz=font;do{x.font=sz+'px A';if(x.measureText(txt).width<=maxw)break;sz-=4}while(sz>30);return sz}
+function stroke(txt,cx,cy,sz,fill,a){x.save();x.globalAlpha=a;x.font=sz+'px A';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+ x.lineWidth=sz*.16;x.strokeStyle='#000';x.strokeText(txt,cx,cy);x.fillStyle=fill;x.fillText(txt,cx,cy);x.restore()}
+function seekf(t){x.fillStyle='#000';x.fillRect(0,0,1080,1920);
+ for(let i=0;i<S.length;i++){const s=S[i];const a=ez((t-(s[0]-.12))/.24);if(t<s[0]-.12||t>s[1]+.3&&i<S.length-1)continue;
+  if(i>0&&t>=s[0]-.12){const p=S[i-1];draw(IM[p[2]-1],p[1]>t?p:{...p},Math.min(t,p[1]))}
+  x.globalAlpha=i==0?1:a;draw(IM[s[2]-1],s,Math.min(t,s[1]));x.globalAlpha=1}
+ // vignette
+ const g=x.createRadialGradient(540,960,500,540,960,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ // flash
+ for(const f of FL){const d=t-f;if(d>=0&&d<.2){x.fillStyle='rgba(255,255,255,'+(.7*(1-d/.2))+')';x.fillRect(0,0,1080,1920)}}
+ // title
+ if(t<4.6){const a=t<.15?t/.15:t>4?1-(t-4)/.6:1;const sz=fit('10 SANİYE SONRA','170',920);
+  const s=fit('10 SANİYE SONRA',170,900);stroke('10 SANİYE',540,250,Math.min(s*1.15,200),'#f2d9a0',a);stroke('SONRA',540,420,Math.min(s*1.15,200),'#fff',a)}
+ // subtitle
+ if(t<43.9){let cur=null;for(const w of W){if(t>=w[1])cur=w}if(cur&&t<cur[2]+.15){const w=cur;const tx=w[0].toUpperCase();const sz=fit(tx,230,900);const pop=1+.12*Math.max(0,1-(t-w[1])/.12);stroke(tx,540,1330,sz*pop,w[0]=='KAÇ'?'#ff4040':'#fff',1)}}
+ // end card
+ if(t>=44.1){const a1=ez((t-44.1)/.25),a2=ez((t-46.2)/.25),a3=ez((t-47.9)/.3);
+  x.fillStyle='rgba(0,0,0,'+(.55*a1)+')';x.fillRect(0,1050,1080,560);
+  stroke('A: ARKANA BAK',540,1190,fit('A: ARKANA BAK',170,900),'#f2d9a0',a1);
+  stroke('B: KAÇ',540,1390,fit('B: KAÇ',170,900),'#ff5a5a',a2);
+  stroke('2. BÖLÜM SİZİN SEÇİMİNİZLE',540,1740,fit('2. BÖLÜM SİZİN SEÇİMİNİZLE',90,940),'#fff',a3)}
+};
+Promise.all([document.fonts.load('100px A'),...IM.map(m=>m.decode().catch(()=>{}))]).then(()=>{window.seek=seekf;});
+</script>
