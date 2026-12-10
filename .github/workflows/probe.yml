@@ -1,0 +1,30 @@
+name: probe-audio
+on:
+  push:
+    paths: ["story20/audio_urls.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Probe
+        run: |
+          mkdir -p story20/probe story20/audio
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            curl -sfL -o "story20/audio/$name.mp3" "$url" || { echo "FAIL $name"; continue; }
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "story20/audio/$name.mp3")
+            echo "$d" > "story20/probe/$name.dur"
+            ffmpeg -v info -i "story20/audio/$name.mp3" -af silencedetect=noise=-32dB:d=0.10 -f null - 2>&1 | grep -E "silence_(start|end)" | sed -E 's/.*(silence_(start|end)): ([0-9.]+).*/\2 \3/' > "story20/probe/$name.sil"
+          done < story20/audio_urls.txt
+      - name: Commit
+        run: |
+          git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
+          git add story20/probe story20/audio; git diff --cached --quiet || git commit -m "probe audio"
+          git pull --rebase -q || true
+          git push
