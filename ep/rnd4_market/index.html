@@ -1,0 +1,34 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:A;src:url(Anton-Regular.ttf)}html,body{margin:0;background:#000}canvas{display:block}</style>
+<span style="font-family:A;position:absolute;opacity:0">A</span><canvas id=c width=1080 height=1920></canvas><script>
+const W=[["Kasiyer", 0.0, 0.48], ["sana", 0.64, 0.88], ["henüz", 0.96, 1.2], ["aldığın", 1.28, 1.76], ["ürünlerin", 1.8, 2.16], ["fişini", 2.24, 2.56], ["uzatıyor", 2.64, 3.4], ["Gece", 3.68, 4.0], ["iki", 4.08, 4.24], ["kırk", 4.32, 4.88], ["Tek", 5.12, 5.28], ["açık", 5.32, 5.52], ["yer", 5.6, 5.76], ["köşedeki", 5.92, 6.32], ["market", 6.4, 6.88], ["ve", 6.96, 7.04], ["sepetinde", 7.12, 7.6], ["yalnızca", 7.68, 8.16], ["ekmek", 8.24, 8.56], ["var", 8.64, 9.2], ["Fişte", 9.28, 9.6], ["saat", 9.68, 9.92], ["iki", 10.0, 10.16], ["elli", 10.24, 10.4], ["beş", 10.48, 10.6], ["yazıyor", 10.64, 11.44], ["on", 11.52, 11.6], ["beş", 11.68, 11.8], ["dakika", 11.84, 12.16], ["sonrası", 12.24, 12.8], ["Altında", 13.2, 13.6], ["liste", 13.8, 14.08], ["ekmek", 14.48, 15.2], ["süt", 15.28, 15.84], ["tuz", 15.88, 16.24], ["En", 16.64, 16.72], ["altta", 16.8, 17.12], ["el", 17.2, 17.36], ["yazısıyla", 17.4, 18.2], ["Kapıyı", 18.4, 18.76], ["kilitle", 18.8, 19.36], ["Kasiyer", 19.84, 20.24], ["ilk", 20.4, 20.48], ["kez", 20.56, 20.72], ["başını", 20.8, 21.04], ["kaldırıyor", 21.12, 21.68], ["Gülümsemiyor", 22.08, 22.8], ["Eksiklerin", 23.2, 23.76], ["var", 23.88, 24.24], ["diyor", 24.32, 24.84], ["Arkandaki", 25.04, 25.6], ["cam", 25.72, 25.84], ["kapı", 25.92, 26.16], ["kendiliğinden", 26.24, 26.88], ["kilitleniyor", 26.92, 27.8], ["Dışarıda", 28.0, 28.4], ["sokak", 28.48, 28.72], ["lambaları", 28.8, 29.28], ["birer", 29.44, 29.68], ["birer", 29.76, 30.0], ["sönüyor", 30.08, 30.72], ["Tezgâhtaki", 30.88, 31.52], ["yazıcı", 31.56, 31.92], ["kendiliğinden", 32.0, 32.64], ["çalışıp", 32.72, 33.12], ["fişe", 33.36, 33.6], ["yeni", 33.68, 33.84], ["bir", 33.92, 34.0], ["satır", 34.08, 34.32], ["ekliyor", 34.4, 35.28], ["Sen", 35.36, 36.0], ["A:", 36.32, 36.56], ["Süt", 37.04, 37.2], ["ve", 37.28, 37.36], ["tuzu", 37.4, 37.6], ["alıp", 37.68, 37.92], ["listeyi", 38.04, 38.28], ["tamamlarsın", 38.32, 39.44], ["B:", 39.52, 40.08], ["Sepeti", 40.2, 40.48], ["bırakıp", 40.52, 40.88], ["depo", 41.04, 41.2], ["kapısından", 41.28, 41.76], ["kaçarsın", 41.84, 42.8], ["Yorumlara", 42.84, 43.28], ["yaz", 43.32, 43.84], ["ikinci", 43.92, 44.16], ["bölüm", 44.24, 44.48], ["sizin", 44.64, 44.88], ["seçiminizle", 44.96, 45.84]];const DURATION=48.5;window.DURATION=DURATION;const CF=0.25;
+const MAP=["m01.jpg", "m02.jpg", "m03.jpg", "m04.jpg", "m05.jpg", "m06.jpg", "m07.jpg", "m08.jpg", "m09.jpg", "m10.jpg"];const IM=MAP.map(f=>{const m=new Image();m.src=f;return m});
+const S=[[0, 3.55, 1, 1.0, 1.18, 0, 0, 0, 0], [3.55, 5.0, 2, 1.15, 1.0, 0.3, -0.3, 0, 0], [5.0, 9.15, 3, 1.0, 1.2, 0, 0, 0.2, -0.2], [9.15, 16.5, 4, 1.1, 1.0, -0.2, 0.2, 0, 0], [16.5, 19.7, 2, 1.2, 1.0, -0.2, 0.2, 0, 0], [19.7, 23.0, 5, 1.0, 1.22, 0, 0, 0, 0], [23.0, 24.95, 1, 1.2, 1.0, 0.2, -0.2, 0, 0], [24.95, 27.9, 6, 1.0, 1.2, 0, 0, 0.1, -0.1], [27.9, 30.8, 7, 1.1, 1.0, -0.2, 0.2, 0, 0], [30.8, 36.2, 10, 1.0, 1.25, 0, 0, 0, 0], [36.2, 39.5, 8, 1.15, 1.0, 0.3, -0.3, 0, 0], [39.5, 49.5, 9, 1.0, 1.2, 0, 0, 0.1, -0.1]];const FL=[26.9, 28.6, 29.3, 30.0];
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+function ez(u){return u<0?0:u>1?1:u*u*(3-2*u)}
+function draw(im,s,t){const u=Math.min(1,Math.max(0,(t-s[0])/(s[1]-s[0])));const z=s[3]+(s[4]-s[3])*u;
+ const iw=im.naturalWidth||1125,ih=im.naturalHeight||2000;const k=Math.max(1080/iw,1920/ih)*z;const w=iw*k,h=ih*k;
+ const ox=(w-1080)/2,oy=(h-1920)/2;const px=(s[5]+(s[6]-s[5])*u)*ox,py=(s[7]+(s[8]-s[7])*u)*oy;
+ x.drawImage(im,-ox+px,-oy+py,w,h)}
+function fit(txt,font,maxw){let sz=font;do{x.font=sz+'px A';if(x.measureText(txt).width<=maxw)break;sz-=4}while(sz>30);return sz}
+function stroke(txt,cx,cy,sz,fill,a){x.save();x.globalAlpha=a;x.font=sz+'px A';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+ x.lineWidth=sz*.16;x.strokeStyle='#000';x.strokeText(txt,cx,cy);x.fillStyle=fill;x.fillText(txt,cx,cy);x.restore()}
+function seekf(t){x.fillStyle='#000';x.fillRect(0,0,1080,1920);
+ let cur=0;for(let i=0;i<S.length;i++)if(t>=S[i][0])cur=i;
+ const s=S[cur];
+ if(cur>0&&t<s[0]+CF){const p=S[cur-1];draw(IM[p[2]-1],p,Math.min(t,p[1]))}
+ x.globalAlpha=cur>0?ez((t-s[0])/CF):1;draw(IM[s[2]-1],s,t);x.globalAlpha=1;
+ const g=x.createRadialGradient(540,960,500,540,960,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ for(const f of FL){const d=t-f;if(d>=0&&d<.2){x.fillStyle='rgba(255,255,255,'+(.6*(1-d/.2))+')';x.fillRect(0,0,1080,1920)}}
+ if(t<4.6){const a=t<.15?t/.15:t>4?1-(t-4)/.6:1;
+  stroke("ALMADIĞIN ÜRÜNLERİN",540,250,Math.min(fit("ALMADIĞIN ÜRÜNLERİN",135,880),135),"#6ff",a);stroke("FİŞİ",540,390,Math.min(fit("FİŞİ",135,880),135),"#ff6ad5",a)}
+ if(t<36.2){let w0=null;for(const w of W){if(t>=w[1])w0=w}if(w0&&t<w0[2]+.15){const tx=w0[0].replace(/[.,:;?!]/g,'').toUpperCase();const sz=fit(tx,125,760);const pop=1+.12*Math.max(0,1-(t-w0[1])/.12);stroke(tx,540,1330,sz*pop,'#fff',1)}}
+ if(t>=36.3){const a1=ez((t-36.3)/.25),a2=ez((t-39.5)/.25),a3=ez((t-42.9)/.3);
+  x.fillStyle='rgba(0,0,0,'+(.55*a1)+')';x.fillRect(0,1000,1080,640);
+  const A=["A: LİSTEYİ TAMAMLA", "SÜT VE TUZU AL"],B=["B: KAÇ", "DEPO KAPISINDAN"];
+  stroke(A[0],540,1130,fit(A[0],100,860),"#6ff",a1);stroke(A[1],540,1230,fit(A[1],70,860),'#fff',a1);
+  stroke(B[0],540,1380,fit(B[0],100,860),"#ff6ad5",a2);stroke(B[1],540,1480,fit(B[1],70,860),'#fff',a2);
+  stroke('2. BÖLÜM SİZİN SEÇİMİNİZLE',540,1740,fit('2. BÖLÜM SİZİN SEÇİMİNİZLE',64,900),'#fff',a3)}
+};
+Promise.all([document.fonts.load('100px A'),...IM.map(m=>m.decode().catch(()=>{}))]).then(()=>{window.seek=seekf;});
+</script>
