@@ -131,8 +131,8 @@ def frame(p,s,t,w,h,module=None):
  if module: module.draw(c,t,d,s,p)
  else: default_scene(c,t,d,s,p)
  # Continuous deterministic camera move with zero random jitter.
- z=1+float(s.get('zoom',.035))*ease(t/d); cw=int(BASE_W/z); ch=int(BASE_H/z)
- c.im=c.im.crop(((BASE_W-cw)//2,(BASE_H-ch)//2,(BASE_W+cw)//2,(BASE_H+ch)//2)).resize((BASE_W,BASE_H),Image.Resampling.BICUBIC); c.d=ImageDraw.Draw(c.im)
+ z=1+float(s.get('zoom',.035))*ease(t/d); cw=BASE_W/z; ch=BASE_H/z
+ c.im=c.im.resize((BASE_W,BASE_H),Image.Resampling.BICUBIC,box=((BASE_W-cw)/2,(BASE_H-ch)/2,(BASE_W+cw)/2,(BASE_H+ch)/2)); c.d=ImageDraw.Draw(c.im)
  caption(c,s,t)
  if p.get('handle'): c.text(p['handle'],360,1180,22,c.p['ink'])
  return c.im.resize((w,h),Image.Resampling.LANCZOS)
