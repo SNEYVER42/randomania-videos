@@ -1,0 +1,38 @@
+name: align-audio
+on:
+  push:
+    paths: ["align_jobs/*.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq
+      - name: Measure duration and pauses
+        run: |
+          mkdir -p align
+          for job in align_jobs/*.json; do
+            name=$(jq -r .name "$job"); url=$(jq -r .audio_url "$job")
+            [ -f "align/$name.json" ] && continue
+            curl -sfL -o /tmp/a.mp3 "$url" || { echo "download failed: $name"; continue; }
+            python3 - "$name" <<'PY'
+          import json,re,subprocess,sys
+          n=sys.argv[1]
+          dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0','/tmp/a.mp3']).decode())
+          r=subprocess.run(['ffmpeg','-i','/tmp/a.mp3','-af','silencedetect=noise=-32dB:d=0.1','-f','null','-'],capture_output=True,text=True).stderr
+          st=[float(x) for x in re.findall(r'silence_start: ([\d.]+)',r)]
+          en=[float(x) for x in re.findall(r'silence_end: ([\d.]+)',r)]
+          json.dump({'duration':dur,'silences':[[a,b] for a,b in zip(st,en)]},open(f'align/{n}.json','w'))
+          PY
+            echo "done: $name"
+          done
+      - name: Commit
+        run: |
+          git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
+          git add align; git diff --cached --quiet || git commit -m "Ses süre ve duraklama ölçümü"
+          git pull --rebase -q || true
+          git push
