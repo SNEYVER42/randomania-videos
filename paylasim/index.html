@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Randomaniatr Videoları</title><meta name="claude:search" content="Randomania videolarının paylaşım durumu panosu. Her video için önizleme, başlık ve durum (paylaşıldı, planlı, sırada) gösterir.">
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0f1220);--ink:light-dark(#141633,#f2f0ff);--card:light-dark(#fff,#181c30)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+header{padding:24px 16px 4px}h1{margin:0;font-size:clamp(26px,6vw,40px)}header p{margin:4px 0;opacity:.7}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:14px 16px 32px}
+.c{background:var(--card);border-radius:14px;padding:8px}.c video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;display:block}
+.c h2{font-size:15px;margin:8px 4px 4px}.b{margin:0 4px 4px;font-weight:700;font-size:13px;color:var(--k)}.b::before{content:"● "}</style></head><body>
+<header><h1>Randomaniatr Videoları</h1><p id="cnt" style="font-weight:600;opacity:1">Yükleniyor…</p><p id="st">Durum: GitHub ortak liste (paylasim/randomania.csv) · canlı</p></header><main class="g" id="g"></main>
+<script>
+const R='';
+const M={Ara:0,Oca:1,Şub:2};
+function parse(t){const o=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);o.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);o.push(r)}return o}
+function info(d){d=d.trim();let m;
+ if(/^paylaşıldı/i.test(d))return{t:'Paylaşıldı'+(d.slice(10).trim()?' · '+d.slice(10).trim():''),k:'#2fbf71',s:9e3,c:'p'};
+ if(m=d.match(/^(\d+) (\w+) (\d\d:\d\d) planlı/))return{t:`Planlı · ${m[1]} ${m[2]} ${m[3]}`,k:'#3b82f6',s:(M[m[2]]??5)*100+ +m[1],c:'l'};
+ if(m=d.match(/(\d+) (\w+) (\d\d:\d\d)/))return{t:`Sırada · ${m[1]} ${m[2]} ${m[3]}`,k:'#eab308',s:(M[m[2]]??5)*100+ +m[1],c:'s'};
+ return{t:'Sırada bekliyor',k:'#eab308',s:5e3,c:'s'}}
+fetch('randomania.csv?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
+ const rows=parse(t.replace(/^\uFEFF/,'')).slice(1).filter(r=>r[0]).map(([k,f,b,d])=>({k,b,...info(d||'')})).sort((a,b)=>a.s-b.s);
+ const g=document.getElementById('g');
+ for(const v of rows){const a=document.createElement('article');a.className='c';
+  a.innerHTML=`<video src="../previews/${v.k}.mp4#t=0.5" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture></video><h2></h2><p class="b"></p>`;
+  a.querySelector('h2').textContent=v.b;const p=a.querySelector('.b');p.textContent=v.t;p.style.setProperty('--k',v.k);g.appendChild(a)}
+ const n=c=>rows.filter(r=>r.c==c).length;
+ document.getElementById('cnt').innerHTML=`<span style="color:#2fbf71">● Paylaşıldı: ${n('p')}</span>   <span style="color:#3b82f6">● Planlı: ${n('l')}</span>   <span style="color:#eab308">● Sırada: ${n('s')}</span>`;
+}).catch(e=>{document.getElementById('cnt').textContent='Liste GitHub\'dan okunamadı ('+e+'). Sayfayı yenileyin.'});
+</script></body></html>
