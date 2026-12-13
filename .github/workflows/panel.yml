@@ -1,0 +1,24 @@
+name: panel
+# Sadece paylasim/ ve previews/ klasörlerini GitHub Pages'e yayınlar (dev videolar hariç, hızlı).
+on:
+  push:
+    paths: ['paylasim/**', 'previews/**']
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            paylasim
+            previews
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - run: mkdir site && cp -r paylasim previews site/
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
