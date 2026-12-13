@@ -19,7 +19,7 @@ fetch('randomania.csv?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.te
  const rows=parse(t.replace(/^\uFEFF/,'')).slice(1).filter(r=>r[0]).map(([k,f,b,d])=>({k,b,...info(d||'')})).sort((a,b)=>a.s-b.s);
  const g=document.getElementById('g');
  for(const v of rows){const a=document.createElement('article');a.className='c';
-  a.innerHTML=`<video src="../previews/${v.k}.mp4#t=0.5" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture></video><h2></h2><p class="b"></p>`;
+  a.innerHTML=`<video src="/randomania-videos/previews/${v.k}.mp4#t=0.5" controls playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture></video><h2></h2><p class="b"></p>`;
   a.querySelector('h2').textContent=v.b;const p=a.querySelector('.b');p.textContent=v.t;p.style.setProperty('--k',v.k);g.appendChild(a)}
  const n=c=>rows.filter(r=>r.c==c).length;
  document.getElementById('cnt').innerHTML=`<span style="color:#2fbf71">● Paylaşıldı: ${n('p')}</span>   <span style="color:#3b82f6">● Planlı: ${n('l')}</span>   <span style="color:#eab308">● Sırada: ${n('s')}</span>`;
