@@ -2,7 +2,7 @@ name: previews
 # paylasim/randomania.csv'deki her satır için previews/<anahtar>.mp4 (540p) yoksa final/'den üretir.
 on:
   push:
-    paths: ['final/**', 'paylasim/randomania.csv']
+    paths: ['final/**', 'paylasim/randomania.csv', 'paylasim/plan.csv']
   workflow_dispatch:
 concurrency: previews
 jobs:
@@ -22,7 +22,7 @@ jobs:
       - name: make previews
         run: |
           mkdir -p previews
-          tail -n +2 paylasim/randomania.csv | python3 -c "import csv,sys;[print(r[0],r[1]) for r in csv.reader(sys.stdin) if len(r)>1]" | while read k f; do
+          { tail -n +2 paylasim/randomania.csv | python3 -c "import csv,sys;[print(r[0],r[1]) for r in csv.reader(sys.stdin) if len(r)>1]"; tail -n +2 paylasim/plan.csv | python3 -c "import csv,sys;[print(r[1][:-4],r[1]) for r in csv.reader(sys.stdin) if len(r)>4 and r[1].endswith('.mp4') and any(r[2:5])]"; } | while read k f; do
             [ -f "previews/$k.mp4" ] && continue
             url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/final/$f"
             curl -sfL -o /tmp/in.mp4 "$url" || { echo "yok: $f"; continue; }

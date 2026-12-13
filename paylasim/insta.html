@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3 insta videolar</title>
+<style>:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0f1220);--ink:light-dark(#141633,#f2f0ff);--card:light-dark(#fff,#181c30)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+header{padding:24px 16px 4px}h1{margin:0;font-size:clamp(26px,6vw,40px)}header p{margin:4px 0;opacity:.7}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:14px 16px 32px}
+.c{background:var(--card);border-radius:14px;padding:8px}.c video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#000;display:block}
+.c h2{font-size:15px;margin:8px 4px 4px}.b{margin:2px 4px;font-size:13px;font-weight:600}.p{color:#2fbf71}.l{color:#3b82f6}.s{color:#eab308}</style></head><body>
+<header><h1>3 insta videolar</h1><p id="cnt" style="font-weight:600;opacity:1">Yükleniyor…</p><p>Kaynak: GitHub paylasim/plan.csv · canlı</p></header><main class="g" id="g"></main>
+<script>{
+const A=['merak','bunu','gizli'];
+function parse(t){const o=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);o.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);o.push(r)}return o}
+const cls=d=>/paylaşıldı/i.test(d)?'p':/planlı/i.test(d)?'l':'s';
+fetch('plan.csv?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
+ const rows=parse(t.replace(/^﻿/,'')).slice(1).filter(r=>r[1]&&(r[2]||r[3]||r[4]));
+ const g=document.getElementById('g'),n={p:0,l:0,s:0};
+ for(const r of rows){const a=document.createElement('article');a.className='c';const k=r[1].replace(/\.mp4$/,'');
+  a.innerHTML=`<video src="../previews/${k}.mp4#t=0.5" controls playsinline preload="metadata"></video><h2></h2>`;
+  a.querySelector('h2').textContent=r[0];
+  A.forEach((h,i)=>{const d=(r[i+2]||'sırada').trim(),p=document.createElement('p'),c=cls(d);n[c]++;p.className='b '+c;p.textContent=h+': '+d;a.appendChild(p)});
+  g.appendChild(a)}
+ document.getElementById('cnt').innerHTML=`<span class="p">● Paylaşıldı: ${n.p}</span>   <span class="l">● Planlı: ${n.l}</span>   <span class="s">● Sırada: ${n.s}</span> <small>(hesap başına)</small>`;
+}).catch(e=>{document.getElementById('cnt').textContent='Liste okunamadı ('+e+')'});
+}</script></body></html>
