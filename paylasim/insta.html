@@ -12,6 +12,7 @@ function parse(t){const o=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){c
 const cls=d=>/paylaşıldı/i.test(d)?'p':/planlı/i.test(d)?'l':'s';
 fetch('plan.csv?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
  const rows=parse(t.replace(/^﻿/,'')).slice(1).filter(r=>r[1]&&(r[2]||r[3]||r[4]));
+ rows.sort((x,y)=>[2,3,4].every(i=>/paylaşıldı/i.test(x[i]))-[2,3,4].every(i=>/paylaşıldı/i.test(y[i])));
  const g=document.getElementById('g'),n={p:0,l:0,s:0};
  for(const r of rows){const a=document.createElement('article');a.className='c';const k=r[1].replace(/\.mp4$/,'');
   a.innerHTML=`<video src="/randomania-videos/previews/${k}.mp4#t=0.5" controls playsinline preload="metadata"></video><h2></h2>`;
