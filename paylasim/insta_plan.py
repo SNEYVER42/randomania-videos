@@ -1,0 +1,75 @@
+"""3 insta hesabi: Buffer <-> plan.csv esitle, kanal basina 10 planliya tamamla (gunde 2: ogle 10-14, aksam 17-22).
+MODE=probe: sema yazdirir. MODE=dry: yapacagini yazar. MODE=live: planlar. Buffer GraphQL semasi dogrulanmadi: ilk calistirmada probe/dry bak."""
+import csv, io, json, os, random, re, sys, urllib.request
+from datetime import datetime, timedelta, timezone
+TR = timezone(timedelta(hours=3)); MODE = os.environ.get("MODE", "dry")
+TOKEN = os.environ["BUFFER_TOKEN_INSTA"]; API = os.environ.get("BUFFER_API", "https://api.buffer.com")
+CH = {2: "6b1652f05ead0a865d4062ac", 3: "6b16533b5ead0a865d4064c9", 4: "6b1653855ead0a865d40671a"}
+AYLAR = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"]
+SKIP = {"renk_savasi_01.mp4","test_paralel.mp4","v9_tarih_yeralti.mp4","v9_simulasyon_altin.mp4"}
+RAW = "https://raw.githubusercontent.com/SNEYVER42/randomania-videos/main/final/"
+
+def gql(q, v=None):
+    r = urllib.request.Request(API, json.dumps({"query": q, "variables": v or {}}).encode(),
+        {"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"})
+    d = json.load(urllib.request.urlopen(r, timeout=60))
+    if d.get("errors"): sys.exit("GQL HATA: " + json.dumps(d["errors"], ensure_ascii=False)[:1500])
+    return d["data"]
+
+if MODE == "probe":
+    for t in ("Query", "Mutation", "CreatePostInput", "PostsInput", "PostsFilterInput", "AssetsInput"):
+        d = gql('query($n:String!){__type(name:$n){fields{name args{name type{name kind ofType{name}}}} inputFields{name type{name kind ofType{name}}}}}', {"n": t})
+        print(t, json.dumps(d["__type"], ensure_ascii=False)[:1800])
+    sys.exit()
+
+ORG = os.environ.get("BUFFER_ORG", "6b165281eb0dc96aece224de")
+def posts(ch):
+    out, after = [], None
+    while True:
+        d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,draft,error]},sort:[{field:dueAt,direction:asc}]},first:100,after:$a){edges{node{id status dueAt}}pageInfo{endCursor hasNextPage}}}',
+                {"o": ORG, "c": [ch], "a": after})["posts"]
+        out += [e["node"] for e in d["edges"]]
+        if not d["pageInfo"]["hasNextPage"]: return out
+        after = d["pageInfo"]["endCursor"]
+
+raw = open("paylasim/plan.csv", encoding="utf-8-sig").read()
+rows = list(csv.reader(raw.splitlines())); hdr, body = rows[0], rows[1:]
+q = {e["file"].split("/")[-1]: e.get("ig") for e in json.load(open("queue.json"))}
+now = datetime.now(TR); sent_n = new = 0; hata = []
+def fmt(dt): return f"{dt.day} {AYLAR[dt.month-1]} {dt:%H:%M} planlı"
+for c, ch in CH.items():
+    ps = posts(ch); hata += [p["id"] for p in ps if p["status"] == "error"]
+    by = {}
+    for p in ps:
+        if p["dueAt"]: by[datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR).strftime("%Y-%m-%d %H:%M")] = p
+    for r in body:  # planli -> paylasildi (Buffer'da gonderilmis ise)
+        m = re.match(r"(\d+) (\w+) (\d\d:\d\d) planlı", r[c])
+        if m:
+            mo = AYLAR.index(m[2]) + 1; yr = now.year + (1 if mo < now.month - 6 else 0)
+            p = by.get(f"{yr}-{mo:02d}-{int(m[1]):02d} {m[3]}")
+            if p and p["status"] == "sent": r[c] = f"paylaşıldı {m[1]} {m[2]}"; sent_n += 1
+    sched = [datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR) for p in ps if p["status"] == "scheduled"]
+    need = 10 - len(sched)
+    stock = [r for r in body if r[c] == "sırada" and os.path.exists("final/" + r[1]) and r[1] not in SKIP and not r[1].startswith("gece") and "test" not in r[1].lower()]
+    random.shuffle(stock); last_cat = None; day = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    while need > 0 and stock and day < now + timedelta(days=30):
+        for lo, hi in ((10, 14), (17, 22)):
+            if need <= 0: break
+            if any(s.date() == day.date() and lo <= s.hour < hi for s in sched): continue
+            for _ in range(20):
+                due = day.replace(hour=random.randint(lo, hi - 1), minute=random.randint(0, 59))
+                if due > now + timedelta(minutes=15) and all(abs((due - s).total_seconds()) > 1800 for s in sched): break
+            else: continue
+            i = next((k for k, r in enumerate(stock) if r[1].split("_")[0] != last_cat), 0); r = stock.pop(i); last_cat = r[1].split("_")[0]
+            text = q.get(r[1]) or f"{r[0]} 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels"
+            print(f"[{MODE}] kanal{c} {r[1]} -> {due:%Y-%m-%d %H:%M}")
+            if MODE == "live":
+                gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename}}', {"i": {"channelId": ch, "schedulingType": "automatic", "mode": "customScheduled",
+                    "dueAt": due.isoformat(), "text": text, "assets": {"videos": [{"url": RAW + r[1]}]}, "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}})
+                r[c] = fmt(due)
+            sched.append(due); need -= 1; new += 1
+        day += timedelta(days=1)
+if MODE == "live" or sent_n:
+    b = io.StringIO(); w = csv.writer(b, lineterminator="\n"); w.writerow(hdr); w.writerows(body)
+    open("paylasim/plan.csv", "wb").write(b"\xef\xbb\xbf" + b.getvalue().encode())
+print(f"yeni={new} paylasildi={sent_n} hata={hata}")
