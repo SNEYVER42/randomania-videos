@@ -1,12 +1,12 @@
 name: insta-plan
 on:
-  schedule: [{cron: '17 6 * * *'}]   # her gun 09:17 Istanbul
+  schedule: [{cron: '30 20 * * *'}]   # her gun 23:30 Istanbul
   workflow_dispatch:
     inputs:
       mode: {description: 'probe | dry | live', default: 'dry'}
 permissions:
   contents: write
-concurrency: insta-plan
+concurrency: paylasim-yazma
 jobs:
   plan:
     runs-on: ubuntu-latest

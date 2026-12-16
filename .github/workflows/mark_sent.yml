@@ -3,6 +3,7 @@ on:
   schedule: [{cron: '30 20 * * *'}]   # 23:30 TR, günün paylaşımından sonra
   workflow_dispatch:
 permissions: {contents: write, actions: write}
+concurrency: paylasim-yazma
 jobs:
   run:
     runs-on: ubuntu-latest

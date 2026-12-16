@@ -1,11 +1,11 @@
 name: randomania-plan
 on:
-  schedule: [{cron: '35 20 * * *'}]   # her gun 23:35 Istanbul
+  schedule: [{cron: '30 20 * * *'}]   # her gun 23:30 Istanbul
   workflow_dispatch:
     inputs:
       mode: {description: 'dry | live', default: 'dry'}
 permissions: {contents: write, actions: write}
-concurrency: randomania-plan
+concurrency: paylasim-yazma
 jobs:
   plan:
     runs-on: ubuntu-latest
