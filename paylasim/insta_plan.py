@@ -17,9 +17,9 @@ def gql(q, v=None):
     return d["data"]
 
 if MODE == "probe":
-    for t in ("CreatePostInput", "PostsFiltersInput", "PostInputMetaData", "InstagramPostMetadataInput", "AssetsInput", "VideoAssetInput", "PostAssetsInput", "Post", "CreatePostPayload", "PostStatus"):
-        d = gql('query($n:String!){__type(name:$n){name inputFields{name type{name kind ofType{name kind ofType{name kind ofType{name}}}}} enumValues{name}}}', {"n": t})
-        print(t, json.dumps(d["__type"], ensure_ascii=False)[:2500])
+    for t in ("AssetInput", "Mutation"):
+        d = gql('query($n:String!){__type(name:$n){name inputFields{name type{name kind ofType{name kind ofType{name}}}} fields{name args{name type{name kind ofType{name}}}}}}', {"n": t})
+        print(t, json.dumps(d["__type"], ensure_ascii=False)[:6000])
     sys.exit()
 
 ORG = os.environ.get("BUFFER_ORG", "6b165281eb0dc96aece224de")
