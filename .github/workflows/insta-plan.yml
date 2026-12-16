@@ -21,7 +21,7 @@ jobs:
       - run: python3 paylasim/insta_plan.py
         env:
           BUFFER_TOKEN_INSTA: ${{ secrets.BUFFER_TOKEN_INSTA }}
-          MODE: ${{ github.event.inputs.mode || 'live' }}
+          MODE: ${{ github.event.inputs.mode || 'dry' }}
       - name: Commit
         run: |
           git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
