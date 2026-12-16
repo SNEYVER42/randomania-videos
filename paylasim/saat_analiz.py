@@ -1,6 +1,6 @@
 """Buffer'da gonderilmis paylasimlarin metriklerinden en iyi yarim saatlik dilimleri bulur.
 Env: BUFFER_TOKEN, OUT (json yolu). Org'daki tum kanallar kullanilir.
-Skor: goruntulenme / ayni kanalin medyan goruntulenmesi (platformlar arasi karsilastirilabilir).
+Skor (medyan, tek viral video sapitmasin): goruntulenme / ayni kanalin medyan goruntulenmesi (platformlar arasi karsilastirilabilir).
 hazir=True ancak en az 3 dilimde >= MIN_N paylasim olunca. Planlayicilar bu dosyayi okur."""
 import json, os, statistics, sys, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -19,7 +19,7 @@ def ozet(kayit):  # kayit: [(kanal, datetime, views)]
     med = {c: statistics.median([v for k, _, v in kayit if k == c]) or 1 for c in {k for k, _, _ in kayit}}
     sl = {}
     for c, t, v in kayit: sl.setdefault(dilim(t), []).append(v / med[c])
-    slot = {k: {"n": len(v), "skor": round(statistics.mean(v), 3)} for k, v in sorted(sl.items())}
+    slot = {k: {"n": len(v), "skor": round(statistics.median(v), 3)} for k, v in sorted(sl.items())}
     yeterli = [k for k, s in slot.items() if s["n"] >= MIN_N]
     return {"guncelleme": datetime.now(TR).strftime("%Y-%m-%d %H:%M"), "paylasim": len(kayit),
             "hazir": len(yeterli) >= 3, "en_iyi": sorted(yeterli, key=lambda k: -slot[k]["skor"])[:4], "slotlar": slot}
