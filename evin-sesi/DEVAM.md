@@ -90,12 +90,18 @@ Yeni sohbette önce bunu oku, sonra devam et.
 ## Son durum (16 Aralık 2026)
 - 33 bölüm HTML teslim edildi. Kullanıcı üretmeye başladı.
 - **Uyku sahnesi (bebek kendini pışpışlayıp uyuyor):**
-  - Birkaç deneme yapıldı. Son klip KULLANILABİLİR, yeniden üretilmeyecek.
-  - Son klipte: kuzu yastıkta, sol el kalçayı pışpışlıyor, esneme var, gülümseyerek uyuyor.
-  - CapCut için öneriler:
-    - 2–6 sn arası 1.2x hız
-    - "soft tap" sesi 4–5 kez
-    - Sonda fade to black
+  - 16 Ara 2026: Kullanıcı son klibe "OLMADI" dedi. Önceki "kullanılabilir" notu geçersiz.
+  - Hatalar:
+    - 0–3,5 sn gözler kocaman açık, kameraya bakıyor.
+    - Pışpış yok: el diz/uylukta duruyor, sadece kıpırdıyor.
+    - Esneme ve gülümseyerek uyuma iyi.
+  - Yeni prompt verildi:
+    - Kamera baştan sabit (push-in yok).
+    - Gözler ilk kareden ağır kapalı.
+    - El kalçanın en üst noktasında, "NOT on her knee and NOT on her thigh".
+    - Saniyede 1 belirgin vuruş, el bir el boyu kalkıp iniyor.
+  - Kurtarma alternatifi: mevcut klibin 3,8–8 sn'si + fade-in + CapCut "soft tap" sesi.
+  - Bu sahne episodes33.py içinde değil (ayrı istek).
 - **Bekleyen:** kullanıcının 33 bölümden ürettiği kliplerdeki hata ve filtre geri bildirimleri.
   - Hata gelirse sadece o klibi düzelt.
   - Düzeltmeyi `episodes33.py` dosyasına da işle.
