@@ -32,6 +32,7 @@ def posts(ch):
         if not d["pageInfo"]["hasNextPage"]: return out
         after = d["pageInfo"]["endCursor"]
 
+SAAT = json.load(open("paylasim/saatler_insta.json")) if os.path.exists("paylasim/saatler_insta.json") else {}
 raw = open("paylasim/plan.csv", encoding="utf-8-sig").read()
 import subprocess
 FINAL = set(subprocess.check_output(["git","ls-tree","--name-only","HEAD","final/"],text=True).replace("final/","").split())
@@ -60,7 +61,10 @@ for c, ch in CH.items():
             if need <= 0: break
             if any(s.date() == day.date() and lo <= s.hour < hi for s in sched): continue
             for _ in range(20):
-                due = day.replace(hour=random.randint(lo, hi - 1), minute=random.randint(0, 59))
+                iyi = [k for k in SAAT.get("en_iyi", []) if lo <= int(k[:2]) < hi]
+                if SAAT.get("hazir") and iyi and random.random() < 0.8:  # %80 en iyi dilim, %20 deneme
+                    h, m = map(int, random.choice(iyi).split(":")); due = day.replace(hour=h, minute=m + random.randint(0, 29))
+                else: due = day.replace(hour=random.randint(lo, hi - 1), minute=random.randint(0, 59))
                 if due > now + timedelta(minutes=15) and all(abs((due - s).total_seconds()) > 1800 for s in sched): break
             else: continue
             i = next((k for k, r in enumerate(stock) if r[1].split("_")[0] != last_cat), 0); r = stock.pop(i); last_cat = r[1].split("_")[0]

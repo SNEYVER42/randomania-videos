@@ -39,6 +39,7 @@ now = datetime.now(TR)
 assert parse("2", "Oca", "20:10", datetime(2026, 12, 20, tzinfo=TR)).year == 2027
 rows = list(csv.reader(open(CSV, encoding="utf-8-sig").read().splitlines())); hdr, body = rows[0], rows[1:]
 log = set(open(LOG, encoding="utf-8").read().split()) if os.path.exists(LOG) else set()
+SAAT = json.load(open("paylasim/saatler_randomania.json")) if os.path.exists("paylasim/saatler_randomania.json") else {}
 ab = {r[0]: (r[2], r[3]) for r in csv.reader(open("paylasim/ab_secenekleri.csv", encoding="utf-8-sig")) if len(r) >= 4}
 
 P = {ch: posts(ch) for ch in (IG, TT, YT)}
@@ -68,7 +69,9 @@ new = 0
 for r in stock:
     if need <= 0: break
     due = when(r)
-    if not 20 <= due.hour < 22: due = due.replace(hour=20 + random.randint(0, 1), minute=random.choice(range(0, 60, 5)))
+    if SAAT.get("hazir") and random.random() < 0.8:  # %80 en iyi dilim, %20 deneme
+        h, m = map(int, random.choice(SAAT["en_iyi"]).split(":")); due = due.replace(hour=h, minute=m + random.choice(range(0, 30, 5)))
+    elif not 20 <= due.hour < 22: due = due.replace(hour=20 + random.randint(0, 1), minute=random.choice(range(0, 60, 5)))
     while due.date() in busy or due <= now + timedelta(minutes=30): due += timedelta(days=1)
     text, title = caption(r)
     print(f"[{MODE}] {r[1]} -> {due:%Y-%m-%d %H:%M}")
