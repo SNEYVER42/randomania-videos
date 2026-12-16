@@ -15,3 +15,9 @@ Yeni video çıkınca:
 - **Randomania** (`randomania.csv`): yalnız A/B seçimli hikâyeler ve Gemini videoları.
 - **3 insta hesabı** (`plan.csv`, @merak/@bunu/@gizli sütunları `sırada`): hepsi, A/B ve Gemini dahil her yeni video.
 Yani A/B ve Gemini videosu iki listeye de eklenir; diğer videolar sadece plan.csv'ye.
+
+## Randomania Buffer otomasyonu (GitHub Actions)
+- `randomania-plan.yml` her gün 08:47 TR'de `paylasim/randomania_plan.py`'yi çalıştırır (secret: `BUFFER_TOKEN_RANDOMANIA`).
+- Buffer'da paylaşılanları `paylaşıldı` yapar, boş yerleri (kanal başına 10) `sırada · tarih` sırasıyla IG/TT/YT'ye aynı saatte doldurur, günde 1 video, 20:00–22:00.
+- **KURAL: Eski videolar asla tekrar paylaşılmaz.** Durumu `sırada` olmayan ya da `paylasim/buffer_gonderilen.txt` içinde olan hiçbir video yeniden planlanmaz. Bu dosyadan satır silinmez.
+- Claude'lar artık Buffer'a elle ekleme yapmaz, zamanlanmış görev kurmaz; yeni videoyu `randomania.csv`'ye `sırada` olarak eklemek yeter.
