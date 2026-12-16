@@ -6,7 +6,7 @@ on:
       mode: {description: 'probe | dry | live', default: 'dry'}
 permissions:
   contents: write
-concurrency: paylasim-yazma
+concurrency: insta-plan
 jobs:
   plan:
     runs-on: ubuntu-latest

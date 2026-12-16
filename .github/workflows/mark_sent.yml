@@ -3,7 +3,6 @@ on:
   schedule: [{cron: '30 20 * * *'}]   # 23:30 TR, günün paylaşımından sonra
   workflow_dispatch:
 permissions: {contents: write, actions: write}
-concurrency: paylasim-yazma
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -13,6 +12,6 @@ jobs:
       - run: |
           git diff --quiet && exit 0
           git config user.name bot && git config user.email bot@users.noreply.github.com
-          git commit -qam "paylaşılanlar işaretlendi" && git push
+          git commit -qam "paylaşılanlar işaretlendi" && (git push || (git pull --rebase -q && git push))
           gh workflow run panel.yml
         env: {GH_TOKEN: '${{ github.token }}'}

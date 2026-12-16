@@ -5,7 +5,7 @@ on:
     inputs:
       mode: {description: 'dry | live', default: 'dry'}
 permissions: {contents: write, actions: write}
-concurrency: paylasim-yazma
+concurrency: randomania-plan
 jobs:
   plan:
     runs-on: ubuntu-latest
