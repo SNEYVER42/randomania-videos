@@ -26,7 +26,7 @@ ORG = os.environ.get("BUFFER_ORG", "6b165281eb0dc96aece224de")
 def posts(ch):
     out, after = [], None
     while True:
-        d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,draft,error]},sort:[{field:dueAt,direction:asc}]},first:100,after:$a){edges{node{id status dueAt}}pageInfo{endCursor hasNextPage}}}',
+        d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,draft,error]},sort:[{field:dueAt,direction:asc}]},first:100,after:$a){edges{node{id status dueAt assets{source}}}pageInfo{endCursor hasNextPage}}}',
                 {"o": ORG, "c": [ch], "a": after})["posts"]
         out += [e["node"] for e in d["edges"]]
         if not d["pageInfo"]["hasNextPage"]: return out
@@ -51,8 +51,9 @@ for c, ch in CH.items():
             p = by.get(f"{yr}-{mo:02d}-{int(m[1]):02d} {m[3]}")
             if p and p["status"] == "sent": r[c] = f"paylaşıldı {m[1]} {m[2]}"; sent_n += 1
     sched = [datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR) for p in ps if p["status"] == "scheduled"]
+    used = {(a.get('source') or '').rsplit('/', 1)[-1] for p in ps for a in (p.get('assets') or [])}  # Buffer'da zaten olan videolar
     need = 10 - len(sched)
-    stock = [r for r in body if r[c] == "sırada" and r[1] in FINAL and r[1] not in SKIP and not r[1].startswith("gece") and "test" not in r[1].lower()]
+    stock = [r for r in body if r[c] == "sırada" and r[1] in FINAL and r[1] not in SKIP and r[1] not in used and not r[1].startswith("gece") and "test" not in r[1].lower()]
     random.shuffle(stock); last_cat = None; day = now.replace(hour=0, minute=0, second=0, microsecond=0)
     while need > 0 and stock and day < now + timedelta(days=30):
         for lo, hi in ((10, 14), (17, 22)):
