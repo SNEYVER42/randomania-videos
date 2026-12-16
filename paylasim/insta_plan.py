@@ -67,7 +67,7 @@ for c, ch in CH.items():
             print(f"[{MODE}] kanal{c} {r[1]} -> {due:%Y-%m-%d %H:%M}")
             if MODE == "live":
                 gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename}}', {"i": {"channelId": ch, "schedulingType": "automatic", "mode": "customScheduled",
-                    "dueAt": due.isoformat(), "text": text, "assets": {"videos": [{"url": RAW + r[1]}]}, "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}})
+                    "dueAt": due.isoformat(), "text": text, "needsApproval": False, "assets": [{"video": {"url": RAW + r[1]}}], "metadata": {"instagram": {"type": "reel", "shouldShareToFeed": True}}}})
                 r[c] = fmt(due)
             sched.append(due); need -= 1; new += 1
         day += timedelta(days=1)
