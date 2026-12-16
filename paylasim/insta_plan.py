@@ -18,7 +18,7 @@ def gql(q, v=None):
 
 if MODE == "probe":
     for t in ("CreatePostInput", "PostsFiltersInput", "PostInputMetaData", "InstagramPostMetadataInput", "AssetsInput", "VideoAssetInput", "PostAssetsInput", "Post", "CreatePostPayload", "PostStatus"):
-        d = gql('query($n:String!){__type(name:$n){fields{name args{name type{name kind ofType{name}}}} inputFields{name type{name kind ofType{name kind ofType{name kind ofType{name}}}}}} enumValues{name}}}', {"n": t})
+        d = gql('query($n:String!){__type(name:$n){name inputFields{name type{name kind ofType{name kind ofType{name kind ofType{name}}}}} enumValues{name}}}', {"n": t})
         print(t, json.dumps(d["__type"], ensure_ascii=False)[:2500])
     sys.exit()
 
