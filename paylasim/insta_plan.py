@@ -33,6 +33,8 @@ def posts(ch):
         after = d["pageInfo"]["endCursor"]
 
 raw = open("paylasim/plan.csv", encoding="utf-8-sig").read()
+import subprocess
+FINAL = set(subprocess.check_output(["git","ls-tree","--name-only","HEAD","final/"],text=True).replace("final/","").split())
 rows = list(csv.reader(raw.splitlines())); hdr, body = rows[0], rows[1:]
 q = {e["file"].split("/")[-1]: e.get("ig") for e in json.load(open("queue.json"))}
 now = datetime.now(TR); sent_n = new = 0; hata = []
@@ -50,7 +52,7 @@ for c, ch in CH.items():
             if p and p["status"] == "sent": r[c] = f"paylaşıldı {m[1]} {m[2]}"; sent_n += 1
     sched = [datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR) for p in ps if p["status"] == "scheduled"]
     need = 10 - len(sched)
-    stock = [r for r in body if r[c] == "sırada" and os.path.exists("final/" + r[1]) and r[1] not in SKIP and not r[1].startswith("gece") and "test" not in r[1].lower()]
+    stock = [r for r in body if r[c] == "sırada" and r[1] in FINAL and r[1] not in SKIP and not r[1].startswith("gece") and "test" not in r[1].lower()]
     random.shuffle(stock); last_cat = None; day = now.replace(hour=0, minute=0, second=0, microsecond=0)
     while need > 0 and stock and day < now + timedelta(days=30):
         for lo, hi in ((10, 14), (17, 22)):
