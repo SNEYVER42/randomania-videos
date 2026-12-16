@@ -1,6 +1,6 @@
 name: insta-plan
 on:
-  schedule: [{cron: '30 20 * * *'}]   # her gun 23:30 Istanbul
+  schedule: [{cron: '0 20 * * *'}]   # her gun 23:00 Istanbul
   workflow_dispatch:
     inputs:
       mode: {description: 'probe | dry | live', default: 'dry'}

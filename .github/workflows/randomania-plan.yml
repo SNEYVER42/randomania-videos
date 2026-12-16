@@ -1,6 +1,6 @@
 name: randomania-plan
 on:
-  schedule: [{cron: '30 20 * * *'}]   # her gun 23:30 Istanbul
+  schedule: [{cron: '50 20 * * *'}]   # her gun 23:50 Istanbul
   workflow_dispatch:
     inputs:
       mode: {description: 'dry | live', default: 'dry'}
