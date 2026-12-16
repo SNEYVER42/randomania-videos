@@ -1,0 +1,28 @@
+name: randomania-plan
+on:
+  schedule: [{cron: '47 5 * * *'}]   # her gun 08:47 Istanbul
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'dry | live', default: 'dry'}
+permissions: {contents: write, actions: write}
+concurrency: randomania-plan
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: paylasim
+      - run: python3 paylasim/randomania_plan.py
+        env:
+          BUFFER_TOKEN_RANDOMANIA: ${{ secrets.BUFFER_TOKEN_RANDOMANIA }}
+          MODE: ${{ github.event.inputs.mode || 'live' }}
+      - name: Commit
+        run: |
+          git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
+          git add paylasim/randomania.csv paylasim/buffer_gonderilen.txt 2>/dev/null
+          git diff --cached --quiet && exit 0
+          git commit -m "randomania: gunluk Buffer plani"; git pull --rebase -q; git push
+          gh workflow run panel.yml
+        env: {GH_TOKEN: '${{ github.token }}'}
