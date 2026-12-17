@@ -1,7 +1,7 @@
 """Randomania (IG/TT/YT): Buffer <-> randomania.csv esitle, bos yerleri sıradaki videolarla doldur.
 - Buffer'da gonderilmis planlilar -> "paylaşıldı <gün ay>"
 - Kanal basina en fazla 10 planli (ucretsiz plan). Uc kanal ayni gun ayni saatte, gunde 1 video, 20:00-22:00.
-- Sira: randomania.csv'de "sırada · <gün ay saat>" tarihine gore; o gun doluysa sonraki bos gune kayar.
+- Sira: RASTGELE (yeni eklenenler sona birakilmaz); o gun doluysa sonraki bos gune kayar.
 - TEKRAR YOK: buffer_gonderilen.txt'deki ya da durumu "sırada" olmayan hicbir video tekrar planlanmaz.
 MODE=dry: yapacagini yazar. MODE=live: planlar ve CSV'leri yazar."""
 import csv, io, json, os, random, re, sys, urllib.request
@@ -57,7 +57,8 @@ need = 10 - max(sum(p["status"] == "scheduled" for p in ps) for ps in P.values()
 busy = {d.date() for d in sched}
 def when(r):
     m = re.search(r"(\d+) (\w+) (\d\d:\d\d)", r[3]); return parse(m[1], m[2], m[3], now) if m else now + timedelta(days=400)
-stock = sorted((r for r in body if r[3].startswith("sırada") and r[1] not in log), key=when)
+stock = [r for r in body if r[3].startswith("sırada") and r[1] not in log]
+random.shuffle(stock)  # KURAL: rastgele sira; yeni videolar sona birakilmaz
 
 def caption(r):
     t = r[2]; a, b = ab.get(r[1], (None, None))
