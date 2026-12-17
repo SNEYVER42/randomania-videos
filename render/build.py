@@ -143,18 +143,21 @@ for i, w in enumerate(words):
     if len(cur) == 3 or w[-1] in ".,?:!": chunks.append(cur); cur = []
 if cur: chunks.append(cur)
 def caption(d, t):
+    # layout fixed per chunk with the base font; the active word grows in place, so nothing reflows or jumps
     if t >= TA + D - .05: return
     for c in chunks:
-        if W_T[c[0]][0] + D <= t < W_T[c[-1]][1] + D + .25:
+        c0, c1 = W_T[c[0]][0] + D, W_T[c[-1]][1] + D + .25
+        if c0 <= t < c1:
             f = font(96); line = " ".join(words[i].upper() for i in c)
             while d.textlength(line, font=f) > 1300: f = font(f.size - 6)
-            x = W / 2 - d.textlength(line, font=f) / 2
+            x = W / 2 - d.textlength(line, font=f) / 2; y = H * .74 + 30 * (1 - ease(min(1, (t - c0) / .15)))
             for i in c:
-                s = words[i].upper(); a, b = W_T[i]
-                col = (255, 214, 10) if a + D <= t < b + D + .1 else (255, 255, 255)
-                fa = font(f.size + 14) if col != (255, 255, 255) else f
-                d.text((x, H * .74), s, font=fa, fill=col, anchor="lm", stroke_width=9, stroke_fill=(10, 10, 14))
-                x += d.textlength(s + " ", font=fa)
+                s = words[i].upper(); a, b = W_T[i]; wl = d.textlength(s, font=f)
+                g = ease(min(1, max(0, (t - a - D) / .1))) * (1 - ease(min(1, max(0, (t - b - D) / .1))))
+                fa = font(round(f.size * (1 + .12 * g)))
+                col = tuple(round(255 + (y2 - 255) * g) for y2 in (255, 214, 10))
+                d.text((x + wl / 2, y), s, font=fa, fill=col, anchor="mm", stroke_width=9, stroke_fill=(10, 10, 14))
+                x += d.textlength(s + " ", font=f)
             return
 ACC = C.get("acc", (255, 70, 60))
 def overlay(f, t):
