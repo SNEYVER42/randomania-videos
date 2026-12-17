@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency: render
 jobs:
   render:
@@ -29,3 +30,6 @@ jobs:
           git add final; git diff --cached --quiet || git commit -m "Rendered videos"
           git pull --rebase -q || true
           git push
+          gh workflow run previews.yml  # bot pushes don't trigger workflows, so start panel previews here
+        env:
+          GH_TOKEN: ${{ github.token }}
