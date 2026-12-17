@@ -105,14 +105,18 @@ ease = lambda x: x * x * (3 - 2 * x)
 def kb(t):
     i, t0, t1 = shot(t); n = SH[i][1]; im = base(n)
     u = ease(min(1, (t - t0) / max(.01, t1 - t0)))
-    z0, z1 = (1.0, 1.12) if i % 2 == 0 else (1.12, 1.02)
-    z = z0 + (z1 - z0) * u
+    # shot moves rotate so not every image zooms: still, pan, slow push, still, vertical pan
+    mv = ("still", "pan", "push", "still", "tilt")[i % 5]
+    z = {"still": 1.04, "pan": 1.08, "tilt": 1.08, "push": 1.0 + .08 * u}[mv]
     for th, _ in MIDT:  # zoom punch on each mid hook
-        if 0 <= t - th < .35: z *= 1 + .07 * (1 - (t - th) / .35) ** 2
+        if 0 <= t - th < .35: z *= 1 + .05 * (1 - (t - th) / .35) ** 2
     cw, ch = W / z, H / z
-    dx = (u - .5) * 40 * (1 if i % 3 else -1)
-    cx = min(max(im.width / 2 + dx, cw / 2), im.width - cw / 2); cy = min(max(im.height / 2, ch / 2), im.height - ch / 2)
-    f = im.crop((round(cx - cw / 2), round(cy - ch / 2), round(cx + cw / 2), round(cy + ch / 2))).resize((W, H), Image.BILINEAR)
+    dx = {"pan": (u - .5) * (im.width - cw) * .9 * (1 if i % 2 else -1)}.get(mv, 0)
+    dy = {"tilt": (u - .5) * (im.height - ch) * .9}.get(mv, 0)
+    cx = min(max(im.width / 2 + dx, cw / 2), im.width - cw / 2); cy = min(max(im.height / 2 + dy, ch / 2), im.height - ch / 2)
+    # sub-pixel affine sample: integer crops made the picture shake while moving
+    s = cw / W
+    f = im.transform((W, H), Image.AFFINE, (s, 0, cx - cw / 2, 0, s, cy - ch / 2), Image.BICUBIC)
     if t - t0 < .22 and i > 0:  # whip: previous shot slides out left, new one in from right
         x = ease((t - t0) / .22); prev = kb(t0 - 1 / FPS); g = Image.new("RGB", (W, H))
         g.paste(prev, (-round(x * W), 0)); g.paste(f, (round((1 - x) * W), 0)); f = g
