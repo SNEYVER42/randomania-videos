@@ -1,0 +1,64 @@
+name: YouTube indir
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "YouTube linki"
+        required: true
+      tur:
+        description: "video veya ses (mp3)"
+        type: choice
+        options: [video, ses]
+        default: video
+
+permissions:
+  contents: write
+
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Araçları kur
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -U yt-dlp
+
+      - name: İndir
+        env:
+          URL: ${{ inputs.url }}
+          TUR: ${{ inputs.tur }}
+          COOKIES: ${{ secrets.YT_COOKIES }}
+        run: |
+          mkdir -p indir
+          OPTS=(--no-playlist --restrict-filenames -o "indir/%(title).60s.%(ext)s")
+          # YouTube "bot değilim" derse: YT_COOKIES secret'ına cookies.txt içeriği eklenir
+          if [ -n "$COOKIES" ]; then printf '%s' "$COOKIES" > c.txt; OPTS+=(--cookies c.txt); fi
+          if [ "$TUR" = "ses" ]; then
+            yt-dlp "${OPTS[@]}" -x --audio-format mp3 "$URL"
+          else
+            yt-dlp "${OPTS[@]}" -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b" --merge-output-format mp4 "$URL"
+          fi
+          rm -f c.txt
+          ls -lh indir
+
+      - name: Depoya koy (95 MB altı)
+        run: |
+          find indir -type f -size +95M -exec mv {} . \;
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add indir
+          git commit -m "indir: ${{ inputs.url }}" || echo "Depoya konacak küçük dosya yok"
+          git push
+
+      - name: Büyük dosyalar zip olarak
+        uses: actions/upload-artifact@v4
+        with:
+          name: indirilen
+          path: |
+            *.mp4
+            *.mp3
+            *.webm
+          if-no-files-found: ignore
