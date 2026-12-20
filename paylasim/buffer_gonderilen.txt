@@ -6,6 +6,7 @@ rnd5_otel_havuzu.mp4
 rnd7_piyango.mp4
 rnd7_yzkardes.mp4
 rnd8_merdiven.mp4
+rnd8_teleferik.mp4
 s14_tambora.mp4
 s17_atlantis.mp4
 s26_svalbard.mp4
