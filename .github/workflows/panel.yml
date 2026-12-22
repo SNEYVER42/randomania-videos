@@ -4,6 +4,8 @@ on:
   push:
     paths: ['paylasim/**', 'previews/**']
   workflow_dispatch:
+  # Tüm hesaplar sayfası (hesaplar.html) her gün tazelensin: 00:20, 08:20, 14:20, 20:20 Istanbul
+  schedule: [{cron: '20 5,11,17,21 * * *'}]
   # previews botunun push'u workflow tetiklemez; önizlemeler bitince panel kendiliğinden yayınlansın
   workflow_run:
     workflows: [previews]
@@ -20,9 +22,18 @@ jobs:
           sparse-checkout: |
             paylasim
             previews
+            .github/scripts/ozet.py
           sparse-checkout-cone-mode: false
           fetch-depth: 1
       - run: mkdir site && cp -r paylasim previews site/
+      - name: Tüm hesapların özeti
+        run: |
+          mkdir "$RUNNER_TEMP/d"
+          for r in randomania-videos animasyontarih-videos SNEYVER42-esnaf-sokagi nur-yolu-videos; do
+            git clone -q --depth 1 --filter=blob:none --no-checkout "https://github.com/SNEYVER42/$r" "$RUNNER_TEMP/d/$r"
+          done
+          python3 .github/scripts/ozet.py "$RUNNER_TEMP/d" site/paylasim/ozet.json
+        continue-on-error: true   # özet üretilemezse diğer paneller yine yayınlansın
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - uses: actions/deploy-pages@v4
