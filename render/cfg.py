@@ -86,3 +86,4 @@ EP['sike'] = {'text': 'Amatör ligde kalecisin. Yarın maçı bırakırsan üç 
 ANCH['sike'] = (28.24, 30.24, 32.16)
 EP['goktasi'] = {'text': 'Bahçene bir göktaşı düştü. Ve içinden kalp atışı geliyor. Termal kamerayla bakıyorsun. Taşın ortasında canlı bir şey ısı yayıyor. Ritmik. Hızlanıyor. Telefonuna acil uyarı düşüyor: Düşen cisme yaklaşmayın. Hemen teslim edin. Bir saat sonra kapında siyah araçlar. Taş çatlıyor. Arasından ince bir ışık sızıyor. Termal ekranda, taşın içindeki küçük şekil başını kaldırıp sana dönüyor. A: Kapıyı aç, taşı teslim et. B: Kapıyı açma, taşı sakla. Yorumlara yaz. İkinci bölüm sizin seçiminizle.', 'badge': 'GÖKTAŞI · BÖLÜM 1', 'hook': ('GÖKTAŞINDA', 'KALP ATIŞI'), 'A': ('TESLİM ET', 'kapıyı aç'), 'B': ('SAKLA', 'kapıyı açma'), 'title': 'Göktaşı', 'mid': [('Telefonuna', 1, 'ACİL UYARI'), ('Termal', 2, 'BANA DÖNDÜ')]}
 ANCH['goktasi'] = (26.64, 29.44, 32.24)
+ANCH['fener'] = (30.4, 32.28, 34.24)  # yeni ses 22 Ara
