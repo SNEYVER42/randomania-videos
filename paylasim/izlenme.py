@@ -40,7 +40,7 @@ def cek():
             n = e["node"]; m = {x["type"]: x["value"] for x in (n.get("metrics") or [])}; tip |= set(m)
             if not n["sentAt"] or "views" not in m: continue
             h = KANAL[n["channelId"]]; t = datetime.fromisoformat(n["sentAt"].replace("Z", "+00:00")).astimezone(TR); metin = (n["text"] or "").strip()
-            f = esle(satir, kuyruk, h, ((n.get("assets") or [{}])[0].get("source") or "").split("?")[0].rsplit("/", 1)[-1], metin, t) or metin.split("\n")[0][:60]
+            f = esle(satir, kuyruk, h, ((n.get("assets") or [{}])[0].get("source") or "").split("?")[0].rsplit("/", 1)[-1], metin, t) or re.split(r"\s*(?:👀|Yorumlara yaz|#)", metin.split("\n")[0])[0][:70]
             g = lambda *a: int(next((m[x] for x in a if x in m), 0) or 0)
             out.append({"hesap": h, "video": f, "ad": ad.get(f) or f, "tarih": t, "sure": round(float(m.get("averageTimeWatched") or 0), 1), "izlenme": g("views"), "begeni": g("likes", "reactions"), "yorum": g("comments"), "gonderme": g("shares"), "kaydetme": g("saves")})
         if not d["pageInfo"]["hasNextPage"]: print("ölçümler:", sorted(tip)); return out
@@ -51,7 +51,7 @@ def sayfa(r):
     def kart(i, v):
         k = v["video"][:-4] if v["video"].endswith(".mp4") else None
         vid = f'<video src="/randomania-videos/previews/{e(k)}.mp4#t=0.5" controls playsinline preload="metadata"></video>' if k else ""
-        return f'<article>{vid}<div><h3>{i}. {e(v["ad"])}</h3><p class="k">Olağanın {str(v["kat"]).replace(".", ",")} katı</p><p>' + "<br>".join(f'{x["hesap"]}: <b>{say(x["izlenme"])}</b> izlenme, {say(x["begeni"])} beğeni, {x["tarih"][8:10]}.{x["tarih"][5:7]} {x["tarih"][11:]}' for x in v["paylasim"]) + "</p></div></article>"
+        return f'<article>{vid}<div><h3>{i}. {e(v["ad"])}</h3><p class="k">Olağanın {str(v["kat"]).replace(".", ",")} katı</p><p>' + "<br>".join(f'{x["hesap"]}: <b>{say(x["izlenme"])}</b> izlenme, ortalama {str(x["sure"]).replace(".", ",")} sn izlenmiş, {say(x["begeni"])} beğeni, {x["tarih"][8:10]}.{x["tarih"][5:7]} {x["tarih"][11:]}' for x in v["paylasim"]) + "</p></div></article>"
     V = r["videolar"]; son = [v for v in V[10:]][-5:]
     return f'''<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hangi video tuttu</title><style>
 *{{box-sizing:border-box}}body{{margin:0 auto;max-width:900px;padding:20px 16px 40px;background:#f4ead8;color:#3b2516;font:16px/1.45 system-ui,sans-serif}}h1{{font-size:24px;margin:0}}h2{{font-size:19px;margin:28px 0 10px}}h3{{font-size:16px;margin:0}}p{{margin:4px 0}}
