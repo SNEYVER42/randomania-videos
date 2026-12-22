@@ -6,7 +6,7 @@ TR = timezone(timedelta(hours=3)); MODE = os.environ.get("MODE", "dry")
 TOKEN = os.environ["BUFFER_TOKEN_INSTA"]; API = os.environ.get("BUFFER_API", "https://api.buffer.com")
 CH = {2: "6b1652f05ead0a865d4062ac", 3: "6b16533b5ead0a865d4064c9", 4: "6b1653855ead0a865d40671a"}
 AYLAR = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"]
-SKIP = {"renk_savasi_01.mp4","test_paralel.mp4","v9_tarih_yeralti.mp4","v9_simulasyon_altin.mp4"}
+SKIP = {"test_paralel.mp4"}
 RAW = "https://raw.githubusercontent.com/SNEYVER42/randomania-videos/main/final/"
 
 def gql(q, v=None):
@@ -54,7 +54,7 @@ for c, ch in CH.items():
     sched = [datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR) for p in ps if p["status"] == "scheduled"]
     used = {(a.get('source') or '').rsplit('/', 1)[-1] for p in ps for a in (p.get('assets') or [])}  # Buffer'da zaten olan videolar
     need = 10 - len(sched)
-    stock = [r for r in body if r[c] == "sırada" and r[1] in FINAL and r[1] not in SKIP and r[1] not in used and not r[1].startswith("gece") and "test" not in r[1].lower()]
+    stock = [r for r in body if r[c] == "sırada" and r[1] in FINAL and r[1] not in SKIP and r[1] not in used]
     random.shuffle(stock); last_cat = None; day = now.replace(hour=0, minute=0, second=0, microsecond=0)
     while need > 0 and stock and day < now + timedelta(days=30):
         for lo, hi in ((10, 14), (17, 22)):

@@ -66,26 +66,22 @@ def topla(simdi):
 
     def engel(f):
         if f not in var:
-            return "video dosyası henüz yok"
+            return "yayın klasöründe video dosyası yok"
         if f in skip:
             return "otomasyonun hariç tutulanlar listesinde"
-        if f.startswith("gece"):
-            return "Gece 03:00 serisi otomatik paylaşılmıyor"
-        if "test" in f.lower():
-            return "adında “test” geçtiği için deneme videosu sanılıyor"
 
     satir = list(csv.reader(oku(R, "paylasim/plan.csv").splitlines()))
     for i, ad in ((2, "Merak Köşesi"), (3, "Bunu Biliyor musun"), (4, "Gizli Dosya")):
         H.append(hesap(ad, "Instagram", 2, [(r[0], durum(r[i], simdi), r[1], engel(r[1])) for r in satir[1:] if r and r[i]], simdi, "insta.html", satir[0][i]))
     satir = list(csv.reader(oku(R, "paylasim/randomania.csv").splitlines()))[1:]
     H.append(hesap("Randomania", "Instagram · TikTok · YouTube", 1,
-                   [(r[2], durum(r[3], simdi), r[1], None if r[1] in var else "video dosyası henüz yok") for r in satir if r], simdi, "./", "@randomania.tr"))
+                   [(r[2], durum(r[3], simdi), r[1], None if r[1] in var else "yayın klasöründe video dosyası yok") for r in satir if r], simdi, "./", "@randomania.tr"))
 
     A = "animasyontarih-videos"
     var_a = videolar(A)
     satir = list(csv.reader(oku(A, "paylasim/plan.csv").splitlines()))[1:]
     H.append(hesap("Animasyon Tarih", "Instagram · TikTok", 1,
-                   [(r[0], durum(r[2], simdi), r[1], None if r[1] in var_a else "video dosyası henüz yok") for r in satir if r], simdi, adres="@animasyontarih"))
+                   [(r[0], durum(r[2], simdi), r[1], None if r[1] in var_a else "yayın klasöründe video dosyası yok") for r in satir if r], simdi, adres="@animasyontarih"))
 
     E = "SNEYVER42-esnaf-sokagi"
     var_e, satir = videolar(E), []
@@ -95,7 +91,7 @@ def topla(simdi):
         f = v["dosya"].rsplit("/", 1)[-1]
         baslik = f"{f.split('_')[0].upper()} · " + re.split(r"[\n\U00010000-\U0010ffff]", v["aciklama"])[0].strip()
         d = "p" if v.get("paylasildi") else v["planlandi"].replace(" ", "T") + ":00+03:00" if v.get("planlandi") else "s"
-        satir.append((baslik, d, f, None if f in var_e else "video dosyası henüz yok"))
+        satir.append((baslik, d, f, None if f in var_e else "yayın klasöründe video dosyası yok"))
     H.append(hesap("Esnaf Sokağı", "Instagram · TikTok", 1, satir, simdi, "https://sneyver42.github.io/SNEYVER42-esnaf-sokagi/", "@esnafsokagi.ai"))
 
     N = "nur-yolu-videos"

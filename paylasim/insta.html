@@ -17,7 +17,7 @@ fetch('plan.csv?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.text()})
  for(const r of rows){const a=document.createElement('article');a.className='c';const k=r[1].replace(/\.mp4$/,'');
   a.innerHTML=`<video src="/randomania-videos/previews/${k}.mp4#t=0.5" controls playsinline preload="metadata"></video><h2></h2>`;
   a.querySelector('h2').textContent=r[0];
-  A.forEach((h,i)=>{const d=(r[i+2]||'sırada').trim(),p=document.createElement('p'),c=cls(d);n[c]++;p.className='b '+c;p.textContent=h+': '+d;a.appendChild(p)});
+  A.forEach((h,i)=>{if(!r[i+2])return;const d=r[i+2].trim(),p=document.createElement('p'),c=cls(d);n[c]++;p.className='b '+c;p.textContent=h+': '+d;a.appendChild(p)});
   g.appendChild(a)}
  document.getElementById('cnt').innerHTML=`<span class="p">● Paylaşıldı: ${n.p}</span>   <span class="l">● Planlı: ${n.l}</span>   <span class="s">● Sırada: ${n.s}</span> <small>(hesap başına)</small>`;
 }).catch(e=>{document.getElementById('cnt').textContent='Liste okunamadı ('+e+')'});
