@@ -103,7 +103,7 @@ def topla(simdi):
     bilinen = {p.get(k) for p in plan for k in ("dosya", "eski")}
     satir = [(p["metin"].split("\n")[0], p.get("instagram") or p["tiktok"], p["dosya"], None) for p in plan]
     satir += [(f, "s", f, None) for f in sorted(videolar(N)) if f.endswith(".mp4") and f not in bilinen]
-    H.append(hesap("Nur Yolu", "Instagram · TikTok", 0, satir, simdi, adres="@nuryolutr"))
+    H.append(hesap("Nur Yolu", "Instagram · TikTok · YouTube", 0, satir, simdi, adres="@nuryolutr"))
     return {"guncelleme": simdi.isoformat(timespec="minutes"), "hesaplar": H}
 
 
