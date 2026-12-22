@@ -69,7 +69,7 @@ def caption(r):
 new = 0
 for r in stock:
     if need <= 0: break
-    due = when(r)
+    due = now.replace(hour=20, minute=0, second=0, microsecond=0)  # en yakin bos gunden basla; eski 'sırada · tarih' yok sayilir
     if SAAT.get("hazir") and random.random() < 0.8:  # %80 en iyi dilim, %20 deneme
         h, m = map(int, random.choice(SAAT["en_iyi"]).split(":")); due = due.replace(hour=h, minute=m + random.choice(range(0, 30, 5)))
     elif not 20 <= due.hour < 22: due = due.replace(hour=20 + random.randint(0, 1), minute=random.choice(range(0, 60, 5)))
