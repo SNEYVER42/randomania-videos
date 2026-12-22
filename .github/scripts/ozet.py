@@ -1,11 +1,21 @@
-"""Tüm hesapların planlı / stok özetini tek JSON'a toplar (paylasim/hesaplar.html okur).
+"""Tüm hesapların planlı / stok özetini tek JSON'a toplar (index.html okur).
 Kullanım: ozet.py <depoların klasörü> <çıktı.json>. Depolar --no-checkout klonlanır; dosyalar git'ten okunur, hiçbir şey değiştirilmez."""
-import ast, csv, json, re, subprocess, sys
+import ast, csv, json, re, subprocess, sys, urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 
 TR = timezone(timedelta(hours=3))
 AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
+# Etiketlere tıklayınca açılan hesap adresleri; adresi bilinmeyen etiket tıklanmaz
+ADRES = {
+    "Merak Köşesi": {"Instagram": "https://www.instagram.com/merak.kosesi.tr/"},
+    "Bunu Biliyor musun": {"Instagram": "https://www.instagram.com/bunu.biliyor.musun.tr/"},
+    "Gizli Dosya": {"Instagram": "https://www.instagram.com/gizli.dosya.tv/"},
+    "Randomania": {"Instagram": "https://www.instagram.com/randomania.tr/", "TikTok": "https://www.tiktok.com/@randomaniatr", "YouTube": None},
+    "Animasyon Tarih": {"Instagram": "https://www.instagram.com/animasyontarih/", "TikTok": "https://www.tiktok.com/@animasyontarih"},
+    "Esnaf Sokağı": {"Instagram": "https://www.instagram.com/esnafsokagi.ai/", "TikTok": "https://www.tiktok.com/@esnafsokagi.ai"},
+    "Nur Yolu": {"Instagram": "https://www.instagram.com/nuryolutr/", "TikTok": "https://www.tiktok.com/@nuryolutr", "YouTube": "https://www.youtube.com/@nur_yolu_tr"},
+}
 KOK = sys.argv[1] if len(sys.argv) > 1 else "."
 
 
@@ -44,13 +54,26 @@ def bitis(planli, stok, gunde, bugun):
     return max([g.isoformat(), *gelecek])
 
 
-def hesap(ad, platform, gunde, satirlar, simdi, link=None, adres=""):
+def youtube(kanal):
+    """Kanalda yayınlananlar: (yatay sayısı, kısa sayısı, yayın saatleri). shortcut: YouTube akışı son 15 videoyu verir, 15'i geçince API gerekir."""
+    try:
+        with urllib.request.urlopen(f"https://www.youtube.com/feeds/videos.xml?channel_id={kanal}", timeout=30) as r:
+            girdi = r.read().decode().split("<entry>")[1:]
+        kisa = sum("/shorts/" in g for g in girdi)
+        if girdi:
+            return len(girdi) - kisa, kisa, [re.search(r"<published>([^<]+)", g)[1] for g in girdi]
+    except OSError as e:
+        print("YouTube okunamadı:", e)
+    return 1, 1, []  # akış okunamazsa: 22 Aralık 2026'da kullanıcının verdiği sayı
+
+
+def hesap(ad, gunde, satirlar, simdi, link=None, adres="", yatay=0, kisa=0, yayin=()):
     """satirlar: (başlık, durum, dosya, engel). durum: ISO saat (planlı) | 'p' (paylaşıldı) | 's' (sırada)."""
     planli = sorted(({"b": b, "t": d} for b, d, _, _ in satirlar if d not in ("p", "s")), key=lambda x: x["t"])
     stok = [b for b, d, _, e in satirlar if d == "s" and not e]
-    return {"ad": ad, "adres": adres, "platform": platform, "gunde": gunde, "planli": planli, "stok": stok,
+    return {"ad": ad, "adres": adres, "platform": ADRES[ad], "gunde": gunde, "planli": planli, "stok": stok,
             "engel": [{"b": b, "n": e} for b, d, _, e in satirlar if d == "s" and e],
-            "paylasilan": sum(d == "p" for _, d, _, _ in satirlar),
+            "paylasilan": sum(d == "p" for _, d, _, _ in satirlar), "yatay": yatay, "kisa": kisa, "yayin": list(yayin),
             "bitis": bitis(planli, len(stok), gunde, simdi.date()), "link": link}
 
 
@@ -72,15 +95,15 @@ def topla(simdi):
 
     satir = list(csv.reader(oku(R, "paylasim/plan.csv").splitlines()))
     for i, ad in ((2, "Merak Köşesi"), (3, "Bunu Biliyor musun"), (4, "Gizli Dosya")):
-        H.append(hesap(ad, "Instagram", 2, [(r[0], durum(r[i], simdi), r[1], engel(r[1])) for r in satir[1:] if r and r[i]], simdi, "insta.html", satir[0][i]))
+        H.append(hesap(ad, 2, [(r[0], durum(r[i], simdi), r[1], engel(r[1])) for r in satir[1:] if r and r[i]], simdi, "https://sneyver42.github.io/randomania-videos/paylasim/insta.html", satir[0][i]))
     satir = list(csv.reader(oku(R, "paylasim/randomania.csv").splitlines()))[1:]
-    H.append(hesap("Randomania", "Instagram · TikTok · YouTube", 1,
-                   [(r[2], durum(r[3], simdi), r[1], None if r[1] in var else "yayın klasöründe video dosyası yok") for r in satir if r], simdi, "./", "@randomania.tr"))
+    H.append(hesap("Randomania", 1,
+                   [(r[2], durum(r[3], simdi), r[1], None if r[1] in var else "yayın klasöründe video dosyası yok") for r in satir if r], simdi, "https://sneyver42.github.io/randomania-videos/paylasim/", "@randomania.tr"))
 
     A = "animasyontarih-videos"
     var_a = videolar(A)
     satir = list(csv.reader(oku(A, "paylasim/plan.csv").splitlines()))[1:]
-    H.append(hesap("Animasyon Tarih", "Instagram · TikTok", 1,
+    H.append(hesap("Animasyon Tarih", 1,
                    [(r[0], durum(r[2], simdi), r[1], None if r[1] in var_a else "yayın klasöründe video dosyası yok") for r in satir if r], simdi, adres="@animasyontarih"))
 
     E = "SNEYVER42-esnaf-sokagi"
@@ -92,14 +115,17 @@ def topla(simdi):
         baslik = f"{f.split('_')[0].upper()} · " + re.split(r"[\n\U00010000-\U0010ffff]", v["aciklama"])[0].strip()
         d = "p" if v.get("paylasildi") else v["planlandi"].replace(" ", "T") + ":00+03:00" if v.get("planlandi") else "s"
         satir.append((baslik, d, f, None if f in var_e else "yayın klasöründe video dosyası yok"))
-    H.append(hesap("Esnaf Sokağı", "Instagram · TikTok", 1, satir, simdi, "https://sneyver42.github.io/SNEYVER42-esnaf-sokagi/", "@esnafsokagi.ai"))
+    H.append(hesap("Esnaf Sokağı", 1, satir, simdi, "https://sneyver42.github.io/SNEYVER42-esnaf-sokagi/", "@esnafsokagi.ai"))
 
     N = "nur-yolu-videos"
     plan = json.loads(oku(N, "paylasim/plan.json"))
     bilinen = {p.get(k) for p in plan for k in ("dosya", "eski")}
-    satir = [(p["metin"].split("\n")[0], p.get("instagram") or p["tiktok"], p["dosya"], None) for p in plan]
+    yatay, kisa, yayin = youtube("UCWSRgxat2B2pbPDuRNvNqFg")
+    # YouTube'da yayınlanmış Reels'in Instagram/TikTok tekrarı yeni video sayılmaz: ilk `kisa` plan atlanır
+    yeni = sorted(plan, key=lambda p: p.get("instagram") or p["tiktok"])[kisa:]
+    satir = [(p["metin"].split("\n")[0], p.get("instagram") or p["tiktok"], p["dosya"], None) for p in yeni]
     satir += [(f, "s", f, None) for f in sorted(videolar(N)) if f.endswith(".mp4") and f not in bilinen]
-    H.append(hesap("Nur Yolu", "Instagram · TikTok · YouTube", 0, satir, simdi, adres="@nuryolutr"))
+    H.append(hesap("Nur Yolu", 0, satir, simdi, None, "@nuryolutr", yatay, kisa, yayin))
     return {"guncelleme": simdi.isoformat(timespec="minutes"), "hesaplar": H}
 
 
