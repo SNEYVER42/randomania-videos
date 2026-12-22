@@ -5,6 +5,7 @@ rnd4_market_fisi.mp4
 rnd5_otel_havuzu.mp4
 rnd7_piyango.mp4
 rnd7_yzkardes.mp4
+rnd8_ceviri.mp4
 rnd8_merdiven.mp4
 rnd8_teleferik.mp4
 s14_tambora.mp4
