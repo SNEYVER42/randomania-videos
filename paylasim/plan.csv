@@ -31,7 +31,7 @@ Uçuş,v3_ucus.mp4,sırada,sırada,sırada,
 Plaka,v3_plaka.mp4,sırada,sırada,paylaşıldı 12 Ara,
 Tuz,v4_tuz.mp4,sırada,sırada,sırada,
 Statik,v7_statik.mp4,paylaşıldı 19 Ara,sırada,24 Ara 21:22 planlı,
-Pencere,v7_pencere.mp4,sırada,21 Ara 21:06 planlı,paylaşıldı 11 Ara,
+Pencere,v7_pencere.mp4,sırada,paylaşıldı 21 Ara,paylaşıldı 11 Ara,
 Bal,v7_bal.mp4,paylaşıldı 8 Ara,paylaşıldı 19 Ara,sırada,
 Kaime,v8_kaime.mp4,22 Ara 21:06 planlı,paylaşıldı 8 Ara,sırada,
 ABS,v4_abs.mp4,paylaşıldı 8 Ara,sırada,sırada,
@@ -90,9 +90,9 @@ v12_elektrik,v12_elektrik.mp4,sırada,sırada,sırada,
 v12_dakika,v12_dakika.mp4,sırada,sırada,sırada,
 v12_karinca,v12_karinca.mp4,23 Ara 21:24 planlı,sırada,paylaşıldı 17 Ara,
 v12_mektup,v12_mektup.mp4,sırada,sırada,sırada,
-v12_yanki,v12_yanki.mp4,sırada,21 Ara 11:57 planlı,sırada,
+v12_yanki,v12_yanki.mp4,sırada,paylaşıldı 21 Ara,sırada,
 v12_mikrodalga,v12_mikrodalga.mp4,sırada,sırada,sırada,
-v12_kutular,v12_kutular.mp4,sırada,sırada,sırada,
+v12_kutular,v12_kutular.mp4,26 Ara 11:58 planlı,sırada,sırada,
 v12_sessiz,v12_sessiz.mp4,22 Ara 11:30 planlı,sırada,22 Ara 12:04 planlı,
 v12_takvim,v12_takvim.mp4,sırada,sırada,sırada,
 v13_kola,v13_kola.mp4,paylaşıldı 18 Ara,sırada,sırada,
@@ -106,7 +106,7 @@ Kapıdaki Paket,rnd3_kapidaki_paket.mp4,paylaşıldı 17 Ara,sırada,sırada,pay
 Market Fişi,rnd4_market_fisi.mp4,sırada,sırada,sırada,paylaşıldı 18 Ara
 Otel Havuzu,rnd5_otel_havuzu.mp4,23 Ara 10:06 planlı,sırada,sırada,paylaşıldı 19 Ara
 03:17,rnd6_0317.mp4,sırada,sırada,sırada,26 Ara 21:45 planlı (Buffer'a sonra eklenecek)
-Kayıp Çarşamba,rnd6_carsamba.mp4,sırada,sırada,sırada,28 Ara 21:00 planlı (Buffer'a sonra eklenecek)
+Kayıp Çarşamba,rnd6_carsamba.mp4,sırada,26 Ara 17:44 planlı,sırada,28 Ara 21:00 planlı (Buffer'a sonra eklenecek)
 Ayak İzleri,rnd6_ayakizleri.mp4,sırada,sırada,sırada,30 Ara 20:05 planlı (Buffer'a sonra eklenecek)
 Boş Daire,rnd6_bosdaire.mp4,sırada,sırada,sırada,1 Oca 21:15 planlı (Buffer'a sonra eklenecek)
 Yaklaşan Adam,rnd6_yaklasan.mp4,sırada,sırada,sırada,3 Oca 21:55 planlı (Buffer'a sonra eklenecek)
@@ -125,7 +125,7 @@ Vasiyet,rnd7_vasiyet.mp4,sırada,24 Ara 12:19 planlı,paylaşıldı 17 Ara,sıra
 Düğme,rnd7_dugme.mp4,sırada,sırada,sırada,sırada (Randomania; Buffer yok)
 Yapay Zekâ Kardeş,rnd7_yzkardes.mp4,sırada,sırada,sırada,sırada (Randomania; Buffer yok)
 İhbar,rnd7_ihbar.mp4,sırada,sırada,sırada,sırada (Randomania; Buffer yok)
-Zaman Takası,rnd7_zaman.mp4,sırada,sırada,sırada,sırada (Randomania; Buffer yok)
+Zaman Takası,rnd7_zaman.mp4,sırada,sırada,26 Ara 11:49 planlı,sırada (Randomania; Buffer yok)
 Piyango Bileti,rnd7_piyango.mp4,sırada,sırada,sırada,sırada (Randomania; Buffer yok)
 48 Saat,rnd7_saat48.mp4,sırada,sırada,sırada,sırada (Randomania; Buffer yok)
 İki Bilet,rnd7_ikibilet.mp4,sırada,sırada,sırada,sırada (Randomania; Buffer yok)
@@ -138,14 +138,14 @@ Kare Bayrak,s07_kare_bayrak.mp4,sırada,sırada,paylaşıldı 12 Ara,
 Ölü Deniz,s08_olu_deniz.mp4,sırada,sırada,paylaşıldı 11 Ara,
 Kağıt Para,s12_kagit_para.mp4,paylaşıldı 15 Ara,paylaşıldı 17 Ara,sırada,
 Takımyıldız,s13_takimyildiz.mp4,sırada,paylaşıldı 11 Ara,sırada,
-Hindistan Saati,s16_hindistan_saat.mp4,sırada,sırada,21 Ara 21:18 planlı,
+Hindistan Saati,s16_hindistan_saat.mp4,sırada,sırada,paylaşıldı 21 Ara,
 Düz Sınırlar,s18_sinir.mp4,sırada,sırada,paylaşıldı 14 Ara,
 Quipu,s21_quipu.mp4,sırada,sırada,sırada,
 Kosta Rika Küreleri,s22_kosta_rika_kureleri.mp4,sırada,sırada,paylaşıldı 20 Ara,
 Moai Gövdeleri,s23_moai_govdeleri.mp4,paylaşıldı 16 Ara,sırada,sırada,
 Tutankamon Hançer,s24_tutankamon_hancer.mp4,sırada,sırada,sırada,
-Kehribar Odası,s25_kehribar_odasi.mp4,21 Ara 21:09 planlı,sırada,21 Ara 12:11 planlı,
-Svalbard,s26_svalbard.mp4,sırada,sırada,sırada,
+Kehribar Odası,s25_kehribar_odasi.mp4,paylaşıldı 21 Ara,sırada,paylaşıldı 21 Ara,
+Svalbard,s26_svalbard.mp4,26 Ara 20:17 planlı,sırada,sırada,
 Neon Deniz,s27_neon_deniz.mp4,sırada,sırada,sırada,
 Son Tren A/B,s28_son_tren_ab.mp4,sırada,sırada,sırada,
 Fazladan Biri A/B,s29_fazladan_biri_ab.mp4,sırada,sırada,sırada,
@@ -177,7 +177,7 @@ Nabız Sıfır,rnd8_nabiz.mp4,sırada,sırada,sırada,sırada
 Teleferik,rnd8_teleferik.mp4,sırada,sırada,sırada,sırada
 Karşı Kule,rnd8_kule.mp4,sırada,paylaşıldı 19 Ara,sırada,sırada
 Bebek Telsizi,rnd8_telsiz.mp4,sırada,paylaşıldı 18 Ara,sırada,sırada
-1994 Sokağı,rnd8_sokak.mp4,21 Ara 12:02 planlı,sırada,sırada,sırada
+1994 Sokağı,rnd8_sokak.mp4,paylaşıldı 21 Ara,sırada,sırada,sırada
 Çeviri Uygulaması,rnd8_ceviri.mp4,sırada,sırada,sırada,sırada
 Denizdeki Merdiven,rnd8_merdiven.mp4,sırada,sırada,sırada,sırada
 Kardeşimin Haritası,rnd8_harita.mp4,sırada,sırada,sırada,sırada
@@ -195,8 +195,8 @@ Dönme Dolap,rnd10_dolap.mp4,sırada,sırada,sırada,sırada
 Kayıp Eşya Bürosu,rnd10_kayip.mp4,sırada,sırada,sırada,sırada
 Terzi,rnd10_terzi.mp4,sırada,sırada,sırada,sırada
 Saat Tamircisi,rnd10_saat.mp4,sırada,sırada,sırada,sırada
-Gölge,rnd10_golge.mp4,sırada,sırada,sırada,sırada
-Sisli Kayıkçı,rnd10_kayikci.mp4,sırada,sırada,sırada,sırada
+Gölge,rnd10_golge.mp4,sırada,sırada,26 Ara 20:06 planlı,sırada
+Sisli Kayıkçı,rnd10_kayikci.mp4,sırada,26 Ara 11:21 planlı,sırada,sırada
 Gece Çalan Piyano,rnd10_piyano.mp4,sırada,sırada,sırada,sırada
 Tatildeki Okul Zili,rnd10_zil.mp4,sırada,sırada,sırada,sırada
 Gemiler Karadan Yürüdü (Haliç 1453),s41_halic.mp4,sırada,sırada,sırada,
