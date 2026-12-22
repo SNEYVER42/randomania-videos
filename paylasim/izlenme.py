@@ -1,6 +1,6 @@
 """3 insta: Buffer'da gönderilmiş her videonun izlenmesi -> izlenme.json + izlenme.html (kaç kat = izlenme / o hesabın ortancası).
 Env: BUFFER_TOKEN. Yalnız okur, plan değiştirmez. test: python3 izlenme.py test"""
-import csv, html, json, os, statistics, sys
+import csv, difflib, html, json, re, statistics, sys
 from datetime import datetime, timedelta
 from saat_analiz import TR, gql
 KANAL = {"6b1652f05ead0a865d4062ac": "merak", "6b16533b5ead0a865d4064c9": "bunu", "6b1653855ead0a865d40671a": "gizli"}
@@ -12,25 +12,37 @@ def topla(kayit, simdi):  # kayit: [{hesap,video,ad,tarih(datetime),izlenme,...}
     v = {}
     for k in eski: v.setdefault(k["video"], []).append({**k, "kat": round(k["izlenme"] / med[k["hesap"]], 2)})
     out = [{"video": f, "ad": p[0]["ad"], "toplam": sum(x["izlenme"] for x in p), "kat": round(statistics.mean(x["kat"] for x in p), 2),
-            "paylasim": [{**{a: x[a] for a in ("hesap", "izlenme", "kat", "begeni", "yorum", "gonderme", "kaydetme")}, "tarih": x["tarih"].strftime("%Y-%m-%d %H:%M")} for x in sorted(p, key=lambda x: -x["izlenme"])]} for f, p in v.items()]
+            "paylasim": [{**{a: x[a] for a in ("hesap", "izlenme", "kat", "sure", "begeni", "yorum", "gonderme", "kaydetme")}, "tarih": x["tarih"].strftime("%Y-%m-%d %H:%M")} for x in sorted(p, key=lambda x: -x["izlenme"])]} for f, p in v.items()]
     return {"ortanca": med, "bekleyen": len(kayit) - len(eski), "videolar": sorted(out, key=lambda x: -x["kat"])}
 
 def test():
-    s = datetime(2026, 1, 10, 12, tzinfo=TR); k = lambda h, f, i, g: {"hesap": h, "video": f, "ad": f, "tarih": s - timedelta(days=g), "izlenme": i, "begeni": 0, "yorum": 0, "gonderme": 0, "kaydetme": 0}
+    s = datetime(2026, 1, 10, 12, tzinfo=TR); k = lambda h, f, i, g: {"hesap": h, "video": f, "ad": f, "tarih": s - timedelta(days=g), "izlenme": i, "sure": 0, "begeni": 0, "yorum": 0, "gonderme": 0, "kaydetme": 0}
     r = topla([k("a", "x", 100, 5), k("a", "y", 10, 5), k("a", "z", 10, 5), k("b", "x", 20, 5), k("a", "yeni", 999, 1)], s)
-    assert r["videolar"][0]["video"] == "x" and r["videolar"][0]["kat"] == 5.5 and r["bekleyen"] == 1 and len(r["videolar"]) == 3; print("test tamam")
+    assert r["videolar"][0]["video"] == "x" and r["videolar"][0]["kat"] == 5.5 and r["bekleyen"] == 1 and len(r["videolar"]) == 3
+    p = [["Şivlilik ve Fener", "s.mp4", "paylaşıldı 9 Oca", "", ""], ["Ördek", "o.mp4", "paylaşıldı 9 Oca", "", ""]]; t = datetime(2026, 1, 9, tzinfo=TR)
+    assert esle(p, {}, "merak", "x", "Şivlilik ne demek?", t) == "s.mp4" and esle(p, {"m": "o.mp4"}, "merak", "x", "m", t) == "o.mp4" and esle(p, {}, "bunu", "x", "başka", t) is None; print("test tamam")
+
+AYLAR = "Oca Şub Mar Nis May Haz Tem Ağu Eyl Eki Kas Ara".split(); SUTUN = {"merak": 2, "bunu": 3, "gizli": 4}
+def esle(satir, kuyruk, hesap, kaynak, metin, t):  # Buffer kaydı -> plan.csv dosyası: ad, metin, sonra o gün paylaşılanlar
+    if kaynak in {r[1] for r in satir}: return kaynak
+    if metin in kuyruk: return kuyruk[metin]
+    b = lambda r: difflib.SequenceMatcher(None, r[0].lower(), metin[:len(r[0]) + 5].lower()).ratio()
+    gun = [r for r in satir if re.fullmatch(rf"paylaşıldı {t.day} {AYLAR[t.month - 1]}", r[SUTUN[hesap]].strip())]
+    return next((r[1] for r in satir if len(r[0]) > 5 and metin.startswith(r[0])), None) or (max(gun, key=b)[1] if gun and (len(gun) == 1 or b(max(gun, key=b)) >= .5) else None)
 
 def cek():
-    ad = {r[1]: r[0] for r in csv.reader(open("paylasim/plan.csv", encoding="utf-8-sig")) if len(r) > 1}
+    satir = [r for r in csv.reader(open("paylasim/plan.csv", encoding="utf-8-sig")) if len(r) > 4][1:]; ad = {r[1]: r[0] for r in satir}
+    kuyruk = {(q.get("ig") or "").strip(): q["file"].split("/")[-1] for q in json.load(open("queue.json", encoding="utf-8")) if q.get("ig")}
     org = gql("{account{organizations{id}}}")["account"]["organizations"][0]["id"]; bas = (datetime.now(TR) - timedelta(days=GUN)).isoformat(); out, after, tip = [], None, set()
     while True:
         d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String,$s:DateTime){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[sent],dueAt:{start:$s}}},first:100,after:$a){edges{node{channelId sentAt text assets{source} metrics{type value}}}pageInfo{endCursor hasNextPage}}}', {"o": org, "c": list(KANAL), "a": after, "s": bas})["posts"]
         for e in d["edges"]:
             n = e["node"]; m = {x["type"]: x["value"] for x in (n.get("metrics") or [])}; tip |= set(m)
             if not n["sentAt"] or "views" not in m: continue
-            f = ((n.get("assets") or [{}])[0].get("source") or "").split("?")[0].rsplit("/", 1)[-1]; ilk = (n["text"] or "").strip().split("\n")[0][:60]; f = f if f in ad else ilk
+            h = KANAL[n["channelId"]]; t = datetime.fromisoformat(n["sentAt"].replace("Z", "+00:00")).astimezone(TR); metin = (n["text"] or "").strip()
+            f = esle(satir, kuyruk, h, ((n.get("assets") or [{}])[0].get("source") or "").split("?")[0].rsplit("/", 1)[-1], metin, t) or metin.split("\n")[0][:60]
             g = lambda *a: int(next((m[x] for x in a if x in m), 0) or 0)
-            out.append({"hesap": KANAL[n["channelId"]], "video": f, "ad": ad.get(f, ilk), "tarih": datetime.fromisoformat(n["sentAt"].replace("Z", "+00:00")).astimezone(TR), "izlenme": g("views"), "begeni": g("likes", "reactions"), "yorum": g("comments"), "gonderme": g("shares"), "kaydetme": g("saves")})
+            out.append({"hesap": h, "video": f, "ad": ad.get(f) or f, "tarih": t, "sure": round(float(m.get("averageTimeWatched") or 0), 1), "izlenme": g("views"), "begeni": g("likes", "reactions"), "yorum": g("comments"), "gonderme": g("shares"), "kaydetme": g("saves")})
         if not d["pageInfo"]["hasNextPage"]: print("ölçümler:", sorted(tip)); return out
         after = d["pageInfo"]["endCursor"]
 
