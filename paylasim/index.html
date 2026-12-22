@@ -12,8 +12,8 @@ const M={Ara:0,Oca:1,Şub:2};
 function parse(t){const o=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'){r.push(f);o.push(r);r=[];f=''}else if(c!='\r')f+=c}if(f||r.length){r.push(f);o.push(r)}return o}
 function info(d){d=d.trim();let m;
  if(/^paylaşıldı/i.test(d))return{t:'Paylaşıldı'+(d.slice(10).trim()?' · '+d.slice(10).trim():''),col:'#2fbf71',s:9e3,c:'p'};
- if(m=d.match(/^(\d+) (\w+) (\d\d:\d\d) planlı/))return{t:`Planlı · ${m[1]} ${m[2]} ${m[3]}`,col:'#3b82f6',s:(M[m[2]]??5)*100+ +m[1],c:'l'};
- if(m=d.match(/(\d+) (\w+) (\d\d:\d\d)/))return{t:`Sırada · ${m[1]} ${m[2]} ${m[3]}`,col:'#eab308',s:(M[m[2]]??5)*100+ +m[1],c:'s'};
+ if(m=d.match(/^(\d+) (\S+) (\d\d:\d\d) planlı/))return{t:`Planlı · ${m[1]} ${m[2]} ${m[3]}`,col:'#3b82f6',s:(M[m[2]]??5)*100+ +m[1],c:'l'};
+ if(m=d.match(/(\d+) (\S+) (\d\d:\d\d)/))return{t:`Sırada · ${m[1]} ${m[2]} ${m[3]}`,col:'#eab308',s:(M[m[2]]??5)*100+ +m[1],c:'s'};
  return{t:'Sırada bekliyor',col:'#eab308',s:5e3,c:'s'}}
 fetch('randomania.csv?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
  const rows=parse(t.replace(/^\uFEFF/,'')).slice(1).filter(r=>r[0]).map(([k,f,b,d])=>({k,b,...info(d||'')})).sort((a,b)=>a.s-b.s);
