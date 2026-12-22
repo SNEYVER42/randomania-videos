@@ -44,11 +44,11 @@ def bitis(planli, stok, gunde, bugun):
     return max([g.isoformat(), *gelecek])
 
 
-def hesap(ad, platform, gunde, satirlar, simdi, link=None):
+def hesap(ad, platform, gunde, satirlar, simdi, link=None, adres=""):
     """satirlar: (başlık, durum, dosya, engel). durum: ISO saat (planlı) | 'p' (paylaşıldı) | 's' (sırada)."""
     planli = sorted(({"b": b, "t": d} for b, d, _, _ in satirlar if d not in ("p", "s")), key=lambda x: x["t"])
     stok = [b for b, d, _, e in satirlar if d == "s" and not e]
-    return {"ad": ad, "platform": platform, "gunde": gunde, "planli": planli, "stok": stok,
+    return {"ad": ad, "adres": adres, "platform": platform, "gunde": gunde, "planli": planli, "stok": stok,
             "engel": [{"b": b, "n": e} for b, d, _, e in satirlar if d == "s" and e],
             "paylasilan": sum(d == "p" for _, d, _, _ in satirlar),
             "bitis": bitis(planli, len(stok), gunde, simdi.date()), "link": link}
@@ -71,17 +71,17 @@ def topla(simdi):
             return "otomasyon bunu planlamıyor"
 
     satir = list(csv.reader(oku(R, "paylasim/plan.csv").splitlines()))
-    for i in (2, 3, 4):
-        H.append(hesap(satir[0][i], "Instagram", 2, [(r[0], durum(r[i], simdi), r[1], engel(r[1])) for r in satir[1:] if r and r[i]], simdi, "insta.html"))
+    for i, ad in ((2, "Merak Köşesi"), (3, "Bunu Biliyor musun"), (4, "Gizli Dosya")):
+        H.append(hesap(ad, "Instagram", 2, [(r[0], durum(r[i], simdi), r[1], engel(r[1])) for r in satir[1:] if r and r[i]], simdi, "insta.html", satir[0][i]))
     satir = list(csv.reader(oku(R, "paylasim/randomania.csv").splitlines()))[1:]
     H.append(hesap("Randomania", "Instagram · TikTok · YouTube", 1,
-                   [(r[2], durum(r[3], simdi), r[1], None if r[1] in var else "video dosyası henüz yok") for r in satir if r], simdi, "./"))
+                   [(r[2], durum(r[3], simdi), r[1], None if r[1] in var else "video dosyası henüz yok") for r in satir if r], simdi, "./", "@randomania.tr"))
 
     A = "animasyontarih-videos"
     var_a = videolar(A)
     satir = list(csv.reader(oku(A, "paylasim/plan.csv").splitlines()))[1:]
-    H.append(hesap("@animasyontarih", "Instagram · TikTok", 1,
-                   [(r[0], durum(r[2], simdi), r[1], None if r[1] in var_a else "video dosyası henüz yok") for r in satir if r], simdi))
+    H.append(hesap("Animasyon Tarih", "Instagram · TikTok", 1,
+                   [(r[0], durum(r[2], simdi), r[1], None if r[1] in var_a else "video dosyası henüz yok") for r in satir if r], simdi, adres="@animasyontarih"))
 
     E = "SNEYVER42-esnaf-sokagi"
     var_e, satir = videolar(E), []
@@ -92,14 +92,14 @@ def topla(simdi):
         baslik = f"{f.split('_')[0].upper()} · " + re.split(r"[\n\U00010000-\U0010ffff]", v["aciklama"])[0].strip()
         d = "p" if v.get("paylasildi") else v["planlandi"].replace(" ", "T") + ":00+03:00" if v.get("planlandi") else "s"
         satir.append((baslik, d, f, None if f in var_e else "video dosyası henüz yok"))
-    H.append(hesap("@esnafsokagi.ai", "Instagram · TikTok", 1, satir, simdi, "https://sneyver42.github.io/SNEYVER42-esnaf-sokagi/"))
+    H.append(hesap("Esnaf Sokağı", "Instagram · TikTok", 1, satir, simdi, "https://sneyver42.github.io/SNEYVER42-esnaf-sokagi/", "@esnafsokagi.ai"))
 
     N = "nur-yolu-videos"
     plan = json.loads(oku(N, "paylasim/plan.json"))
     bilinen = {p.get(k) for p in plan for k in ("dosya", "eski")}
     satir = [(p["metin"].split("\n")[0], p.get("instagram") or p["tiktok"], p["dosya"], None) for p in plan]
     satir += [(f, "s", f, None) for f in sorted(videolar(N)) if f.endswith(".mp4") and f not in bilinen]
-    H.append(hesap("Nur Yolu (nuryolutr)", "Instagram · TikTok", 0, satir, simdi))
+    H.append(hesap("Nur Yolu", "Instagram · TikTok", 0, satir, simdi, adres="@nuryolutr"))
     return {"guncelleme": simdi.isoformat(timespec="minutes"), "hesaplar": H}
 
 

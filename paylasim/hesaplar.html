@@ -1,51 +1,47 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tüm Hesaplar · Paylaşım Durumu</title>
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sosyal Medya</title>
 <style>
 :root{color-scheme:light;--bg:#f4ead8;--ink:#3b2516;--card:#fffaf0;--cizgi:#e6d8bf;--soluk:#75604d;--yesil:#1f7a47;--mavi:#1d5fc4;--sari:#8a6100;--kirmizi:#b3261e}
-*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:0 16px 40px;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
-header{padding:22px 0 14px}h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:var(--soluk)}h2{font-size:19px;margin:26px 0 10px}
-.kutu,.h{background:var(--card);border-radius:12px;box-shadow:0 1px 4px #0002}
-.kutu{padding:4px 16px}.sat{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--cizgi);align-items:baseline}.sat:first-child{border:0}
-.sat time{flex:none;font-weight:700;font-variant-numeric:tabular-nums}.sat div{flex:1;min-width:0;overflow-wrap:anywhere}.sat small{display:block;color:var(--soluk);font-size:14px}
-.e{flex:none;padding:2px 9px;border-radius:9px;font-size:13px;font-weight:600;color:#fff;background:var(--mavi)}.e.p{background:var(--yesil)}
-#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;align-items:start}
-.h{padding:16px}.h h3{margin:0;font-size:18px;overflow-wrap:anywhere}.h h3 a{color:inherit}.pl{margin:0;color:var(--soluk);font-size:14px}
-.bit{margin:12px 0;font-size:24px;font-weight:700;line-height:1.2}.bit small{display:block;font-size:14px;font-weight:400;color:var(--soluk)}.az{color:var(--kirmizi)}
-.say{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 8px;border-block:1px solid var(--cizgi)}.say div{padding:8px 0}.say dt{font-size:13px;color:var(--soluk)}.say dd{margin:0;font-size:21px;font-weight:700}
-.m{color:var(--mavi)}.s{color:var(--sari)}
-details{border-top:1px solid var(--cizgi)}details:first-of-type{border:0}summary{padding:10px 0;cursor:pointer;font-weight:600;font-size:15px}
-details ul{margin:0 0 10px;padding:0;list-style:none;max-height:320px;overflow:auto;font-size:14px}details li{padding:5px 0;overflow-wrap:anywhere}details li b{font-variant-numeric:tabular-nums;margin-right:6px}
-footer{margin-top:24px;font-size:14px;color:var(--soluk)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1180px;padding:0 16px 40px;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+header{padding:22px 0 16px}h1{margin:0;font-size:28px}header p{margin:4px 0 0;color:var(--soluk);font-size:15px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px;align-items:start}
+.h{background:var(--card);border-radius:12px;box-shadow:0 1px 4px #0002;padding:16px}
+h2{margin:0;font-size:21px}.pl{margin:0 0 12px;color:var(--soluk);font-size:14px;overflow-wrap:anywhere}
+.bit{margin:0 0 6px;padding:10px 12px;border-radius:8px;background:#e3f1e4;color:#17603a;font-weight:700}.bit.az{background:#fbe3df;color:var(--kirmizi)}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--cizgi)}dt{color:var(--soluk)}dd{margin:0;font-weight:700;text-align:right}dd span{display:block;font-variant-numeric:tabular-nums}
+.p{color:var(--yesil)}.m{color:var(--mavi)}.s{color:var(--sari)}
+summary{padding:12px 0 0;cursor:pointer;font-weight:600}h3{font-size:15px;margin:14px 0 4px}
+ul{margin:0;padding:0;list-style:none;max-height:340px;overflow:auto;font-size:15px}li{padding:6px 0;border-bottom:1px solid var(--cizgi);overflow-wrap:anywhere}li b{display:block;font-size:13px}
+.izle{display:inline-block;margin-top:12px;color:var(--mavi);font-size:15px}
+footer{margin-top:20px;font-size:14px;color:var(--soluk)}
 </style></head><body>
-<header><h1>Tüm hesaplar</h1><p id="ust" role="status">Yükleniyor…</p></header>
-<main hidden><h2 id="bb"></h2><section class="kutu" id="bugun"></section><h2>Stok ne zaman bitiyor?</h2><section id="g"></section></main>
-<footer>Listeyi GitHub günde 4 kez kendisi yeniler. Saati geçen planlı video “paylaşıldı” sayılır. TikTok saati Instagram saatinden farklı olabilir.</footer>
+<header><h1>Sosyal Medya</h1><p id="ust" role="status">Yükleniyor…</p></header>
+<main id="g"></main>
+<footer>GitHub bu sayfayı her gün kendisi yeniler. Saati geçen planlı video “paylaşıldı” sayılır.</footer>
 <script>
 const $=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const TZ={timeZone:'Europe/Istanbul'},gun=d=>new Date(d).toLocaleDateString('sv-SE',TZ),saat=d=>new Date(d).toLocaleTimeString('tr-TR',{...TZ,hour:'2-digit',minute:'2-digit'});
 const tar=(d,o)=>new Date(d).toLocaleDateString('tr-TR',{...TZ,day:'numeric',month:'long',...o});
-function liste(baslik,ogeler){const d=$('details'),u=$('ul');d.append($('summary','',baslik),u);for(const [k,b] of ogeler){const l=$('li');if(k)l.append($('b','',k));l.append(b);u.append(l)}return d}
+function liste(d,baslik,renk,ogeler){if(!ogeler.length)return;const u=$('ul');for(const [k,b] of ogeler){const l=$('li');if(k)l.append($('b',renk,k));l.append(b);u.append(l)}d.append($('h3',renk,baslik),u)}
 fetch('ozet.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(v=>{
- const simdi=new Date(),bugun=gun(simdi),B=[];
- for(const h of v.hesaplar){
-  h.gel=h.planli.filter(p=>new Date(p.t)>simdi);
-  for(const p of h.planli)if(gun(p.t)==bugun)B.push({...p,ad:h.ad});
-  h.kalan=h.bitis?Math.round((Date.parse(h.bitis)-Date.parse(bugun))/864e5):-1;
- }
- document.getElementById('ust').textContent=`Son güncelleme: ${tar(v.guncelleme)} ${saat(v.guncelleme)} · Günde toplam ${v.hesaplar.reduce((a,h)=>a+h.gunde,0)} paylaşım`;
- document.getElementById('bb').textContent=`Bugün, ${tar(simdi,{weekday:'long'})}`;
- const K=document.getElementById('bugun');B.sort((a,b)=>a.t<b.t?-1:1);
- if(!B.length)K.append($('p','','Bugün için planlı paylaşım yok.'));
- for(const p of B){const s=$('div','sat'),d=$('div','',p.b),ok=new Date(p.t)<=simdi;d.append($('small','',p.ad));s.append($('time','',saat(p.t)),d,$('span','e'+(ok?' p':''),ok?'Paylaşıldı':'Planlı'));K.append(s)}
+ const simdi=new Date(),bugun=gun(simdi);
+ for(const h of v.hesaplar)h.kalan=h.bitis?Math.round((Date.parse(h.bitis)-Date.parse(bugun))/864e5):-1;
+ document.getElementById('ust').textContent=`Bugün ${tar(simdi,{weekday:'long'})} · Son yenileme ${tar(v.guncelleme)} ${saat(v.guncelleme)}`;
  for(const h of [...v.hesaplar].sort((a,b)=>a.kalan-b.kalan)){
-  const k=$('article','h'),t=$('h3');if(h.link){const a=$('a','',h.ad);a.href=h.link;t.append(a)}else t.textContent=h.ad;
-  const az=h.kalan<14,b=$('p','bit'+(az?' az':''),h.kalan<0?'Stok bitti':tar(h.bitis,{year:'numeric'}));
-  b.append($('small','',h.kalan<0?'Planlı ya da bekleyen video yok':h.kalan==0?'Bugün bitiyor, yeni video gerek':`${h.kalan} gün yeter`+(az?', yeni video gerek':'')));
-  const s=$('dl','say');for(const [a,n,c] of [['Günde',h.gunde||'–',''],['Planlı',h.gel.length,'m'],['Stokta',h.stok.length,'s']]){const d=$('div');d.append($('dt','',a),$('dd',c,n));s.append(d)}
-  k.append(t,$('p','pl',h.platform),b,s);
-  if(h.gel.length)k.append(liste(`Planlı videolar (${h.gel.length})`,h.gel.map(p=>[tar(p.t,{month:'short'})+' '+saat(p.t),p.b])));
-  if(h.stok.length)k.append(liste(`Stoktaki videolar (${h.stok.length})`,h.stok.map(x=>['',x])));
-  if(h.engel.length)k.append(liste(`Sayıya girmeyenler (${h.engel.length})`,h.engel.map(x=>['',`${x.b}: ${x.n}`])));
+  const k=$('article','h'),gel=h.planli.filter(p=>new Date(p.t)>simdi),bg=h.planli.filter(p=>gun(p.t)==bugun);
+  k.append($('h2','',h.ad),$('p','pl',`${h.adres} · ${h.platform}`),
+   $('p','bit'+(h.kalan<14?' az':''),h.kalan<0?'Video bitti, yeni video gerek':h.kalan==0?'Son video bugün, yeni video gerek':`${tar(h.bitis,{year:'numeric'})} tarihine kadar video var`));
+  const s=$('dl');const sat=(a,c,...n)=>{const d=$('div'),y=$('dd',c);y.append(...n);d.append($('dt','',a),y);s.append(d)};
+  sat('Bugün','',...(bg.length?bg.map(p=>new Date(p.t)<=simdi?$('span','p',saat(p.t)+' paylaşıldı'):$('span','m',saat(p.t)+' paylaşılacak')):['Paylaşım yok']));
+  sat('Her gün','',h.gunde?`${h.gunde} video`:'Düzenli değil');
+  sat('Tarihi belli olan','m',`${gel.length} video`);
+  sat('Sırada bekleyen','s',`${h.stok.length} video`);
+  k.append(s);
+  const d=$('details');d.append($('summary','','Videoların adlarını göster'));
+  liste(d,'Tarihi belli olanlar','m',gel.map(p=>[`${tar(p.t)} ${saat(p.t)}`,p.b]));
+  liste(d,'Sırada bekleyenler','s',h.stok.map(x=>['',x]));
+  liste(d,'Paylaşılamayanlar','',h.engel.map(x=>['',`${x.b}: ${x.n}`]));
+  k.append(d);
+  if(h.link){const a=$('a','izle','Videoları izle');a.href=h.link;k.append(a)}
   document.getElementById('g').append(k)}
- document.querySelector('main').hidden=false;
 }).catch(e=>{document.getElementById('ust').textContent='Liste okunamadı ('+e+'). Sayfayı yenileyin.'});
 </script></body></html>
