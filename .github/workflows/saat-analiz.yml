@@ -2,7 +2,7 @@ name: saat-analiz
 on:
   schedule: [{cron: '30 19 * * 1'}]   # her pazartesi 22:30 Istanbul
   workflow_dispatch:
-permissions: {contents: write}
+permissions: {contents: write, actions: write}
 jobs:
   analiz:
     runs-on: ubuntu-latest
@@ -19,3 +19,5 @@ jobs:
           git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
           git add paylasim/saatler_*.json paylasim/izlenme.*; git diff --cached --quiet && exit 0
           git commit -m "haftalik saat analizi"; git pull --rebase -q; git push
+          gh workflow run panel.yml --ref main   # bot push'u yayını tetiklemez
+        env: {GH_TOKEN: '${{ github.token }}'}
