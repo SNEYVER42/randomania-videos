@@ -3,8 +3,7 @@
 Kullanıcı videoları tek yerden görür: GitHub Pages.
 - Randomania: https://sneyver42.github.io/randomania-videos/paylasim/
 - 3 insta hesabı: https://sneyver42.github.io/randomania-videos/paylasim/insta.html
-- Tüm hesaplar (planlı, stok, stok bitiş tarihi): https://sneyver42.github.io/randomania-videos/paylasim/hesaplar.html
-  `panel.yml` günde 4 kez `.github/scripts/ozet.py` ile üretir; elle güncellenmez, repoya yazılmaz.
+- Tüm hesaplar (planlı, sırada, son video tarihi): https://sneyver42.github.io/sosyalmedya/ (depo SNEYVER42/sosyalmedya; GitHub 3 saatte bir yeniler, elle güncellenmez)
 
 Sayfalara/artifact'lere elle dokunma. Sadece CSV güncelle, commit + push:
 - Randomania videosu üretilince ya da planı değişince: `paylasim/randomania.csv` (anahtar,final,baslik,durum).
