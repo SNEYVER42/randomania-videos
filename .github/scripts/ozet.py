@@ -67,8 +67,12 @@ def topla(simdi):
     def engel(f):
         if f not in var:
             return "video dosyası henüz yok"
-        if f in skip or f.startswith("gece") or "test" in f.lower():
-            return "otomasyon bunu planlamıyor"
+        if f in skip:
+            return "otomasyonun hariç tutulanlar listesinde"
+        if f.startswith("gece"):
+            return "Gece 03:00 serisi otomatik paylaşılmıyor"
+        if "test" in f.lower():
+            return "adında “test” geçtiği için deneme videosu sanılıyor"
 
     satir = list(csv.reader(oku(R, "paylasim/plan.csv").splitlines()))
     for i, ad in ((2, "Merak Köşesi"), (3, "Bunu Biliyor musun"), (4, "Gizli Dosya")):

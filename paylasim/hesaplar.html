@@ -33,6 +33,7 @@ fetch('ozet.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()}
   const s=$('dl');const sat=(a,c,...n)=>{const d=$('div'),y=$('dd',c);y.append(...n);d.append($('dt','',a),y);s.append(d)};
   sat('Bugün','',...(bg.length?bg.map(p=>new Date(p.t)<=simdi?$('span','p',saat(p.t)+' paylaşıldı'):$('span','m',saat(p.t)+' paylaşılacak')):['Paylaşım yok']));
   sat('Her gün','',h.gunde?`${h.gunde} video`:'Düzenli değil');
+  sat('Şimdiye kadar paylaşılan','p',`${h.paylasilan+h.planli.length-gel.length} video`);
   sat('Tarihi belli olan','m',`${gel.length} video`);
   sat('Sırada bekleyen','s',`${h.stok.length} video`);
   k.append(s);
