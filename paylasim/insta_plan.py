@@ -1,4 +1,4 @@
-"""3 insta hesabi: Buffer <-> plan.csv esitle, kanal basina 10 planliya tamamla (gunde 2: ogle 10-14, aksam 17-22).
+"""3 insta hesabi: Buffer <-> plan.csv esitle, kanal basina 10 planliya tamamla (gunde 1: 10-22 arasi rastgele; gunde 2+ planli varsa fazlasini siler).
 MODE=probe: sema yazdirir. MODE=dry: yapacagini yazar. MODE=live: planlar. Buffer GraphQL semasi dogrulanmadi: ilk calistirmada probe/dry bak."""
 import csv, io, json, os, random, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -9,10 +9,11 @@ AYLAR = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ar
 SKIP = {"test_paralel.mp4"}
 RAW = "https://raw.githubusercontent.com/SNEYVER42/randomania-videos/main/final/"
 
-def gql(q, v=None):
+def gql(q, v=None, soft=False):
     r = urllib.request.Request(API, json.dumps({"query": q, "variables": v or {}}).encode(),
         {"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"})
     d = json.load(urllib.request.urlopen(r, timeout=60))
+    if d.get("errors") and soft: print("UYARI:", json.dumps(d["errors"], ensure_ascii=False)[:500]); return None
     if d.get("errors"): sys.exit("GQL HATA: " + json.dumps(d["errors"], ensure_ascii=False)[:1500])
     return d["data"]
 
@@ -51,13 +52,21 @@ for c, ch in CH.items():
             mo = AYLAR.index(m[2]) + 1; yr = now.year + (1 if mo < now.month - 6 else 0)
             p = by.get(f"{yr}-{mo:02d}-{int(m[1]):02d} {m[3]}")
             if p and p["status"] == "sent": r[c] = f"paylaşıldı {m[1]} {m[2]}"; sent_n += 1
-    sched = [datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR) for p in ps if p["status"] == "scheduled"]
+    sched, gun = [], set()
+    for p in sorted((p for p in ps if p["status"] == "scheduled"), key=lambda p: p["dueAt"]):
+        dt = datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR)
+        if dt.date() not in gun: gun.add(dt.date()); sched.append(dt); continue
+        print(f"[{MODE}] kanal{c} fazla post sil {dt:%Y-%m-%d %H:%M}")  # gunde 1 kurali
+        if MODE == "live" and gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}}, soft=True) is not None:
+            for r in body:
+                if r[c] == fmt(dt): r[c] = "sırada"
+            ps = [x for x in ps if x["id"] != p["id"]]
     used = {(a.get('source') or '').rsplit('/', 1)[-1] for p in ps for a in (p.get('assets') or [])}  # Buffer'da zaten olan videolar
     need = 10 - len(sched)
     stock = [r for r in body if r[c] == "sırada" and r[1] in FINAL and r[1] not in SKIP and r[1] not in used]
     random.shuffle(stock); last_cat = None; day = now.replace(hour=0, minute=0, second=0, microsecond=0)
     while need > 0 and stock and day < now + timedelta(days=30):
-        for lo, hi in ((10, 14), (17, 22)):
+        for lo, hi in ((10, 22),):
             if need <= 0: break
             if any(s.date() == day.date() and lo <= s.hour < hi for s in sched): continue
             for _ in range(20):
