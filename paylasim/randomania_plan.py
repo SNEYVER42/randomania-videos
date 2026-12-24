@@ -94,6 +94,7 @@ def when(r):
     m = re.search(r"(\d+) (\w+) (\d\d:\d\d)", r[3]); return parse(m[1], m[2], m[3], now) if m else now + timedelta(days=400)
 stock = [r for r in body if r[3].startswith("sırada") and r[1] not in log]
 random.shuffle(stock)  # KURAL: rastgele sira; yeni videolar sona birakilmaz
+stock.sort(key=lambda r: "öncelikli" not in r[3])  # bugun.py ile arkaya atilan video ilk bos gune girer
 
 def caption(r):
     t = r[2]; a, b = ab.get(r[1], (None, None))
