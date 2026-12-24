@@ -1,4 +1,4 @@
-"""3 insta hesabi: Buffer <-> plan.csv esitle, kanal basina 10 planliya tamamla (gunde 1: 10-22 arasi rastgele; gunde 2+ planli varsa fazlasini siler).
+"""3 insta hesabi: Buffer <-> plan.csv esitle, kanal basina 10 planliya tamamla (gunde 1: AKSAM 19-22 arasi rastgele, oglene planli olanlari da aksama ceker; gunde 2+ planli varsa fazlasini siler).
 MODE=probe: sema yazdirir. MODE=dry: yapacagini yazar. MODE=live: planlar. Buffer GraphQL semasi dogrulanmadi: ilk calistirmada probe/dry bak."""
 import csv, io, json, os, random, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -7,6 +7,7 @@ TOKEN = os.environ["BUFFER_TOKEN_INSTA"]; API = os.environ.get("BUFFER_API", "ht
 CH = {2: "6b1652f05ead0a865d4062ac", 3: "6b16533b5ead0a865d4064c9", 4: "6b1653855ead0a865d40671a"}
 AYLAR = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"]
 SKIP = {"test_paralel.mp4"}
+AKSAM = (19, 22)  # kullanici karari, 24.12.2026
 RAW = "https://raw.githubusercontent.com/SNEYVER42/randomania-videos/main/final/"
 
 def gql(q, v=None, soft=False):
@@ -56,7 +57,17 @@ for c, ch in CH.items():
     sched, gun = [], {t.date() for p in ps if p["status"] == "sent" and p["dueAt"] and (t := datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR)).date() == now.date()}
     for p in sorted((p for p in ps if p["status"] == "scheduled"), key=lambda p: p["dueAt"]):
         dt = datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR)
-        if dt.date() not in gun: gun.add(dt.date()); sched.append(dt); continue
+        if dt.date() not in gun:
+            y = dt.replace(hour=random.randint(AKSAM[0], AKSAM[1] - 1), minute=random.randint(0, 59))
+            if not AKSAM[0] <= dt.hour < AKSAM[1] and y > now + timedelta(minutes=15):
+                print(f"[{MODE}] kanal{c} saat {dt:%Y-%m-%d %H:%M} -> {y:%H:%M}")
+                if MODE == "live":
+                    s = gql('mutation($i:EditPostInput!){editPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"id": p["id"], "mode": "customScheduled", "dueAt": y.isoformat()}})["editPost"]
+                    if s["__typename"] != "PostActionSuccess": print("UYARI Buffer reddetti:", s); y = dt
+                    for r in body:
+                        if r[c] == fmt(dt): r[c] = fmt(y)
+                    dt = y
+            gun.add(dt.date()); sched.append(dt); continue
         print(f"[{MODE}] kanal{c} fazla post sil {dt:%Y-%m-%d %H:%M}")  # gunde 1 kurali
         if MODE == "live" and gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}}, soft=True) is not None:
             for r in body:
@@ -67,7 +78,7 @@ for c, ch in CH.items():
     stock = [r for r in body if r[c] == "sırada" and r[1] in FINAL and r[1] not in SKIP and r[1] not in used]
     random.shuffle(stock); last_cat = None; day = now.replace(hour=0, minute=0, second=0, microsecond=0)
     while need > 0 and stock and day < now + timedelta(days=30):
-        for lo, hi in ((10, 22),):
+        for lo, hi in (AKSAM,):
             if need <= 0 or day.date() in gun: break
             if any(s.date() == day.date() and lo <= s.hour < hi for s in sched): continue
             for _ in range(20):

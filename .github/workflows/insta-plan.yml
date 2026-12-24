@@ -1,12 +1,14 @@
 name: insta-plan
 on:
   schedule: [{cron: '0 20 * * *'}]   # her gun 23:00 Istanbul
+  push: {branches: [main], paths: [.github/workflows/insta-plan.yml]}   # bu dosyada ELLE degisince calisir
   workflow_dispatch:
     inputs:
       mode: {description: 'probe | dry | live', default: 'dry'}
 permissions:
   contents: write
 concurrency: insta-plan
+env: {ELLE: dry}   # dosyayi push edince kullanilacak mod
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -18,10 +20,14 @@ jobs:
             paylasim
             queue.json
           sparse-checkout-cone-mode: false
-      - run: python3 paylasim/insta_plan.py
+      - run: |
+          set -o pipefail
+          python3 paylasim/insta_plan.py 2>&1 | tee /tmp/log || h=1
+          echo "::notice::$(tail -c 3500 /tmp/log | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')"
+          exit ${h:-0}
         env:
           BUFFER_TOKEN_INSTA: ${{ secrets.BUFFER_TOKEN_INSTA }}
-          MODE: ${{ github.event.inputs.mode || 'live' }}
+          MODE: ${{ github.event.inputs.mode || (github.event_name == 'push' && env.ELLE) || 'live' }}
       - name: Commit
         run: |
           git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
