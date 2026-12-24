@@ -28,7 +28,7 @@ ORG = os.environ.get("BUFFER_ORG", "6b165281eb0dc96aece224de")
 def posts(ch):
     out, after = [], None
     while True:
-        d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,draft,error]},sort:[{field:dueAt,direction:asc}]},first:100,after:$a){edges{node{id status dueAt assets{source}}}pageInfo{endCursor hasNextPage}}}',
+        d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,draft,error]},sort:[{field:dueAt,direction:asc}]},first:100,after:$a){edges{node{id status dueAt text assets{source}}}pageInfo{endCursor hasNextPage}}}',
                 {"o": ORG, "c": [ch], "a": after})["posts"]
         out += [e["node"] for e in d["edges"]]
         if not d["pageInfo"]["hasNextPage"]: return out
@@ -40,6 +40,7 @@ import subprocess
 FINAL = set(subprocess.check_output(["git","ls-tree","--name-only","HEAD","final/"],text=True).replace("final/","").split())
 rows = list(csv.reader(raw.splitlines())); hdr, body = rows[0], rows[1:]
 q = {e["file"].split("/")[-1]: e.get("ig") for e in json.load(open("queue.json"))}
+METIN = json.load(open("paylasim/insta_metin.json", encoding="utf-8"))  # elle yazilan aciklamalar; queue.json'dan once gelir
 now = datetime.now(TR); sent_n = new = 0; hata = []
 def fmt(dt): return f"{dt.day} {AYLAR[dt.month-1]} {dt:%H:%M} planlı"
 for c, ch in CH.items():
@@ -67,6 +68,12 @@ for c, ch in CH.items():
                     for r in body:
                         if r[c] == fmt(dt): r[c] = fmt(y)
                     dt = y
+            yeni = METIN.get(((p.get("assets") or [{}])[0].get("source") or "").rsplit("/", 1)[-1])
+            if yeni and (p.get("text") or "").strip() != yeni:  # planli gonderinin eski aciklamasini duzelt
+                print(f"[{MODE}] kanal{c} metin {dt:%Y-%m-%d %H:%M} {yeni[:40]}")
+                if MODE == "live":
+                    s = gql('mutation($i:EditPostInput!){editPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"id": p["id"], "mode": "customScheduled", "dueAt": dt.isoformat(), "text": yeni}}, soft=True)
+                    if not s or s["editPost"]["__typename"] != "PostActionSuccess": print("UYARI Buffer metni reddetti:", s)
             gun.add(dt.date()); sched.append(dt); continue
         print(f"[{MODE}] kanal{c} fazla post sil {dt:%Y-%m-%d %H:%M}")  # gunde 1 kurali
         if MODE == "live" and gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}}, soft=True) is not None:
@@ -89,7 +96,7 @@ for c, ch in CH.items():
                 if due > now + timedelta(minutes=15) and all(abs((due - s).total_seconds()) > 1800 for s in sched): break
             else: continue
             i = next((k for k, r in enumerate(stock) if r[1].split("_")[0] != last_cat), 0); r = stock.pop(i); last_cat = r[1].split("_")[0]
-            text = q.get(r[1]) or f"{r[0]} 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels"
+            text = METIN.get(r[1]) or q.get(r[1]) or f"{r[0]} 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels"
             print(f"[{MODE}] kanal{c} {r[1]} -> {due:%Y-%m-%d %H:%M}")
             if MODE == "live":
                 gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename}}', {"i": {"channelId": ch, "schedulingType": "automatic", "mode": "customScheduled",
