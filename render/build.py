@@ -1,6 +1,6 @@
 # Randomania r8 episode builder: 10 Gemini stills -> Ken Burns 2K + captions + hook + A/B card, mixed audio, CBR 16M.
 # usage: python3 build.py <key> [stills t1,t2,...]
-import json, subprocess, sys, re, wave, numpy as np
+import json, multiprocessing as mp, os, subprocess, sys, re, threading, wave, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 from cfg import EP
 
@@ -131,7 +131,7 @@ def vhs(f, t):
     if SCAN is None: SCAN = (np.arange(H) % 6 < 2)[:, None] * 18
     a -= SCAN[:, :, None].astype(np.int16)
     y = int((t * 37 % 1) * H); a[y:y + 30] += 25                            # tracking band
-    a += rng.integers(-10, 10, (H // 4, W // 4, 1)).repeat(4, 0).repeat(4, 1).astype(np.int16)
+    a += np.random.default_rng(round(t * FPS)).integers(-10, 10, (H // 4, W // 4, 1)).repeat(4, 0).repeat(4, 1).astype(np.int16)
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 def text(d, s, cx, cy, size, fill, maxw=1300, stroke=10):
     f = font(size)
@@ -221,6 +221,21 @@ def make_audio():
     sfx[i:i + m] += ((np.sin(2 * np.pi * 65 * tt) + .4 * np.sin(2 * np.pi * 98 * tt)) * np.exp(-tt * 1.4) * .9)[:n - i]
     write(f"{ROOT}/mus.wav", mus / max(1e-6, np.abs(mus).max()) * .9); write(f"{ROOT}/sfx.wav", sfx / max(1e-6, np.abs(sfx).max()) * .9)
 
+_KARE = None
+def _kare_ciz(i): return _KARE(i)
+def paralel_yaz(kare, n, boru, parca=8):
+    """kare(0..n-1) -> bytes; bütün çekirdeklerde çizilir, boruya sırayla yazılır. En çok 64 kare bellekte bekler."""
+    global _KARE
+    _KARE = kare; sira = threading.Semaphore(64)
+    def isler():
+        for i in range(n): sira.acquire(); yield i
+    with mp.get_context("fork").Pool(os.cpu_count() or 2) as havuz:
+        try:
+            for i, b in enumerate(havuz.imap(_kare_ciz, isler(), chunksize=parca)):
+                boru.write(b); sira.release()
+                if i % 300 == 0: print(i, flush=True)
+        finally: sira.release(n)  # hata olursa iş dağıtıcı kilitli kalmasın
+
 if __name__ == "__main__":
     if len(sys.argv) > 2 and not sys.argv[2].endswith(".mp4"):
         for s in sys.argv[2].split(","): frame(float(s)).resize((540, 960)).save(f"{ROOT}/st_{s}.jpg", quality=80)
@@ -231,8 +246,8 @@ if __name__ == "__main__":
         "-i", f"{ROOT}/voice.wav", "-i", f"{ROOT}/mus.wav", "-i", f"{ROOT}/sfx.wav", "-filter_complex",
         f"[1:a]loudnorm=I=-14:TP=-1.5,apad[v];[2:a]volume=0.04,apad[m];[3:a]volume=0.30,apad[s];[v][m][s]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.9,atrim=0:{END:.2f}[a]",
         "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-b:v", "16M", "-minrate", "16M", "-maxrate", "16M", "-bufsize", "16M",
-        "-x264-params", "nal-hrd=cbr", "-profile:v", "high", "-level", "5.1", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-movflags", "+faststart", tmp],
+        "-x264-params", "nal-hrd=cbr", "-profile:v", "high", "-level", "5.1", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-ac", "2", "-movflags", "+faststart", tmp],
         stdin=subprocess.PIPE)
-    for i in range(int(END * FPS)): p.stdin.write(frame(i / FPS).tobytes())
+    paralel_yaz(lambda i: frame(i / FPS).tobytes(), int(END * FPS), p.stdin)
     p.stdin.close(); assert p.wait() == 0
-    import os; os.replace(tmp, out); print("ok", out, END)
+    os.replace(tmp, out); print("ok", out, END)
