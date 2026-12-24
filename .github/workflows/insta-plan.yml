@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 concurrency: insta-plan
-env: {ELLE: dry}   # dosyayi push edince kullanilacak mod
+env: {ELLE: live}   # dosyayi push edince kullanilacak mod
 jobs:
   plan:
     runs-on: ubuntu-latest
