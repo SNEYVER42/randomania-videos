@@ -758,7 +758,7 @@
 "v": 49
 }
 ],
-"plan_zaman": "2026-12-24T13:21+03:00",
+"plan_zaman": "2026-12-24T13:24+03:00",
 "plan": [
 {
 "d": "error",
@@ -1057,5 +1057,22 @@
 "f": "rnd1_aninda_foto.mp4",
 "t": "2027-02-10T21:50+03:00"
 }
-]
+],
+"profil": {
+"6b11125b8541f09ecb2b80d3": {
+"s": "youtube",
+"h": "randomaniatr",
+"u": "https://yt3.ggpht.com/OVwkX-D0fnJiKagFWTpqwQ07d03QHm1HcDrVeJN0xQdnjHrkdoj1kkJXcOjA1pxNfRmMBtAYzw=s88-c-k-c0x00ffffff-no-rj"
+},
+"6b11120a8541f09ecb2b7ed0": {
+"s": "tiktok",
+"h": "randomaniatr",
+"u": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b11120a8541f09ecb2b7ed0_1796280843314"
+},
+"6b1082e68541f09ecb22fd00": {
+"s": "instagram",
+"h": "randomaniatr",
+"u": "https://buffer-channel-avatars-bucket.s3.amazonaws.com/6b1082e68541f09ecb22fd00_1796244198598"
+}
+}
 }
