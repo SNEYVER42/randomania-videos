@@ -1,5 +1,6 @@
 """Bir videoyu BUGÜN Randomania'da (IG+TT aynı saat, YT 21:00) yayınlatır; bugün planlı olanları kuyruğun başına atar.
-Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. mod=dry yalnız yazar, mod=live uygular.
+Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. mod=dry yalnız yazar, mod=live uygular,
+mod=duzelt bugün planlı AYNI videonun dosyasını, metnini, kapağını (kapak_ms) ve YouTube başlığını yeniler (saat değişmez).
 Buffer'da kanal başına 10 plan sınırı var: bu yüzden önce bugünküler silinir, sonra yeni video eklenir. Silinenler
 'sırada öncelikli' (IG/TT) ve yt_bekleyen.json'un başı (YT) olur; randomania_plan.py 23:50'de ilk boş güne koyar."""
 import csv, io, json, os, sys, urllib.request
@@ -22,6 +23,19 @@ log = set(open(LOG, encoding="utf-8").read().split()); bekle = json.load(open(YT
 ab = {r[0] for r in csv.reader(open("paylasim/ab_secenekleri.csv", encoding="utf-8-sig"))}
 h, m = map(int, G["saat"].split(":")); D = {"IG": now.replace(hour=h, minute=m, second=0, microsecond=0)}; D["TT"] = D["IG"]; D["YT"] = now.replace(hour=21, minute=0, second=0, microsecond=0)
 P = {k: planli(c) for k, c in KAN.items()}
+META = {"IG": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}, "TT": {"tiktok": {"isAiGenerated": True}},
+        "YT": {"youtube": {"type": "short", "title": G["yt_baslik"], "categoryId": "24", "isAiGenerated": True}}}
+def medya(k):  # kapak karesi seçimi YouTube'da yok
+    return [{"video": {"url": RAW + G["dosya"] + G.get("surum", ""), **({"metadata": {"thumbnailOffset": G["kapak_ms"]}} if "kapak_ms" in G and k != "YT" else {})}}]
+if G["mod"] == "duzelt":
+    hata = 0
+    for k in KAN:
+        L = [p for p in P[k] if p["t"].date() == now.date() and p["f"].split("?")[0] == G["dosya"]]
+        if len(L) != 1: print(k, "bugün bu video planlı değil:", len(L)); hata += 1; continue
+        s = gql('mutation($i:EditPostInput!){editPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"id": L[0]["id"], "mode": "customScheduled", "dueAt": L[0]["t"].isoformat(), "text": G["metin"], "assets": medya(k), "metadata": META[k]}})["editPost"]
+        print(k, L[0]["t"].strftime("%H:%M"), s); hata += s["__typename"] != "PostActionSuccess"
+    for k, c in KAN.items(): print("GERİ OKUMA", k, [(p["f"], p["t"].strftime("%d.%m %H:%M"), p["text"][:60]) for p in planli(c) if p["t"].date() == now.date()])
+    sys.exit(1 if hata else 0)
 for k in KAN:
     print(k, "planlı", len(P[k]), "| bugün:", [(p["f"], p["t"].strftime("%H:%M")) for p in P[k] if p["t"].date() == now.date()])
     if any(p["f"] == G["dosya"] for p in P[k]): sys.exit(k + ": video zaten planlı, bir şey yapılmadı")
@@ -31,8 +45,6 @@ for k in KAN:
 def kaydet():
     b = io.StringIO(); w = csv.writer(b, lineterminator="\n"); w.writerow(hdr); w.writerows(body)
     open(CSV, "w", encoding="utf-8").write(b.getvalue()); open(LOG, "w", encoding="utf-8").write("\n".join(sorted(log)) + "\n"); json.dump(bekle, open(YTB, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-META = {"IG": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}, "TT": {"tiktok": {"isAiGenerated": True}},
-        "YT": {"youtube": {"type": "short", "title": G["yt_baslik"], "categoryId": "24", "isAiGenerated": True}}}
 hata = 0
 for k, c in KAN.items():
     for p in [p for p in P[k] if p["t"].date() == now.date()]:
@@ -42,7 +54,7 @@ for k, c in KAN.items():
         elif p["f"] in by: by[p["f"]][3] = "sırada öncelikli"; log.discard(p["f"])
     print(f"[{G['mod']}] {k} {G['dosya']} -> {D[k]:%Y-%m-%d %H:%M}")
     if LIVE:
-        s = gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"channelId": c, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": D[k].isoformat(), "text": G["metin"], "assets": [{"video": {"url": RAW + G["dosya"]}}], "metadata": META[k]}})["createPost"]
+        s = gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"channelId": c, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": D[k].isoformat(), "text": G["metin"], "assets": medya(k), "metadata": META[k]}})["createPost"]
         print("  ", s); hata += s["__typename"] != "PostActionSuccess"
 if G["dosya"] not in by: body.append([G["dosya"][:-4], G["dosya"], G["baslik"], ""])
 [r for r in body if r[1] == G["dosya"]][0][3] = f"{D['IG'].day} {AY[D['IG'].month-1]} {D['IG']:%H:%M} planlı"; log.add(G["dosya"])
