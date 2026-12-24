@@ -758,7 +758,7 @@
 "v": 49
 }
 ],
-"plan_zaman": "2026-12-24T13:06+03:00",
+"plan_zaman": "2026-12-24T13:21+03:00",
 "plan": [
 {
 "d": "error",
@@ -789,15 +789,6 @@
 },
 {
 "d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "100. Kat · B1 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay zekâ ile",
-"f": "v14_kat_b1.mp4",
-"t": "2026-12-24T20:45+03:00"
-},
-{
-"d": "scheduled",
 "s": "tiktok",
 "h": "randomaniatr",
 "k": "6b11120a8541f09ecb2b7ed0",
@@ -819,9 +810,9 @@
 "s": "youtube",
 "h": "randomaniatr",
 "k": "6b11125b8541f09ecb2b80d3",
-"m": "Piyango Bileti 👀 Ne yaparsın?\n🅰️ Bileti ve parayı kendinde tut\n🅱️ Hepsini ailesi",
-"f": "rnd7_piyango.mp4",
-"t": "2026-12-25T20:45+03:00"
+"m": "100. Kat · B1 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay zekâ ile",
+"f": "v14_kat_b1.mp4",
+"t": "2026-12-24T21:00+03:00"
 },
 {
 "d": "scheduled",
@@ -843,18 +834,18 @@
 },
 {
 "d": "scheduled",
-"s": "tiktok",
-"h": "randomaniatr",
-"k": "6b11120a8541f09ecb2b7ed0",
-"m": "Svalbard Tohum Kasası 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay ",
-"f": "s26_svalbard.mp4",
-"t": "2026-12-26T20:55+03:00"
-},
-{
-"d": "scheduled",
 "s": "youtube",
 "h": "randomaniatr",
 "k": "6b11125b8541f09ecb2b80d3",
+"m": "Piyango Bileti 👀 Ne yaparsın?\n🅰️ Bileti ve parayı kendinde tut\n🅱️ Hepsini ailesi",
+"f": "rnd7_piyango.mp4",
+"t": "2026-12-25T21:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "tiktok",
+"h": "randomaniatr",
+"k": "6b11120a8541f09ecb2b7ed0",
 "m": "Svalbard Tohum Kasası 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay ",
 "f": "s26_svalbard.mp4",
 "t": "2026-12-26T20:55+03:00"
@@ -873,9 +864,9 @@
 "s": "youtube",
 "h": "randomaniatr",
 "k": "6b11125b8541f09ecb2b80d3",
-"m": "Oda 13 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay zekâ ile üretil",
-"f": "s30_oda13_ab.mp4",
-"t": "2026-12-27T20:25+03:00"
+"m": "Svalbard Tohum Kasası 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay ",
+"f": "s26_svalbard.mp4",
+"t": "2026-12-26T21:00+03:00"
 },
 {
 "d": "scheduled",
@@ -900,9 +891,9 @@
 "s": "youtube",
 "h": "randomaniatr",
 "k": "6b11125b8541f09ecb2b80d3",
-"m": "Eski Kaset 👀 Ne yaparsın?\n🅰️ Dinlemeye devam et.\n🅱️ Kaseti söküp çıkar, annene s",
-"f": "rnd11_kaset.mp4",
-"t": "2026-12-28T20:15+03:00"
+"m": "Oda 13 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay zekâ ile üretil",
+"f": "s30_oda13_ab.mp4",
+"t": "2026-12-27T21:00+03:00"
 },
 {
 "d": "scheduled",
@@ -927,9 +918,9 @@
 "s": "youtube",
 "h": "randomaniatr",
 "k": "6b11125b8541f09ecb2b80d3",
-"m": "Tambora - Yazsız Yıl 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay z",
-"f": "s14_tambora.mp4",
-"t": "2027-01-14T20:30+03:00"
+"m": "Eski Kaset 👀 Ne yaparsın?\n🅰️ Dinlemeye devam et.\n🅱️ Kaseti söküp çıkar, annene s",
+"f": "rnd11_kaset.mp4",
+"t": "2026-12-28T21:00+03:00"
 },
 {
 "d": "scheduled",
@@ -951,18 +942,18 @@
 },
 {
 "d": "scheduled",
-"s": "tiktok",
-"h": "randomaniatr",
-"k": "6b11120a8541f09ecb2b7ed0",
-"m": "Teleferik 👀 Ne yaparsın?\n🅰️ Işığı söndür, sessizce bekle\n🅱️ Acil telsizi çalıştı",
-"f": "rnd8_teleferik.mp4",
-"t": "2027-01-23T20:20+03:00"
-},
-{
-"d": "scheduled",
 "s": "youtube",
 "h": "randomaniatr",
 "k": "6b11125b8541f09ecb2b80d3",
+"m": "Tambora - Yazsız Yıl 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay z",
+"f": "s14_tambora.mp4",
+"t": "2027-01-14T21:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "tiktok",
+"h": "randomaniatr",
+"k": "6b11120a8541f09ecb2b7ed0",
 "m": "Teleferik 👀 Ne yaparsın?\n🅰️ Işığı söndür, sessizce bekle\n🅱️ Acil telsizi çalıştı",
 "f": "rnd8_teleferik.mp4",
 "t": "2027-01-23T20:20+03:00"
@@ -981,9 +972,9 @@
 "s": "youtube",
 "h": "randomaniatr",
 "k": "6b11125b8541f09ecb2b80d3",
-"m": "Denizdeki Merdiven 👀 Ne yaparsın?\n🅰️ Merdivenden in\n🅱️ Yüzeye çık, yeri işaretle",
-"f": "rnd8_merdiven.mp4",
-"t": "2027-01-27T20:20+03:00"
+"m": "Teleferik 👀 Ne yaparsın?\n🅰️ Işığı söndür, sessizce bekle\n🅱️ Acil telsizi çalıştı",
+"f": "rnd8_teleferik.mp4",
+"t": "2027-01-23T21:00+03:00"
 },
 {
 "d": "scheduled",
@@ -1008,9 +999,9 @@
 "s": "youtube",
 "h": "randomaniatr",
 "k": "6b11125b8541f09ecb2b80d3",
-"m": "Çeviri Uygulaması 👀 Ne yaparsın?\n🅰️ Ara sokağa gir\n🅱️ Ana caddeye koş\n👇 Yorumlar",
-"f": "rnd8_ceviri.mp4",
-"t": "2027-02-03T20:45+03:00"
+"m": "Denizdeki Merdiven 👀 Ne yaparsın?\n🅰️ Merdivenden in\n🅱️ Yüzeye çık, yeri işaretle",
+"f": "rnd8_merdiven.mp4",
+"t": "2027-01-27T21:00+03:00"
 },
 {
 "d": "scheduled",
@@ -1029,6 +1020,15 @@
 "m": "Çeviri Uygulaması 👀 Ne yaparsın?\n🅰️ Ara sokağa gir\n🅱️ Ana caddeye koş\n👇 Yorumlar",
 "f": "rnd8_ceviri.mp4",
 "t": "2027-02-03T20:45+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "randomaniatr",
+"k": "6b11125b8541f09ecb2b80d3",
+"m": "Çeviri Uygulaması 👀 Ne yaparsın?\n🅰️ Ara sokağa gir\n🅱️ Ana caddeye koş\n👇 Yorumlar",
+"f": "rnd8_ceviri.mp4",
+"t": "2027-02-03T21:00+03:00"
 },
 {
 "d": "scheduled",
@@ -1037,7 +1037,7 @@
 "k": "6b11125b8541f09ecb2b80d3",
 "m": "Anında Fotoğraf 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay zekâ i",
 "f": "rnd1_aninda_foto.mp4",
-"t": "2027-02-10T21:50+03:00"
+"t": "2027-02-10T21:00+03:00"
 },
 {
 "d": "scheduled",

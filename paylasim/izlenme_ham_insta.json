@@ -821,7 +821,7 @@
 "v": 3
 }
 ],
-"plan_zaman": "2026-12-24T13:06+03:00",
+"plan_zaman": "2026-12-24T13:21+03:00",
 "plan": [
 {
 "d": "sent",
@@ -853,11 +853,20 @@
 {
 "d": "scheduled",
 "s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Kalem 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "v3_kalem.mp4",
+"t": "2026-12-25T19:34+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
 "h": "sneyver401",
 "k": "6b1653855ead0a865d40671a",
 "m": "v11_fetih 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
 "f": "v11_fetih.mp4",
-"t": "2026-12-25T12:16+03:00"
+"t": "2026-12-25T20:12+03:00"
 },
 {
 "d": "scheduled",
@@ -866,34 +875,7 @@
 "k": "6b16533b5ead0a865d4064c9",
 "m": "Büyük Yeşil Duvar 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
 "f": "s20_yesil_duvar.mp4",
-"t": "2026-12-25T12:20+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Kalem 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "v3_kalem.mp4",
-"t": "2026-12-25T13:29+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "Sisli Kayıkçı 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "rnd10_kayikci.mp4",
-"t": "2026-12-26T11:21+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Zaman Takası 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "rnd7_zaman.mp4",
-"t": "2026-12-26T11:49+03:00"
+"t": "2026-12-25T20:38+03:00"
 },
 {
 "d": "scheduled",
@@ -902,25 +884,25 @@
 "k": "6b1652f05ead0a865d4062ac",
 "m": "v12_kutular 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
 "f": "v12_kutular.mp4",
-"t": "2026-12-26T11:58+03:00"
+"t": "2026-12-26T19:42+03:00"
 },
 {
 "d": "scheduled",
 "s": "instagram",
 "h": "sneyver301",
 "k": "6b16533b5ead0a865d4064c9",
-"m": "buzul 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "v10_buzul.mp4",
-"t": "2026-12-27T13:14+03:00"
+"m": "Sisli Kayıkçı 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "rnd10_kayikci.mp4",
+"t": "2026-12-26T20:40+03:00"
 },
 {
 "d": "scheduled",
 "s": "instagram",
 "h": "sneyver401",
 "k": "6b1653855ead0a865d40671a",
-"m": "Son Soru 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "rnd11_yarisma.mp4",
-"t": "2026-12-27T13:25+03:00"
+"m": "Zaman Takası 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "rnd7_zaman.mp4",
+"t": "2026-12-26T21:16+03:00"
 },
 {
 "d": "scheduled",
@@ -929,25 +911,25 @@
 "k": "6b1652f05ead0a865d4062ac",
 "m": "v12_takvim 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
 "f": "v12_takvim.mp4",
-"t": "2026-12-27T13:27+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Otoyolda neden uyku gelir? 😴\nBuna otoyol hipnozu deniyor. Sevdiğin bir sürücüye ",
-"f": "v7_hipnoz.mp4",
-"t": "2026-12-28T12:03+03:00"
+"t": "2026-12-27T19:25+03:00"
 },
 {
 "d": "scheduled",
 "s": "instagram",
 "h": "sneyver401",
 "k": "6b1653855ead0a865d40671a",
-"m": "v13_kola 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "v13_kola.mp4",
-"t": "2026-12-28T14:42+03:00"
+"m": "Son Soru 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "rnd11_yarisma.mp4",
+"t": "2026-12-27T19:39+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "buzul 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "v10_buzul.mp4",
+"t": "2026-12-27T21:34+03:00"
 },
 {
 "d": "scheduled",
@@ -961,20 +943,20 @@
 {
 "d": "scheduled",
 "s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Bulaşıcı Esneme 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "s35_esneme.mp4",
-"t": "2026-12-29T13:24+03:00"
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "v13_kola 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "v13_kola.mp4",
+"t": "2026-12-28T20:24+03:00"
 },
 {
 "d": "scheduled",
 "s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "Burs 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "rnd11_burs.mp4",
-"t": "2026-12-29T15:41+03:00"
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Otoyolda neden uyku gelir? 😴\nBuna otoyol hipnozu deniyor. Sevdiğin bir sürücüye ",
+"f": "v7_hipnoz.mp4",
+"t": "2026-12-28T21:43+03:00"
 },
 {
 "d": "scheduled",
@@ -983,7 +965,25 @@
 "k": "6b1653855ead0a865d40671a",
 "m": "Neon Deniz 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
 "f": "s27_neon_deniz.mp4",
-"t": "2026-12-29T18:11+03:00"
+"t": "2026-12-29T20:24+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "Burs 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "rnd11_burs.mp4",
+"t": "2026-12-29T20:31+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Bulaşıcı Esneme 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "s35_esneme.mp4",
+"t": "2026-12-29T21:17+03:00"
 },
 {
 "d": "scheduled",
@@ -992,7 +992,7 @@
 "k": "6b1652f05ead0a865d4062ac",
 "m": "Yerin 85 metre altında 20.000 kişilik şehir 🕯️\nİnsanlar neden buraya indi? Sen y",
 "f": "v9_yumurta_derinkuyu.mp4",
-"t": "2026-12-30T11:24+03:00"
+"t": "2026-12-30T19:17+03:00"
 },
 {
 "d": "scheduled",
@@ -1001,7 +1001,7 @@
 "k": "6b1653855ead0a865d40671a",
 "m": "v12_sehir 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
 "f": "v12_sehir.mp4",
-"t": "2026-12-30T13:09+03:00"
+"t": "2026-12-30T19:23+03:00"
 },
 {
 "d": "scheduled",
@@ -1010,25 +1010,7 @@
 "k": "6b16533b5ead0a865d4064c9",
 "m": "2.000 kişi rüyasında AYNI adamı gördü 😶\nSen bu yüzü hiç gördün mü? Yorumlara yaz",
 "f": "v9_gizem_ruya.mp4",
-"t": "2026-12-30T17:44+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Sisli Kayıkçı 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "rnd10_kayikci.mp4",
-"t": "2026-12-31T11:11+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Güneş Yok Olursa (Ay Yok Olursa serisi 1/10) 👀 Yorumlara yaz, hangi konu sırada?",
-"f": "v10_gunes.mp4",
-"t": "2026-12-31T13:04+03:00"
+"t": "2026-12-30T21:46+03:00"
 },
 {
 "d": "scheduled",
@@ -1037,7 +1019,25 @@
 "k": "6b16533b5ead0a865d4064c9",
 "m": "Kedi Mırlaması 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
 "f": "s34_kedi.mp4",
-"t": "2026-12-31T18:28+03:00"
+"t": "2026-12-31T19:08+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Güneş Yok Olursa (Ay Yok Olursa serisi 1/10) 👀 Yorumlara yaz, hangi konu sırada?",
+"f": "v10_gunes.mp4",
+"t": "2026-12-31T19:34+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Sisli Kayıkçı 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "rnd10_kayikci.mp4",
+"t": "2026-12-31T20:57+03:00"
 },
 {
 "d": "scheduled",
@@ -1046,16 +1046,7 @@
 "k": "6b1653855ead0a865d40671a",
 "m": "2.000 kişi rüyasında AYNI adamı gördü 😶\nSen bu yüzü hiç gördün mü? Yorumlara yaz",
 "f": "v9_gizem_ruya.mp4",
-"t": "2027-01-01T10:33+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Mars'ta Son Koltuk 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "rnd11_mars.mp4",
-"t": "2027-01-01T11:04+03:00"
+"t": "2027-01-01T19:31+03:00"
 },
 {
 "d": "scheduled",
@@ -1064,25 +1055,16 @@
 "k": "6b16533b5ead0a865d4064c9",
 "m": "v12_takvim 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
 "f": "v12_takvim.mp4",
-"t": "2027-01-01T18:17+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Ses Kaydı 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "rnd9_seskaydi.mp4",
-"t": "2027-01-02T11:24+03:00"
+"t": "2027-01-01T20:40+03:00"
 },
 {
 "d": "scheduled",
 "s": "instagram",
 "h": "sneyver201",
 "k": "6b1652f05ead0a865d4062ac",
-"m": "v11_sultanahmet 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "v11_sultanahmet.mp4",
-"t": "2027-01-02T16:04+03:00"
+"m": "Mars'ta Son Koltuk 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "rnd11_mars.mp4",
+"t": "2027-01-01T21:19+03:00"
 },
 {
 "d": "scheduled",
@@ -1091,7 +1073,52 @@
 "k": "6b16533b5ead0a865d4064c9",
 "m": "Otel Havuzu 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
 "f": "rnd5_otel_havuzu.mp4",
-"t": "2027-01-02T18:23+03:00"
+"t": "2027-01-02T19:29+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Ses Kaydı 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "rnd9_seskaydi.mp4",
+"t": "2027-01-02T19:40+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "v11_sultanahmet 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "v11_sultanahmet.mp4",
+"t": "2027-01-02T21:54+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "7 Yıl Efsanesi 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "vucut.mp4",
+"t": "2027-01-03T20:10+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Gece Treni · B1 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "v13_tren_b1.mp4",
+"t": "2027-01-03T20:24+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "v13_katakomp 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "v13_katakomp.mp4",
+"t": "2027-01-03T20:26+03:00"
 }
 ]
 }
