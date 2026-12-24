@@ -12,10 +12,12 @@ jobs:
     outputs:
       keys: ${{ steps.k.outputs.keys }}
     steps:
+      # depo 17 GB: yalnız gereken klasör iner (tamamı ~9 dk sürüyordu)
       - uses: actions/checkout@v4
+        with: {filter: "blob:none", sparse-checkout: "/render/jobs/", sparse-checkout-cone-mode: false}
       - id: k
         run: |
-          keys=$(for j in render/jobs/*.json; do out=$(jq -r .out "$j"); [ -f "$out" ] || jq -r .key "$j"; done | jq -Rsc 'split("\n")|map(select(length>0))')
+          keys=$(for j in render/jobs/*.json; do out=$(jq -r .out "$j"); [ -n "$(git ls-tree --name-only HEAD "$out")" ] || jq -r .key "$j"; done | jq -Rsc 'split("\n")|map(select(length>0))')
           echo "keys=$keys" >> "$GITHUB_OUTPUT"; echo "$keys"
   render:
     needs: list
@@ -27,19 +29,20 @@ jobs:
         key: ${{ fromJson(needs.list.outputs.keys) }}
     steps:
       - uses: actions/checkout@v4
+        with: {filter: "blob:none", sparse-checkout: "/render/*.*\n/render/jobs/\n/render/${{ matrix.key }}/", sparse-checkout-cone-mode: false}
       - name: Install
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg jq && pip install -q numpy pillow
       - name: Render
         run: |
           k=${{ matrix.key }}; job=render/jobs/$k.json; out=$(jq -r .out "$job")
-          curl -sfL -o /tmp/a.mp3 "$(jq -r .audio_url "$job")"
+          mkdir -p "$(dirname "$out")"; curl -sfL -o /tmp/a.mp3 "$(jq -r .audio_url "$job")"
           ffmpeg -y -v error -i /tmp/a.mp3 -ac 1 -ar 44100 "render/$k/voice.wav"
           python3 render/build.py "$k" "$out"
           echo "OUT=$out" >> "$GITHUB_ENV"
       - name: Commit
         run: |
           git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
-          git add "$OUT"; git commit -m "Rendered ${{ matrix.key }}"
+          git add --sparse "$OUT"; git commit -m "Rendered ${{ matrix.key }}"
           for i in 1 2 3 4 5 6 7 8; do git pull --rebase -q && git push && break; sleep $((RANDOM % 15 + 5)); done
   previews:
     needs: render
