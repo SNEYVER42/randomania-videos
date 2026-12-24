@@ -52,7 +52,8 @@ for c, ch in CH.items():
             mo = AYLAR.index(m[2]) + 1; yr = now.year + (1 if mo < now.month - 6 else 0)
             p = by.get(f"{yr}-{mo:02d}-{int(m[1]):02d} {m[3]}")
             if p and p["status"] == "sent": r[c] = f"paylaşıldı {m[1]} {m[2]}"; sent_n += 1
-    sched, gun = [], set()
+    # bugun paylasilmis video da gunun 1 hakkini doldurur (23 Aralik'ta Merak'a bu yuzden 2 video gitti)
+    sched, gun = [], {t.date() for p in ps if p["status"] == "sent" and p["dueAt"] and (t := datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR)).date() == now.date()}
     for p in sorted((p for p in ps if p["status"] == "scheduled"), key=lambda p: p["dueAt"]):
         dt = datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR)
         if dt.date() not in gun: gun.add(dt.date()); sched.append(dt); continue
@@ -67,7 +68,7 @@ for c, ch in CH.items():
     random.shuffle(stock); last_cat = None; day = now.replace(hour=0, minute=0, second=0, microsecond=0)
     while need > 0 and stock and day < now + timedelta(days=30):
         for lo, hi in ((10, 22),):
-            if need <= 0: break
+            if need <= 0 or day.date() in gun: break
             if any(s.date() == day.date() and lo <= s.hour < hi for s in sched): continue
             for _ in range(20):
                 iyi = [k for k in SAAT.get("en_iyi", []) if lo <= int(k[:2]) < hi]
