@@ -2,52 +2,10 @@
  "mod": "live",
  "is": [
   {
-   "kanal": "merak",
-   "tarih": "2026-12-27",
-   "saat": "19:25",
-   "dosya": "zincir_iglo.mp4"
-  },
-  {
-   "kanal": "merak",
-   "tarih": "2026-12-28",
-   "saat": "21:43",
-   "dosya": "zincir_karpuz.mp4"
-  },
-  {
-   "kanal": "merak",
-   "tarih": "2026-12-29",
-   "saat": "21:17",
-   "dosya": "zincir_karinca.mp4"
-  },
-  {
    "kanal": "bunu",
    "tarih": "2026-12-27",
    "saat": "21:34",
    "dosya": "zincir_marti.mp4"
-  },
-  {
-   "kanal": "bunu",
-   "tarih": "2026-12-28",
-   "saat": "20:23",
-   "dosya": "zincir_televizyon.mp4"
-  },
-  {
-   "kanal": "bunu",
-   "tarih": "2026-12-29",
-   "saat": "20:31",
-   "dosya": "zincir_kanepe.mp4"
-  },
-  {
-   "kanal": "gizli",
-   "tarih": "2026-12-27",
-   "saat": "19:39",
-   "dosya": "zincir_sivri.mp4"
-  },
-  {
-   "kanal": "gizli",
-   "tarih": "2026-12-28",
-   "saat": "20:24",
-   "dosya": "zincir_ada.mp4"
   }
  ]
 }
