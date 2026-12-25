@@ -53,7 +53,7 @@ for k, c in KAN.items():
     for p in [p for p in P[k] if p["t"].date() == GUN.date()]:
         print(f"[{G['mod']}] {k} arkaya: {p['f']}")
         if LIVE: gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}})
-        if k == "YT": bekle.insert(0, {"f": p["f"], "text": p["text"], "title": by[p["f"]][2] + (": A mı B mi? #shorts" if p["f"] in ab else " #shorts")})
+        if k == "YT": bekle = [x for x in bekle if x["f"] != p["f"]]; bekle.insert(0, {"f": p["f"], "text": p["text"], "title": by[p["f"]][2] + (": A mı B mi? #shorts" if p["f"] in ab else " #shorts")})
         elif p["f"] in by: by[p["f"]][3] = "sırada öncelikli"; log.discard(p["f"])
     print(f"[{G['mod']}] {k} {G['dosya']} -> {D[k]:%Y-%m-%d %H:%M}")
     if LIVE:

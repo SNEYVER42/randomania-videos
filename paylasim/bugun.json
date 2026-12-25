@@ -1,6 +1,6 @@
 [
  {
-  "mod": "dry",
+  "mod": "live",
   "tarih": "2026-12-27",
   "dosya": "zincir_horoz.mp4",
   "baslik": "Komşunun Horozu",
@@ -10,7 +10,7 @@
   "kapak_ms": 300
  },
  {
-  "mod": "dry",
+  "mod": "live",
   "tarih": "2026-12-28",
   "dosya": "zincir_misafir.mp4",
   "baslik": "Misafir Geldi, Gitmiyor",
@@ -20,7 +20,7 @@
   "kapak_ms": 300
  },
  {
-  "mod": "dry",
+  "mod": "live",
   "tarih": "2026-12-29",
   "dosya": "zincir_kapi.mp4",
   "baslik": "Çöp Atmaya Çıktın, Kapı Kapandı",

@@ -26,7 +26,7 @@ def gql(q, v=None):
 def posts(ch):
     out, after = [], None
     while True:
-        d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,error]},sort:[{field:dueAt,direction:asc}]},first:100,after:$a){edges{node{id status error{message} dueAt}}pageInfo{endCursor hasNextPage}}}',
+        d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,error]},sort:[{field:dueAt,direction:asc}]},first:100,after:$a){edges{node{id status error{message} dueAt assets{source}}}pageInfo{endCursor hasNextPage}}}',
                 {"o": ORG, "c": [ch], "a": after})["posts"]
         out += [e["node"] for e in d["edges"]]
         if not d["pageInfo"]["hasNextPage"]: return out
@@ -59,6 +59,9 @@ need = 10 - max(sum(p["status"] == "scheduled" for p in P[ch]) for ch in (IG, TT
 
 YTB = "paylasim/yt_bekleyen.json"
 yt_bekleyen = json.load(open(YTB, encoding="utf-8")) if os.path.exists(YTB) else []  # [{f, text, title}]
+yt_bekleyen = list({x["f"]: x for x in reversed(yt_bekleyen)}.values())[::-1]  # ayni video bir kez
+yt_var = {((p.get("assets") or [{}])[0].get("source") or "").rsplit("/", 1)[-1].split("?")[0] for p in P[YT]}  # YouTube'da planli, cikmis ya da yeniden planlanacak
+yt_bekleyen = [x for x in yt_bekleyen if x["f"] not in yt_var]
 def saat21(d): return d.astimezone(TR).replace(hour=21, minute=0, second=0, microsecond=0)
 def istek(ad, tip, girdi):
     if MODE != "live": return True
@@ -82,7 +85,7 @@ def yt_ekle(f, text, title):
     y = yt_gun(); print(f"[{MODE}] YouTube {f} -> {y:%Y-%m-%d %H:%M}")
     ok = istek("createPost", "CreatePostInput", {"channelId": YT, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": y.isoformat(), "text": text,
         "assets": [{"video": {"url": RAW + f}}], "metadata": {"youtube": {"type": "short", "title": title[:100], "categoryId": "24", "isAiGenerated": True}}})
-    if ok: yt_dolu.add(y.date())
+    if ok: yt_dolu.add(y.date()); yt_var.add(f)
     return ok
 for p in sorted((p for p in P[YT] if p["status"] == "error" and "daily posting limit" in ((p.get("error") or {}).get("message") or "")), key=lambda p: p["dueAt"]):
     if yt_yer <= 0: break
@@ -119,7 +122,8 @@ for r in stock:
             res = gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on MutationError{message}}}', {"i": {**base, "channelId": ch, "metadata": meta}})
             if res["createPost"]["__typename"] != "PostActionSuccess": sys.exit(f"Buffer reddetti ({r[1]}): {res}")
         r[3] = f"{due.day} {AY[due.month-1]} {due:%H:%M} planlı"; log.add(r[1])
-    if yt_yer > 0 and not yt_bekleyen and yt_ekle(r[1], text, title): yt_yer -= 1
+    if r[1] in yt_var or any(x["f"] == r[1] for x in yt_bekleyen): pass  # geriye atilmis video YouTube'da zaten var
+    elif yt_yer > 0 and not yt_bekleyen and yt_ekle(r[1], text, title): yt_yer -= 1
     else: yt_bekleyen.append({"f": r[1], "text": text, "title": title})
     busy.add(due.date()); need -= 1; new += 1
 
