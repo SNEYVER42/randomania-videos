@@ -36,6 +36,7 @@ if G["mod"] == "duzelt":
         print(k, L[0]["t"].strftime("%H:%M"), s); hata += s["__typename"] != "PostActionSuccess"
     for k, c in KAN.items(): print("GERİ OKUMA", k, [(p["f"], p["t"].strftime("%d.%m %H:%M"), p["text"][:60]) for p in planli(c) if p["t"].date() == now.date()])
     sys.exit(1 if hata else 0)
+for k in KAN: print("OKUMA", k, [(p["f"], p["t"].strftime("%H:%M")) for p in P[k] if p["t"].date() == now.date()])
 for k in KAN:
     print(k, "planlı", len(P[k]), "| bugün:", [(p["f"], p["t"].strftime("%H:%M")) for p in P[k] if p["t"].date() == now.date()])
     if any(p["f"] == G["dosya"] for p in P[k]): sys.exit(k + ": video zaten planlı, bir şey yapılmadı")
