@@ -20,7 +20,7 @@ IS = []
 for j in G["is"]:  # önce hepsini denetle, sonra dokun
     c, ch = KAN[j["kanal"]]; h, m = map(int, j["saat"].split(":")); t = now.replace(hour=h, minute=m, second=0, microsecond=0); L = bugun(ch); print(j["kanal"], "bugün:", [(p["f"], p["t"].strftime("%H:%M")) for p in L])
     if len(L) != 1 or L[0]["f"] not in by or j["dosya"] not in by or j["dosya"] not in METIN: sys.exit(f"{j['kanal']}: tek planlı gönderi ya da video kaydı yok, hiçbir şey yapılmadı")
-    if L[0]["f"] == j["dosya"]: print("  zaten bu video"); continue
+    if L[0]["f"] == j["dosya"] and L[0]["t"].strftime("%H:%M") == j["saat"]: print("  zaten bu video ve saat"); continue
     if t < now + timedelta(minutes=5): sys.exit("saat geçmiş")
     IS.append((j, c, ch, t, L[0]))
 hata = 0
