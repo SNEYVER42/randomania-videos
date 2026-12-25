@@ -862,18 +862,8 @@
 "v": 0
 }
 ],
-"plan_zaman": "2026-12-24T21:56+03:00",
+"plan_zaman": "2026-12-25T04:27+03:00",
 "plan": [
-{
-"d": "error",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Bu köyde konuşan ölür… ve sen az önce merhaba dedin. A mı B mi? #shorts #hikaye",
-"n": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-"f": "v14_sessiz_b1.mp4",
-"t": "2026-12-18T21:20+03:00"
-},
 {
 "d": "error",
 "s": "youtube",
@@ -893,33 +883,6 @@
 "n": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
 "f": "6b1a8ef6e526d8ef78c69018",
 "t": "2026-12-23T20:25+03:00"
-},
-{
-"d": "sent",
-"s": "tiktok",
-"h": "randomaniatr",
-"k": "6b11120a8541f09ecb2b7ed0",
-"m": "Yağmur var, şemsiye yok. ☔ Gazete, karton, leğen derken adam bir şey icat etti.\n",
-"f": "6b2d28a7cf4001168b80ff5f_video.mp4",
-"t": "2026-12-24T20:45+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "randomaniatr",
-"k": "6b1082e68541f09ecb22fd00",
-"m": "Yağmur var, şemsiye yok. ☔ Gazete, karton, leğen derken adam bir şey icat etti.\n",
-"f": "zincir_yagmur.mp4",
-"t": "2026-12-24T20:45+03:00"
-},
-{
-"d": "sent",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Yağmur var, şemsiye yok. ☔ Gazete, karton, leğen derken adam bir şey icat etti.\n",
-"f": "zincir_yagmur.mp4",
-"t": "2026-12-24T21:00+03:00"
 },
 {
 "d": "scheduled",
@@ -1028,6 +991,33 @@
 "m": "Eski Kaset 👀 Ne yaparsın?\n🅰️ Dinlemeye devam et.\n🅱️ Kaseti söküp çıkar, annene s",
 "f": "rnd11_kaset.mp4",
 "t": "2026-12-28T21:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "tiktok",
+"h": "randomaniatr",
+"k": "6b11120a8541f09ecb2b7ed0",
+"m": "100. Kat · B1 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay zekâ ile",
+"f": "v14_kat_b1.mp4",
+"t": "2026-12-29T20:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "randomaniatr",
+"k": "6b1082e68541f09ecb22fd00",
+"m": "100. Kat · B1 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay zekâ ile",
+"f": "v14_kat_b1.mp4",
+"t": "2026-12-29T20:00+03:00"
+},
+{
+"d": "scheduled",
+"s": "youtube",
+"h": "randomaniatr",
+"k": "6b11125b8541f09ecb2b80d3",
+"m": "Bu köyde konuşan ölür… ve sen az önce merhaba dedin. A mı B mi? #shorts #hikaye",
+"f": "v14_sessiz_b1.mp4",
+"t": "2026-12-29T21:00+03:00"
 },
 {
 "d": "scheduled",

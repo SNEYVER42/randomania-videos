@@ -942,62 +942,8 @@
 "v": 113
 }
 ],
-"plan_zaman": "2026-12-24T21:56+03:00",
+"plan_zaman": "2026-12-25T04:27+03:00",
 "plan": [
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Boş Sinema 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "rnd10_sinema.mp4",
-"t": "2026-12-24T11:56+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "Vasiyet 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "rnd7_vasiyet.mp4",
-"t": "2026-12-24T12:19+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Tambora - Yazsız Yıl 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
-"f": "s14_tambora.mp4",
-"t": "2026-12-24T12:25+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Yağmur var, şemsiye yok. ☔ Gazete, karton, leğen derken adam bir şey icat etti.\n",
-"f": "6b2d2af4a2e584b19b55aa85",
-"t": "2026-12-24T19:30+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "Yağmur var, şemsiye yok. ☔ Gazete, karton, leğen derken adam bir şey icat etti.\n",
-"f": "6b2d2af4a2e584b19b55aa85",
-"t": "2026-12-24T20:15+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Yağmur var, şemsiye yok. ☔ Gazete, karton, leğen derken adam bir şey icat etti.\n",
-"f": "6b2d2af4a2e584b19b55aa85",
-"t": "2026-12-24T21:30+03:00"
-},
 {
 "d": "scheduled",
 "s": "instagram",
@@ -1240,6 +1186,33 @@
 "m": "Sultanahmet Camii'nin altı minaresi bir yanlış anlaşılmadan mı doğdu? 🕌 Rivayet ",
 "f": "v11_sultanahmet.mp4",
 "t": "2027-01-02T21:54+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "Kişi başı en çok çay içen ülke hangisi? ☕ Cevap seni şaşırtmayacak ama fark şaşı",
+"f": "v3_cay.mp4",
+"t": "2027-01-03T20:01+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Svalbard 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "s26_svalbard.mp4",
+"t": "2027-01-03T20:09+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Mors - SOS Neyin Kısaltması 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reel",
+"f": "s19_mors.mp4",
+"t": "2027-01-03T20:25+03:00"
 }
 ],
 "profil": {
