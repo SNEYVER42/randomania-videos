@@ -1,5 +1,5 @@
 {
-"zaman": "2026-12-24T21:39+03:00",
+"zaman": "2026-12-25T07:00+03:00",
 "gonderi": [
 {
 "id": "6b1138d2521092f7dabc8eec",
@@ -819,7 +819,7 @@
 "m": "Gece otel havuzunun dibinde bir kapı var… ve üstünde senin oda numaran yazıyor: 707. Ne yaparsın? 🏊\n🅰️ Dalıp kapıyı açarsın.\n🅱️ Koşarak odana, gerçek 707'ye gidersin.\n👇 Yorumlara yaz, 2. bölüm sizin s",
 "f": "",
 "t": "2026-12-22T21:19+03:00",
-"v": 1381
+"v": 1382
 },
 {
 "id": "6b1a8f1217557ea6e9733640",
@@ -839,7 +839,7 @@
 "m": "Market fişinde senin almadığın ürünler var… ve listenin sonunda senin adın yazıyor. Ne yaparsın? 🧾\n🅰️ Süt ve tuzu alıp listeyi tamamlarsın.\n🅱️ Sepeti bırakıp depo kapısından kaçarsın.\n👇 Yorumlara yaz,",
 "f": "",
 "t": "2026-12-23T20:31+03:00",
-"v": 49
+"v": 50
 },
 {
 "id": "6b2d28a7cf4001168b80ff5f",
@@ -852,6 +852,16 @@
 "v": 0
 },
 {
+"id": "6b2d28a63c91e9ee39aa05a3",
+"k": "6b1082e68541f09ecb22fd00",
+"s": "instagram",
+"h": "randomaniatr",
+"m": "Yağmur var, şemsiye yok. ☔ Gazete, karton, leğen derken adam bir şey icat etti.\n\nŞemsiye aslında yağmur için değil, güneş için yapıldı. Adı da “şems”ten, yani güneşten geliyor. ☀️\n\nKaç ördek saydın? 🦆",
+"f": "zincir_yagmur.mp4",
+"t": "2026-12-24T20:48+03:00",
+"v": 609
+},
+{
 "id": "6b2d28a7b187c1e57cc78e80",
 "k": "6b11125b8541f09ecb2b80d3",
 "s": "youtube",
@@ -862,7 +872,7 @@
 "v": 0
 }
 ],
-"plan_zaman": "2026-12-25T04:27+03:00",
+"plan_zaman": "2026-12-25T07:00+03:00",
 "plan": [
 {
 "d": "error",
