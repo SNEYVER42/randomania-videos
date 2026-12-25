@@ -29,6 +29,12 @@ META = {"IG": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGen
         "YT": {"youtube": {"type": "short", "title": G["yt_baslik"], "categoryId": "24", "isAiGenerated": True}}}
 def medya(k):  # kapak karesi seçimi YouTube'da yok
     return [{"video": {"url": RAW + G["dosya"] + G.get("surum", ""), **({"metadata": {"thumbnailOffset": G["kapak_ms"]}} if "kapak_ms" in G and k != "YT" else {})}}]
+if G["mod"] == "durdur":  # o günün bu videosunu Buffer'dan siler; kullanıcı elle paylaşacak
+    for k, c in KAN.items():
+        for p in P[k]:
+            if p["t"].date() == GUN.date() and p["f"].split("?")[0] == G["dosya"]: print("SİLİNDİ", k, p["t"].strftime("%H:%M"), gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}}))
+        print("GERİ OKUMA", k, [(p["f"], p["t"].strftime("%H:%M")) for p in planli(c) if p["t"].date() == GUN.date()])
+    sys.exit()
 if G["mod"] == "duzelt":
     hata = 0
     for k in KAN:

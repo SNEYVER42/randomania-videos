@@ -16,6 +16,14 @@ def bugun(ch, d0):
     d = gql('query($o:OrganizationId!,$c:[ChannelId!]){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled]},sort:[{field:dueAt,direction:asc}]},first:100){edges{node{id dueAt text assets{source}}}}}', {"o": ORG, "c": [ch]})
     L = [{**e["node"], "t": datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")).astimezone(TR), "f": ((e["node"]["assets"] or [{}])[0].get("source") or "").rsplit("/", 1)[-1]} for e in d["posts"]["edges"]]
     return [p for p in L if p["t"].date() == d0.date()]
+if G["mod"] == "durdur":  # o günün planlı gönderilerini Buffer'dan siler; kullanıcı elle paylaşacak
+    for j in G["is"]:
+        ch = KAN[j["kanal"]][1]
+        for p in bugun(ch, gunu(j)):
+            if p["f"].split("?")[0] == j["dosya"]: print("SİLİNDİ", j["kanal"], p["t"].strftime("%H:%M"), gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}}))
+        d = gql('query($o:OrganizationId!,$c:[ChannelId!]){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,error,sending]},sort:[{field:dueAt,direction:desc}]},first:40){edges{node{status dueAt assets{source}}}}}', {"o": ORG, "c": [ch]})
+        print("GERİ OKUMA", j["kanal"], [(e["node"]["status"], e["node"]["dueAt"], ((e["node"]["assets"] or [{}])[0].get("source") or "").rsplit("/", 1)[-1]) for e in d["posts"]["edges"] if e["node"]["dueAt"][:10] == G["tarih"]])
+    sys.exit()
 METIN = json.load(open("paylasim/insta_metin.json", encoding="utf-8")); rows = list(csv.reader(open("paylasim/plan.csv", encoding="utf-8-sig").read().splitlines())); by = {r[1]: r for r in rows[1:]}
 IS = []
 for j in G["is"]:  # önce hepsini denetle, sonra dokun

@@ -1,11 +1,18 @@
 {
- "mod": "live",
+ "mod": "durdur",
+ "tarih": "2026-12-25",
  "is": [
   {
+   "kanal": "merak",
+   "dosya": "fon_kupur.mp4"
+  },
+  {
    "kanal": "bunu",
-   "tarih": "2026-12-27",
-   "saat": "21:34",
-   "dosya": "zincir_marti_simit.mp4"
+   "dosya": "fon_tir.mp4"
+  },
+  {
+   "kanal": "gizli",
+   "dosya": "fon_masa.mp4"
   }
  ]
 }
