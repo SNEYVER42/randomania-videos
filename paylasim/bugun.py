@@ -1,6 +1,6 @@
 """Bir videoyu verilen günde (tarih: bugün ya da sonrası; dosya liste ise SIRA ile seçilir) Randomania'da (IG+TT aynı saat, YT 21:00) yayınlatır; bugün planlı olanları kuyruğun başına atar.
 Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. mod=dry yalnız yazar, mod=live uygular,
-mod=duzelt bugün planlı AYNI videonun dosyasını, metnini, kapağını (kapak_ms) ve YouTube başlığını yeniler (saat değişmez).
+mod=duzelt bugün planlı AYNI videonun dosyasını, metnini, kapağını (kapak_ms) ve YouTube başlığını yeniler (saat değişmez; saat_degis: true ise IG/TT 'saat'e alınır, randomania.csv elle güncellenir).
 Buffer'da kanal başına 10 plan sınırı var: bu yüzden önce bugünküler silinir, sonra yeni video eklenir. Silinenler
 'sırada öncelikli' (IG/TT) ve yt_bekleyen.json'un başı (YT) olur; randomania_plan.py 23:50'de ilk boş güne koyar."""
 import csv, io, json, os, sys, urllib.request
@@ -34,8 +34,9 @@ if G["mod"] == "duzelt":
     for k in KAN:
         L = [p for p in P[k] if p["t"].date() == GUN.date() and p["f"].split("?")[0] == G["dosya"]]
         if len(L) != 1: print(k, "bugün bu video planlı değil:", len(L)); hata += 1; continue
-        s = gql('mutation($i:EditPostInput!){editPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"id": L[0]["id"], "mode": "customScheduled", "dueAt": L[0]["t"].isoformat(), "text": G["metin"], "assets": medya(k), "metadata": META[k]}})["editPost"]
-        print(k, L[0]["t"].strftime("%H:%M"), s); hata += s["__typename"] != "PostActionSuccess"
+        t = D[k] if G.get("saat_degis") and k != "YT" else L[0]["t"]
+        s = gql('mutation($i:EditPostInput!){editPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"id": L[0]["id"], "mode": "customScheduled", "dueAt": t.isoformat(), "text": G["metin"], "assets": medya(k), "metadata": META[k]}})["editPost"]
+        print(k, t.strftime("%H:%M"), s); hata += s["__typename"] != "PostActionSuccess"
     for k, c in KAN.items(): print("GERİ OKUMA", k, [(p["f"], p["t"].strftime("%d.%m %H:%M"), p["text"][:60]) for p in planli(c) if p["t"].date() == GUN.date()])
     sys.exit(1 if hata else 0)
 for k in KAN: print("OKUMA", k, [(p["f"], p["t"].strftime("%H:%M")) for p in P[k] if p["t"].date() == GUN.date()])
