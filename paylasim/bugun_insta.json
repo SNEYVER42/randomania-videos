@@ -1,12 +1,11 @@
 {
- "mod": "live",
+ "mod": "dry",
  "tarih": "2026-12-25",
  "is": [
   {
    "kanal": "bunu",
    "dosya": "fon_tir.mp4",
-   "saat": "19:45",
-   "yenile": true
+   "saat": "19:45"
   }
  ]
 }
