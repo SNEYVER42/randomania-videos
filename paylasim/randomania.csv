@@ -14,7 +14,7 @@ rnd5_otel_havuzu,rnd5_otel_havuzu.mp4,Otel Havuzu,paylaşıldı 22 Ara
 s17_atlantis,s17_atlantis.mp4,Atlantis,paylaşıldı 14 Ara
 s14_tambora,s14_tambora.mp4,Tambora - Yazsız Yıl,14 Oca 20:30 planlı
 s26_svalbard,s26_svalbard.mp4,Svalbard Tohum Kasası,26 Ara 20:55 planlı
-v14_kat_b1,v14_kat_b1.mp4,100. Kat · B1,29 Ara 20:00 planlı
+v14_kat_b1,v14_kat_b1.mp4,100. Kat · B1,sırada öncelikli
 rnd3_kapidaki_paket,rnd3_kapidaki_paket.mp4,Kapıdaki Paket,paylaşıldı 19 Ara
 rnd2_otopark_kaydi,rnd2_otopark_kaydi.mp4,Otopark Kaydı,paylaşıldı 16 Ara
 rnd1_aninda_foto,rnd1_aninda_foto.mp4,Anında Fotoğraf,10 Şub 21:50 planlı
@@ -31,7 +31,7 @@ rnd8_teleferik,rnd8_teleferik.mp4,Teleferik,23 Oca 20:20 planlı
 rnd8_ceviri,rnd8_ceviri.mp4,Çeviri Uygulaması,3 Şub 20:45 planlı
 rnd8_merdiven,rnd8_merdiven.mp4,Denizdeki Merdiven,27 Oca 20:20 planlı
 s27_neon_deniz,s27_neon_deniz.mp4,Parlayan Deniz,sırada · 27 Ara 20:40
-s30_oda13_ab,s30_oda13_ab.mp4,Oda 13,27 Ara 20:25 planlı
+s30_oda13_ab,s30_oda13_ab.mp4,Oda 13,sırada öncelikli
 rnd6_carsamba,rnd6_carsamba.mp4,Kayıp Çarşamba,sırada · 29 Ara 20:25
 s20_yesil_duvar,s20_yesil_duvar.mp4,Büyük Yeşil Duvar,sırada · 30 Ara 21:50
 rnd7_dugme,rnd7_dugme.mp4,Düğme,sırada · 31 Ara 20:40
@@ -56,7 +56,7 @@ rnd7_ikibilet,rnd7_ikibilet.mp4,İki Bilet,sırada · 19 Oca 21:20
 rnd11_cuzdan,rnd11_cuzdan.mp4,Cüzdan,sırada · 20 Oca 20:55
 rnd9_dalgic,rnd9_dalgic.mp4,Mağara Dalgıcı,sırada · 21 Oca 20:00
 s06_ordek,s06_ordek.mp4,Sarı Ördek,sırada · 22 Oca 20:10
-rnd11_kaset,rnd11_kaset.mp4,Eski Kaset,28 Ara 20:15 planlı
+rnd11_kaset,rnd11_kaset.mp4,Eski Kaset,sırada öncelikli
 rnd10_terzi,rnd10_terzi.mp4,Terzi,sırada · 25 Oca 21:40
 rnd7_havale,rnd7_havale.mp4,Yanlış Havale,sırada · 26 Oca 21:15
 s24_tutankamon_hancer,s24_tutankamon_hancer.mp4,Tutankamon'un Göktaşı Hançeri,sırada · 28 Oca 20:50
@@ -110,3 +110,6 @@ rnd10_fener,rnd10_fener.mp4,Fener Bekçisi,sırada · 18 Mar 20:25
 rnd11_ikiz,rnd11_ikiz.mp4,İkiz,sırada · 19 Mar 20:40
 zincir_yagmur,zincir_yagmur.mp4,"Yağmur Var, Şemsiye Yok",paylaşıldı 24 Ara
 fon_tir,fon_tir.mp4,826 Milyar Kaç Tır Eder?,25 Ara 20:15 planlı
+zincir_horoz,zincir_horoz.mp4,Komşunun Horozu,27 Ara 20:25 planlı
+zincir_misafir,zincir_misafir.mp4,"Misafir Geldi, Gitmiyor",28 Ara 20:15 planlı
+zincir_kapi,zincir_kapi.mp4,"Çöp Atmaya Çıktın, Kapı Kapandı",29 Ara 20:00 planlı

@@ -1,5 +1,4 @@
 fon_tir.mp4
-rnd11_kaset.mp4
 rnd1_aninda_foto.mp4
 rnd2_otopark_kaydi.mp4
 rnd3_kapidaki_paket.mp4
@@ -12,7 +11,6 @@ rnd8_teleferik.mp4
 s14_tambora.mp4
 s17_atlantis.mp4
 s26_svalbard.mp4
-s30_oda13_ab.mp4
 sivlilik.mp4
 v10_kar_b1.mp4
 v10_otuzgun_b1.mp4
@@ -24,11 +22,13 @@ v13_koy_b1.mp4
 v13_tren_b1.mp4
 v14_ayna_b1.mp4
 v14_bavul_b1.mp4
-v14_kat_b1.mp4
 v14_radyo_b1.mp4
 v14_sessiz_b1.mp4
 v15_durak_b1.mp4
 v4_f1.mp4
 v6_arama.mp4
 v6_canta.mp4
+zincir_horoz.mp4
+zincir_kapi.mp4
+zincir_misafir.mp4
 zincir_yagmur.mp4
