@@ -1,16 +1,11 @@
 {
- "mod": "live",
+ "mod": "dry",
  "tarih": "2026-12-25",
  "is": [
   {
-   "kanal": "merak",
-   "dosya": "fon_kupur.mp4",
-   "saat": "19:00"
-  },
-  {
-   "kanal": "gizli",
-   "dosya": "fon_masa.mp4",
-   "saat": "19:15"
+   "kanal": "bunu",
+   "dosya": "fon_tir.mp4",
+   "saat": "19:45"
   }
  ]
 }
