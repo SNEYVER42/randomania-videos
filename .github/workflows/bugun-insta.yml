@@ -1,0 +1,22 @@
+name: bugun-insta
+# paylasim/bugun_insta.json push edilince çalışır (mod: dry | live)
+on: {push: {branches: [main], paths: [paylasim/bugun_insta.json]}}
+permissions: {contents: write}
+concurrency: insta-plan
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {filter: "blob:none", sparse-checkout: paylasim}
+      - run: |
+          set -o pipefail
+          python3 paylasim/bugun_insta.py 2>&1 | tee /tmp/log || h=1
+          echo "::notice::$(tail -c 3500 /tmp/log | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g')"
+          exit ${h:-0}
+        env: {BUFFER_TOKEN_INSTA: "${{ secrets.BUFFER_TOKEN_INSTA }}"}
+      - if: always()
+        run: |
+          git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
+          git add paylasim/plan.csv; git diff --cached --quiet && exit 0
+          git commit -qm "3 insta: bugüne video alındı"; git pull --rebase -q; git push -q
