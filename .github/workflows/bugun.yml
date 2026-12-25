@@ -9,7 +9,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {filter: "blob:none", sparse-checkout: paylasim}
-      - run: python3 paylasim/bugun.py
+      - run: |  # bugun.json liste ise sırayla
+          for i in $(seq 0 $(python3 -c "import json;g=json.load(open('paylasim/bugun.json'));print(len(g)-1 if isinstance(g,list) else 0)")); do SIRA=$i python3 paylasim/bugun.py || h=1; done; exit ${h:-0}
         env: {BUFFER_TOKEN_RANDOMANIA: "${{ secrets.BUFFER_TOKEN_RANDOMANIA }}"}
       - if: always()
         run: |

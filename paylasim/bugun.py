@@ -1,13 +1,15 @@
-"""Bir videoyu BUGÜN Randomania'da (IG+TT aynı saat, YT 21:00) yayınlatır; bugün planlı olanları kuyruğun başına atar.
+"""Bir videoyu verilen günde (tarih: bugün ya da sonrası; dosya liste ise SIRA ile seçilir) Randomania'da (IG+TT aynı saat, YT 21:00) yayınlatır; bugün planlı olanları kuyruğun başına atar.
 Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. mod=dry yalnız yazar, mod=live uygular,
 mod=duzelt bugün planlı AYNI videonun dosyasını, metnini, kapağını (kapak_ms) ve YouTube başlığını yeniler (saat değişmez).
 Buffer'da kanal başına 10 plan sınırı var: bu yüzden önce bugünküler silinir, sonra yeni video eklenir. Silinenler
 'sırada öncelikli' (IG/TT) ve yt_bekleyen.json'un başı (YT) olur; randomania_plan.py 23:50'de ilk boş güne koyar."""
 import csv, io, json, os, sys, urllib.request
 from datetime import datetime, timedelta, timezone
-G = json.load(open("paylasim/bugun.json", encoding="utf-8")); LIVE = G["mod"] == "live"
+G = json.load(open("paylasim/bugun.json", encoding="utf-8")); G = G[int(os.environ.get("SIRA", 0))] if isinstance(G, list) else G; LIVE = G["mod"] == "live"
 TR = timezone(timedelta(hours=3)); now = datetime.now(TR); AY = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"]
-if G["tarih"] != now.strftime("%Y-%m-%d"): sys.exit("tarih bugün değil, bir şey yapılmadı")
+GUN = datetime.strptime(G["tarih"], "%Y-%m-%d").replace(tzinfo=TR)
+if GUN.date() < now.date(): sys.exit("tarih geçmiş, bir şey yapılmadı")
+print("==", G["tarih"], G["dosya"])
 ORG = "6b1081fa5f2dd000780bab7c"; KAN = {"IG": "6b1082e68541f09ecb22fd00", "TT": "6b11120a8541f09ecb2b7ed0", "YT": "6b11125b8541f09ecb2b80d3"}
 RAW = "https://raw.githubusercontent.com/SNEYVER42/randomania-videos/main/final/"; CSV, LOG, YTB = "paylasim/randomania.csv", "paylasim/buffer_gonderilen.txt", "paylasim/yt_bekleyen.json"
 def gql(q, v):
@@ -21,7 +23,7 @@ def planli(ch):
 rows = list(csv.reader(open(CSV, encoding="utf-8-sig").read().splitlines())); hdr, body = rows[0], rows[1:]; by = {r[1]: r for r in body}
 log = set(open(LOG, encoding="utf-8").read().split()); bekle = json.load(open(YTB, encoding="utf-8")) if os.path.exists(YTB) else []
 ab = {r[0] for r in csv.reader(open("paylasim/ab_secenekleri.csv", encoding="utf-8-sig"))}
-h, m = map(int, G["saat"].split(":")); D = {"IG": now.replace(hour=h, minute=m, second=0, microsecond=0)}; D["TT"] = D["IG"]; D["YT"] = now.replace(hour=21, minute=0, second=0, microsecond=0)
+h, m = map(int, G["saat"].split(":")); D = {"IG": GUN.replace(hour=h, minute=m)}; D["TT"] = D["IG"]; D["YT"] = GUN.replace(hour=21)
 P = {k: planli(c) for k, c in KAN.items()}
 META = {"IG": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}, "TT": {"tiktok": {"isAiGenerated": True}},
         "YT": {"youtube": {"type": "short", "title": G["yt_baslik"], "categoryId": "24", "isAiGenerated": True}}}
@@ -30,25 +32,25 @@ def medya(k):  # kapak karesi seçimi YouTube'da yok
 if G["mod"] == "duzelt":
     hata = 0
     for k in KAN:
-        L = [p for p in P[k] if p["t"].date() == now.date() and p["f"].split("?")[0] == G["dosya"]]
+        L = [p for p in P[k] if p["t"].date() == GUN.date() and p["f"].split("?")[0] == G["dosya"]]
         if len(L) != 1: print(k, "bugün bu video planlı değil:", len(L)); hata += 1; continue
         s = gql('mutation($i:EditPostInput!){editPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"id": L[0]["id"], "mode": "customScheduled", "dueAt": L[0]["t"].isoformat(), "text": G["metin"], "assets": medya(k), "metadata": META[k]}})["editPost"]
         print(k, L[0]["t"].strftime("%H:%M"), s); hata += s["__typename"] != "PostActionSuccess"
-    for k, c in KAN.items(): print("GERİ OKUMA", k, [(p["f"], p["t"].strftime("%d.%m %H:%M"), p["text"][:60]) for p in planli(c) if p["t"].date() == now.date()])
+    for k, c in KAN.items(): print("GERİ OKUMA", k, [(p["f"], p["t"].strftime("%d.%m %H:%M"), p["text"][:60]) for p in planli(c) if p["t"].date() == GUN.date()])
     sys.exit(1 if hata else 0)
-for k in KAN: print("OKUMA", k, [(p["f"], p["t"].strftime("%H:%M")) for p in P[k] if p["t"].date() == now.date()])
+for k in KAN: print("OKUMA", k, [(p["f"], p["t"].strftime("%H:%M")) for p in P[k] if p["t"].date() == GUN.date()])
 for k in KAN:
-    print(k, "planlı", len(P[k]), "| bugün:", [(p["f"], p["t"].strftime("%H:%M")) for p in P[k] if p["t"].date() == now.date()])
+    print(k, "planlı", len(P[k]), "| bugün:", [(p["f"], p["t"].strftime("%H:%M")) for p in P[k] if p["t"].date() == GUN.date()])
     if any(p["f"] == G["dosya"] for p in P[k]): sys.exit(k + ": video zaten planlı, bir şey yapılmadı")
     if D[k] < now + timedelta(minutes=5): sys.exit(k + ": saat geçmiş")
     for p in P[k]:  # silmeden önce: geri koyabilecek miyiz?
-        if p["t"].date() == now.date() and p["f"] not in by: sys.exit(f"{k}: {p['f']} randomania.csv'de yok, silinmedi")
+        if p["t"].date() == GUN.date() and p["f"] not in by: sys.exit(f"{k}: {p['f']} randomania.csv'de yok, silinmedi")
 def kaydet():
     b = io.StringIO(); w = csv.writer(b, lineterminator="\n"); w.writerow(hdr); w.writerows(body)
     open(CSV, "w", encoding="utf-8").write(b.getvalue()); open(LOG, "w", encoding="utf-8").write("\n".join(sorted(log)) + "\n"); json.dump(bekle, open(YTB, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 hata = 0
 for k, c in KAN.items():
-    for p in [p for p in P[k] if p["t"].date() == now.date()]:
+    for p in [p for p in P[k] if p["t"].date() == GUN.date()]:
         print(f"[{G['mod']}] {k} arkaya: {p['f']}")
         if LIVE: gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}})
         if k == "YT": bekle.insert(0, {"f": p["f"], "text": p["text"], "title": by[p["f"]][2] + (": A mı B mi? #shorts" if p["f"] in ab else " #shorts")})
