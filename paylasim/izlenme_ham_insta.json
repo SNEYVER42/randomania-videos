@@ -1202,35 +1202,8 @@
 "u": "2026-12-20T22:59:26.233Z"
 }
 ],
-"plan_zaman": "2026-12-25T21:50+03:00",
+"plan_zaman": "2026-12-26T04:20+03:00",
 "plan": [
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "826 milyar lira asgari ücretlilere bölünseydi kişi başı ne düşerdi? 💸 Ama bu par",
-"f": "fon_kupur.mp4",
-"t": "2026-12-25T19:00+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "826 milyar lira asgari ücretlilere bölünseydi kişi başı ne düşerdi? 💸 Ama bu par",
-"f": "fon_masa.mp4",
-"t": "2026-12-25T19:15+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "826 milyar lira asgari ücretlilere bölünseydi kişi başı ne düşerdi? 💸 Ama bu par",
-"f": "fon_tir.mp4",
-"t": "2026-12-25T19:45+03:00"
-},
 {
 "d": "scheduled",
 "s": "instagram",
@@ -1473,6 +1446,33 @@
 "m": "Mors - SOS Neyin Kısaltması 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reel",
 "f": "s19_mors.mp4",
 "t": "2027-01-03T20:25+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Otoyolda neden uyku gelir? 😴\nBuna otoyol hipnozu deniyor. Sevdiğin bir sürücüye ",
+"f": "v7_hipnoz.mp4",
+"t": "2027-01-04T20:05+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Buzdağı İstasyonu 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels",
+"f": "rnd9_buzdagi.mp4",
+"t": "2027-01-04T20:15+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "Su taşırken damlatan çatlak testi kendini işe yaramaz sanıyordu. 🌸 Yolun kenarın",
+"f": "v12_testi.mp4",
+"t": "2027-01-04T20:29+03:00"
 }
 ],
 "profil": {
