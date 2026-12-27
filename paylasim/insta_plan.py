@@ -96,7 +96,7 @@ for c, ch in CH.items():
                 if due > now + timedelta(minutes=15) and all(abs((due - s).total_seconds()) > 1800 for s in sched): break
             else: continue
             i = next((k for k, r in enumerate(stock) if r[1].split("_")[0] != last_cat), 0); r = stock.pop(i); last_cat = r[1].split("_")[0]
-            text = METIN.get(r[1]) or q.get(r[1]) or f"{r[0]} 👀 Yorumlara yaz, hangi konu sırada? 👇\n\n#keşfet #reels"
+            text = METIN.get(r[1]) or q.get(r[1]) or f"{r[0]}\n\n#keşfet #reels"
             print(f"[{MODE}] kanal{c} {r[1]} -> {due:%Y-%m-%d %H:%M}")
             if MODE == "live":
                 gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename}}', {"i": {"channelId": ch, "schedulingType": "automatic", "mode": "customScheduled",

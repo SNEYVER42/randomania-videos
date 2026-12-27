@@ -26,7 +26,7 @@ def gql(q, v=None):
 def posts(ch):
     out, after = [], None
     while True:
-        d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,error]},sort:[{field:dueAt,direction:asc}]},first:100,after:$a){edges{node{id status error{message} dueAt assets{source}}}pageInfo{endCursor hasNextPage}}}',
+        d = gql('query($o:OrganizationId!,$c:[ChannelId!],$a:String){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled,sent,error]},sort:[{field:dueAt,direction:asc}]},first:100,after:$a){edges{node{id status error{message} dueAt text assets{source}}}pageInfo{endCursor hasNextPage}}}',
                 {"o": ORG, "c": [ch], "a": after})["posts"]
         out += [e["node"] for e in d["edges"]]
         if not d["pageInfo"]["hasNextPage"]: return out
@@ -42,6 +42,7 @@ assert parse("2", "Oca", "20:10", datetime(2026, 12, 20, tzinfo=TR)).year == 202
 rows = list(csv.reader(open(CSV, encoding="utf-8-sig").read().splitlines())); hdr, body = rows[0], rows[1:]
 log = set(open(LOG, encoding="utf-8").read().split()) if os.path.exists(LOG) else set()
 SAAT = json.load(open("paylasim/saatler_randomania.json")) if os.path.exists("paylasim/saatler_randomania.json") else {}
+METIN = json.load(open("paylasim/insta_metin.json", encoding="utf-8"))
 ab = {r[0]: (r[2], r[3]) for r in csv.reader(open("paylasim/ab_secenekleri.csv", encoding="utf-8-sig")) if len(r) >= 4}
 
 P = {ch: posts(ch) for ch in (IG, TT, YT)}
@@ -101,9 +102,24 @@ stock.sort(key=lambda r: "öncelikli" not in r[3])  # bugun.py ile arkaya atilan
 
 def caption(r):
     t = r[2]; a, b = ab.get(r[1], (None, None))
-    if a: return (f"{t} 👀 Ne yaparsın?\n🅰️ {a}\n🅱️ {b}\n👇 Yorumlara yaz, 2. bölüm sizin seçiminizle!\n\n🤖 Bu video yapay zekâ ile üretildi.\n#yapayzeka #gizem #randomania",
+    if r[1] in METIN:  # elle yazilmis aciklama; etiketleri sonda
+        g, e = METIN[r[1]].rsplit("\n\n", 1); e = " ".join(x for x in e.split() if x not in ("#keşfet", "#reels"))
+        return f"{g}\n\nBu video yapay zekâ ile üretildi.\n#yapayzeka {e} #randomania", f"{t}: A mı B mi? #shorts" if a else f"{t} #shorts"
+    if a: return (f"{t}\n\nA: {a}\nB: {b}\n\nA mı, B mi? İkinci bölümü yorumlara göre yapıyoruz.\n\nBu video yapay zekâ ile üretildi.\n#yapayzeka #gizem #randomania",
                   f"{t}: A mı B mi? #shorts")
-    return (f"{t} 👀 Bunu biliyor muydun? Yorumlara yaz! 👇\n\n🤖 Bu video yapay zekâ ile üretildi.\n#yapayzeka #gizem #randomania", f"{t} #shorts")
+    return (f"{t}\n\nBu video yapay zekâ ile üretildi.\n#yapayzeka #gizem #randomania", f"{t} #shorts")
+
+satir = {r[1]: r for r in body}
+def esitle():  # planli gonderilerin eski aciklamasini insta_metin.json'dakiyle yeniler
+    for ch in (IG, TT, YT):
+        for p in P[ch]:
+            f = ((p.get("assets") or [{}])[0].get("source") or "").rsplit("/", 1)[-1].split("?")[0]
+            if p["status"] != "scheduled" or not p["dueAt"] or f not in satir or f not in METIN or tr(p["dueAt"]) < now + timedelta(minutes=15): continue
+            text = caption(satir[f])[0]
+            if (p.get("text") or "").strip() == text: continue
+            print(f"[{MODE}] metin { {IG: 'IG', TT: 'TT', YT: 'YT'}[ch] } {tr(p['dueAt']):%d.%m} {f}")
+            istek("editPost", "EditPostInput", {"id": p["id"], "mode": "customScheduled", "dueAt": (saat21(tr(p["dueAt"])) if ch == YT else tr(p["dueAt"])).isoformat(), "text": text})
+esitle()
 
 new = 0
 for r in stock:
