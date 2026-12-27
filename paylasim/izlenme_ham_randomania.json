@@ -1154,7 +1154,7 @@
 "u": "2026-12-27T15:17:27.397Z"
 }
 ],
-"plan_zaman": "2026-12-27T20:06+03:00",
+"plan_zaman": "2026-12-27T20:58+03:00",
 "plan": [
 {
 "d": "sent",
@@ -1166,7 +1166,7 @@
 "t": "2026-12-27T18:16+03:00"
 },
 {
-"d": "scheduled",
+"d": "sent",
 "s": "instagram",
 "h": "randomaniatr",
 "k": "6b1082e68541f09ecb22fd00",
@@ -1175,12 +1175,12 @@
 "t": "2026-12-27T20:25+03:00"
 },
 {
-"d": "scheduled",
+"d": "sent",
 "s": "tiktok",
 "h": "randomaniatr",
 "k": "6b11120a8541f09ecb2b7ed0",
 "m": "Komşunun horozu yine sabahı bekleyemedi.\n\nMeğer horoz güneşe bakmıyor, iç saatiy",
-"f": "zincir_horoz.mp4",
+"f": "6b2e5dd53b7750b7ea8959ba_video.mp4",
 "t": "2026-12-27T20:25+03:00"
 },
 {
