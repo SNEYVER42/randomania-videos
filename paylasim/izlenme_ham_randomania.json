@@ -1190,35 +1190,8 @@
 "u": "2026-12-27T20:06:20.325Z"
 }
 ],
-"plan_zaman": "2026-12-28T14:56+03:00",
+"plan_zaman": "2026-12-29T00:15+03:00",
 "plan": [
-{
-"d": "scheduled",
-"s": "tiktok",
-"h": "randomaniatr",
-"k": "6b11120a8541f09ecb2b7ed0",
-"m": "Misafir kapıda \"biz kalkalım artık\" dedi, bir saat oldu. Sizde kalkmayan misafir",
-"f": "zincir_misafir.mp4",
-"t": "2026-12-28T20:15+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "randomaniatr",
-"k": "6b1082e68541f09ecb22fd00",
-"m": "Misafir kapıda \"biz kalkalım artık\" dedi, bir saat oldu. Sizde kalkmayan misafir",
-"f": "zincir_misafir.mp4",
-"t": "2026-12-28T20:15+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Misafir kapıda \"biz kalkalım artık\" dedi, bir saat oldu. Sizde kalkmayan misafir",
-"f": "zincir_misafir.mp4",
-"t": "2026-12-28T21:00+03:00"
-},
 {
 "d": "scheduled",
 "s": "tiktok",
