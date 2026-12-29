@@ -1,27 +1,27 @@
 {
- "guncelleme": "22.12.2026 19:07",
+ "guncelleme": "29.12.2026 05:34",
  "ortanca": {
-  "bunu": 158.0,
-  "gizli": 439,
-  "merak": 1221
+  "bunu": 163.5,
+  "gizli": 414.5,
+  "merak": 402
  },
- "bekleyen": 10,
+ "bekleyen": 3,
  "videolar": [
   {
    "video": "sivlilik.mp4",
    "ad": "Şivlilik ve Fener Alayı",
-   "toplam": 43764,
-   "kat": 11.96,
+   "toplam": 43804,
+   "kat": 36.32,
    "paylasim": [
     {
      "hesap": "merak",
-     "izlenme": 43747,
-     "kat": 35.83,
+     "izlenme": 43787,
+     "kat": 108.92,
      "sure": 13.4,
-     "begeni": 1394,
+     "begeni": 1397,
      "yorum": 49,
      "gonderme": 1383,
-     "kaydetme": 194,
+     "kaydetme": 189,
      "tarih": "2026-12-09 16:03"
     },
     {
@@ -51,14 +51,14 @@
   {
    "video": "1883'te saatler neden karıştı? 🕰️",
    "ad": "1883'te saatler neden karıştı? 🕰️",
-   "toplam": 1861,
-   "kat": 11.78,
+   "toplam": 1862,
+   "kat": 11.39,
    "paylasim": [
     {
      "hesap": "bunu",
-     "izlenme": 1861,
-     "kat": 11.78,
-     "sure": 17.4,
+     "izlenme": 1862,
+     "kat": 11.39,
+     "sure": 17.3,
      "begeni": 10,
      "yorum": 0,
      "gonderme": 0,
@@ -68,16 +68,54 @@
    ]
   },
   {
-   "video": "Ördek neden böyle? 🦆",
-   "ad": "Ördek neden böyle? 🦆",
-   "toplam": 1475,
-   "kat": 9.34,
+   "video": "s39_anahtar.mp4",
+   "ad": "Anahtar A/B",
+   "toplam": 1788,
+   "kat": 10.94,
    "paylasim": [
     {
      "hesap": "bunu",
-     "izlenme": 1475,
-     "kat": 9.34,
-     "sure": 17.0,
+     "izlenme": 1788,
+     "kat": 10.94,
+     "sure": 11.1,
+     "begeni": 5,
+     "yorum": 2,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-20 20:13"
+    }
+   ]
+  },
+  {
+   "video": "v14_sessiz_b1.mp4",
+   "ad": "Sessiz Köy · B1",
+   "toplam": 1513,
+   "kat": 9.25,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 1513,
+     "kat": 9.25,
+     "sure": 11.1,
+     "begeni": 11,
+     "yorum": 7,
+     "gonderme": 0,
+     "kaydetme": 2,
+     "tarih": "2026-12-22 21:24"
+    }
+   ]
+  },
+  {
+   "video": "Ördek neden böyle? 🦆",
+   "ad": "Ördek neden böyle? 🦆",
+   "toplam": 1476,
+   "kat": 9.03,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 1476,
+     "kat": 9.03,
+     "sure": 16.9,
      "begeni": 12,
      "yorum": 0,
      "gonderme": 0,
@@ -87,15 +125,34 @@
    ]
   },
   {
-   "video": "rnd8_telsiz.mp4",
-   "ad": "Bebek Telsizi",
-   "toplam": 1109,
-   "kat": 7.02,
+   "video": "rnd10_kayikci.mp4",
+   "ad": "Sisli Kayıkçı",
+   "toplam": 1203,
+   "kat": 7.36,
    "paylasim": [
     {
      "hesap": "bunu",
-     "izlenme": 1109,
-     "kat": 7.02,
+     "izlenme": 1203,
+     "kat": 7.36,
+     "sure": 12.5,
+     "begeni": 8,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 1,
+     "tarih": "2026-12-26 20:41"
+    }
+   ]
+  },
+  {
+   "video": "rnd8_telsiz.mp4",
+   "ad": "Bebek Telsizi",
+   "toplam": 1112,
+   "kat": 6.8,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 1112,
+     "kat": 6.8,
      "sure": 12.8,
      "begeni": 3,
      "yorum": 4,
@@ -106,15 +163,113 @@
    ]
   },
   {
-   "video": "v13_katakomp.mp4",
-   "ad": "v13_katakomp",
-   "toplam": 1727,
-   "kat": 3.93,
+   "video": "zincir_yagmur.mp4",
+   "ad": "Yağmur Var, Şemsiye Yok",
+   "toplam": 5241,
+   "kat": 6.56,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 1869,
+     "kat": 11.43,
+     "sure": 28.5,
+     "begeni": 16,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 1,
+     "tarih": "2026-12-24 20:21"
+    },
+    {
+     "hesap": "gizli",
+     "izlenme": 1772,
+     "kat": 4.28,
+     "sure": 28.8,
+     "begeni": 17,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 1,
+     "tarih": "2026-12-24 21:33"
+    },
+    {
+     "hesap": "merak",
+     "izlenme": 1600,
+     "kat": 3.98,
+     "sure": 26.0,
+     "begeni": 11,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-24 19:32"
+    }
+   ]
+  },
+  {
+   "video": "İnsan yerin ne kadar derinine inebildi? ⛏️",
+   "ad": "İnsan yerin ne kadar derinine inebildi? ⛏️",
+   "toplam": 2401,
+   "kat": 5.97,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 2401,
+     "kat": 5.97,
+     "sure": 22.9,
+     "begeni": 12,
+     "yorum": 0,
+     "gonderme": 1,
+     "kaydetme": 6,
+     "tarih": "2026-12-18 12:05"
+    }
+   ]
+  },
+  {
+   "video": "rnd7_zaman.mp4",
+   "ad": "Zaman Takası",
+   "toplam": 1790,
+   "kat": 4.32,
    "paylasim": [
     {
      "hesap": "gizli",
-     "izlenme": 1727,
-     "kat": 3.93,
+     "izlenme": 1790,
+     "kat": 4.32,
+     "sure": 25.4,
+     "begeni": 15,
+     "yorum": 1,
+     "gonderme": 1,
+     "kaydetme": 1,
+     "tarih": "2026-12-26 21:17"
+    }
+   ]
+  },
+  {
+   "video": "Muz hakkında bildiğin bir şey yanlış olabilir 🍌 Sonuna kadar izle, yor",
+   "ad": "Muz hakkında bildiğin bir şey yanlış olabilir 🍌 Sonuna kadar izle, yor",
+   "toplam": 1696,
+   "kat": 4.22,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 1696,
+     "kat": 4.22,
+     "sure": 10.3,
+     "begeni": 7,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 1,
+     "tarih": "2026-12-19 11:26"
+    }
+   ]
+  },
+  {
+   "video": "v13_katakomp.mp4",
+   "ad": "Paris'in Altındaki Kemikler",
+   "toplam": 1731,
+   "kat": 4.18,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 1731,
+     "kat": 4.18,
      "sure": 12.4,
      "begeni": 9,
      "yorum": 0,
@@ -125,34 +280,34 @@
    ]
   },
   {
-   "video": "Mors ve Titanic bağlantısı 🐋",
-   "ad": "Mors ve Titanic bağlantısı 🐋",
-   "toplam": 621,
-   "kat": 3.93,
+   "video": "s16_hindistan_saat.mp4",
+   "ad": "Hindistan Saati",
+   "toplam": 1687,
+   "kat": 4.07,
    "paylasim": [
     {
-     "hesap": "bunu",
-     "izlenme": 621,
-     "kat": 3.93,
-     "sure": 17.6,
-     "begeni": 5,
+     "hesap": "gizli",
+     "izlenme": 1687,
+     "kat": 4.07,
+     "sure": 11.1,
+     "begeni": 6,
      "yorum": 0,
      "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-13 19:13"
+     "kaydetme": 2,
+     "tarih": "2026-12-21 21:22"
     }
    ]
   },
   {
    "video": "v10_dunya.mp4",
-   "ad": "Dünya Dönmeyi Bırakırsa (Ay Yok Olursa serisi 2/10)",
-   "toplam": 1659,
-   "kat": 3.78,
+   "ad": "Dünya Dönmeyi Bırakırsa",
+   "toplam": 1663,
+   "kat": 4.01,
    "paylasim": [
     {
      "hesap": "gizli",
-     "izlenme": 1659,
-     "kat": 3.78,
+     "izlenme": 1663,
+     "kat": 4.01,
      "sure": 13.9,
      "begeni": 8,
      "yorum": 0,
@@ -163,17 +318,36 @@
    ]
   },
   {
+   "video": "v9_gizem_ruya.mp4",
+   "ad": "Rüya",
+   "toplam": 1590,
+   "kat": 3.96,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 1590,
+     "kat": 3.96,
+     "sure": 18.4,
+     "begeni": 26,
+     "yorum": 1,
+     "gonderme": 5,
+     "kaydetme": 5,
+     "tarih": "2026-12-07 12:31"
+    }
+   ]
+  },
+  {
    "video": "v6_arama.mp4",
-   "ad": "Gece gelen arama",
-   "toplam": 1606,
-   "kat": 3.66,
+   "ad": "Gece 03:00'te Gelen Arama · B1",
+   "toplam": 1607,
+   "kat": 3.88,
    "paylasim": [
     {
      "hesap": "gizli",
-     "izlenme": 1606,
-     "kat": 3.66,
+     "izlenme": 1607,
+     "kat": 3.88,
      "sure": 14.9,
-     "begeni": 19,
+     "begeni": 18,
      "yorum": 7,
      "gonderme": 5,
      "kaydetme": 7,
@@ -182,15 +356,72 @@
    ]
   },
   {
+   "video": "s40_mesaj.mp4",
+   "ad": "Bilinmeyen Mesaj A/B",
+   "toplam": 1528,
+   "kat": 3.8,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 1528,
+     "kat": 3.8,
+     "sure": 10.1,
+     "begeni": 6,
+     "yorum": 3,
+     "gonderme": 2,
+     "kaydetme": 1,
+     "tarih": "2026-12-20 13:19"
+    }
+   ]
+  },
+  {
+   "video": "Mors ve Titanic bağlantısı 🐋",
+   "ad": "Mors ve Titanic bağlantısı 🐋",
+   "toplam": 622,
+   "kat": 3.8,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 622,
+     "kat": 3.8,
+     "sure": 17.7,
+     "begeni": 5,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-13 19:13"
+    }
+   ]
+  },
+  {
+   "video": "s23_moai_govdeleri.mp4",
+   "ad": "Moai Gövdeleri",
+   "toplam": 1489,
+   "kat": 3.7,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 1489,
+     "kat": 3.7,
+     "sure": 16.9,
+     "begeni": 5,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 2,
+     "tarih": "2026-12-16 11:06"
+    }
+   ]
+  },
+  {
    "video": "asansor_v2.mp4",
    "ad": "Asansörün 13. Katı",
-   "toplam": 1503,
-   "kat": 3.42,
+   "toplam": 1508,
+   "kat": 3.64,
    "paylasim": [
     {
      "hesap": "gizli",
-     "izlenme": 1503,
-     "kat": 3.42,
+     "izlenme": 1508,
+     "kat": 3.64,
      "sure": 14.0,
      "begeni": 11,
      "yorum": 0,
@@ -204,12 +435,12 @@
    "video": "s18_sinir.mp4",
    "ad": "Düz Sınırlar",
    "toplam": 1474,
-   "kat": 3.36,
+   "kat": 3.56,
    "paylasim": [
     {
      "hesap": "gizli",
      "izlenme": 1474,
-     "kat": 3.36,
+     "kat": 3.56,
      "sure": 18.9,
      "begeni": 10,
      "yorum": 0,
@@ -220,16 +451,35 @@
    ]
   },
   {
+   "video": "v12_kutular.mp4",
+   "ad": "Üç Kutu, Bir Anahtar",
+   "toplam": 1426,
+   "kat": 3.55,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 1426,
+     "kat": 3.55,
+     "sure": 12.0,
+     "begeni": 6,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-26 19:42"
+    }
+   ]
+  },
+  {
    "video": "On milyon mu, kilitli sandık mı? 🗝️",
    "ad": "On milyon mu, kilitli sandık mı? 🗝️",
-   "toplam": 1453,
-   "kat": 3.31,
+   "toplam": 1454,
+   "kat": 3.51,
    "paylasim": [
     {
      "hesap": "gizli",
-     "izlenme": 1453,
-     "kat": 3.31,
-     "sure": 17.1,
+     "izlenme": 1454,
+     "kat": 3.51,
+     "sure": 17.0,
      "begeni": 12,
      "yorum": 0,
      "gonderme": 0,
@@ -239,281 +489,15 @@
    ]
   },
   {
-   "video": "Çakarta'nın gizemi 🔍",
-   "ad": "Çakarta'nın gizemi 🔍",
-   "toplam": 1327,
-   "kat": 3.02,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 1327,
-     "kat": 3.02,
-     "sure": 12.3,
-     "begeni": 16,
-     "yorum": 0,
-     "gonderme": 8,
-     "kaydetme": 4,
-     "tarih": "2026-12-13 12:27"
-    }
-   ]
-  },
-  {
-   "video": "s20_yesil_duvar.mp4",
-   "ad": "Büyük Yeşil Duvar",
-   "toplam": 1262,
-   "kat": 2.87,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 1262,
-     "kat": 2.87,
-     "sure": 13.0,
-     "begeni": 22,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 1,
-     "tarih": "2026-12-13 18:12"
-    }
-   ]
-  },
-  {
-   "video": "v8_kaime.mp4",
-   "ad": "Kaime",
-   "toplam": 448,
-   "kat": 2.84,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 448,
-     "kat": 2.84,
-     "sure": 17.2,
-     "begeni": 3,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-08 21:09"
-    }
-   ]
-  },
-  {
-   "video": "v7_pencere.mp4",
-   "ad": "Pencere",
-   "toplam": 1218,
-   "kat": 2.77,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 1218,
-     "kat": 2.77,
-     "sure": 8.3,
-     "begeni": 6,
-     "yorum": 0,
-     "gonderme": 1,
-     "kaydetme": 0,
-     "tarih": "2026-12-11 20:20"
-    }
-   ]
-  },
-  {
-   "video": "s01_sealand.mp4",
-   "ad": "Sealand - Denizdeki Ülke",
-   "toplam": 345,
-   "kat": 2.18,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 345,
-     "kat": 2.18,
-     "sure": 12.9,
-     "begeni": 3,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-14 13:16"
-    }
-   ]
-  },
-  {
-   "video": "İnsan yerin ne kadar derinine inebildi? ⛏️",
-   "ad": "İnsan yerin ne kadar derinine inebildi? ⛏️",
-   "toplam": 2398,
-   "kat": 1.96,
-   "paylasim": [
-    {
-     "hesap": "merak",
-     "izlenme": 2398,
-     "kat": 1.96,
-     "sure": 22.9,
-     "begeni": 12,
-     "yorum": 0,
-     "gonderme": 1,
-     "kaydetme": 6,
-     "tarih": "2026-12-18 12:05"
-    }
-   ]
-  },
-  {
-   "video": "s08_olu_deniz.mp4",
-   "ad": "Ölü Deniz",
-   "toplam": 793,
-   "kat": 1.81,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 793,
-     "kat": 1.81,
-     "sure": 16.4,
-     "begeni": 10,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-11 13:54"
-    }
-   ]
-  },
-  {
-   "video": "v3_muz.mp4",
-   "ad": "Muz",
-   "toplam": 1691,
-   "kat": 1.38,
-   "paylasim": [
-    {
-     "hesap": "merak",
-     "izlenme": 1691,
-     "kat": 1.38,
-     "sure": 10.3,
-     "begeni": 7,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 1,
-     "tarih": "2026-12-19 11:26"
-    }
-   ]
-  },
-  {
-   "video": "Tabelada \"son durak\" yazıyordu ama sen yeni binmiştin… 🚌",
-   "ad": "Tabelada \"son durak\" yazıyordu ama sen yeni binmiştin… 🚌",
-   "toplam": 212,
-   "kat": 1.34,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 212,
-     "kat": 1.34,
-     "sure": 12.6,
-     "begeni": 0,
-     "yorum": 0,
-     "gonderme": 2,
-     "kaydetme": 1,
-     "tarih": "2026-12-16 11:42"
-    }
-   ]
-  },
-  {
-   "video": "v9_gizem_ruya.mp4",
-   "ad": "Rüya",
-   "toplam": 1590,
-   "kat": 1.3,
-   "paylasim": [
-    {
-     "hesap": "merak",
-     "izlenme": 1590,
-     "kat": 1.3,
-     "sure": 18.4,
-     "begeni": 26,
-     "yorum": 1,
-     "gonderme": 5,
-     "kaydetme": 5,
-     "tarih": "2026-12-07 12:31"
-    }
-   ]
-  },
-  {
-   "video": "kedi.mp4",
-   "ad": "Kediler Ayak Üstü",
-   "toplam": 200,
-   "kat": 1.27,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 200,
-     "kat": 1.27,
-     "sure": 5.8,
-     "begeni": 0,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-16 20:26"
-    }
-   ]
-  },
-  {
-   "video": "s40_mesaj.mp4",
-   "ad": "Bilinmeyen Mesaj A/B",
-   "toplam": 1528,
-   "kat": 1.25,
-   "paylasim": [
-    {
-     "hesap": "merak",
-     "izlenme": 1528,
-     "kat": 1.25,
-     "sure": 10.1,
-     "begeni": 6,
-     "yorum": 3,
-     "gonderme": 2,
-     "kaydetme": 1,
-     "tarih": "2026-12-20 13:19"
-    }
-   ]
-  },
-  {
-   "video": "s23_moai_govdeleri.mp4",
-   "ad": "Moai Gövdeleri",
-   "toplam": 1489,
-   "kat": 1.22,
-   "paylasim": [
-    {
-     "hesap": "merak",
-     "izlenme": 1489,
-     "kat": 1.22,
-     "sure": 16.9,
-     "begeni": 5,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 2,
-     "tarih": "2026-12-16 11:06"
-    }
-   ]
-  },
-  {
-   "video": "v7_kil.mp4",
-   "ad": "Kıl",
-   "toplam": 186,
-   "kat": 1.18,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 186,
-     "kat": 1.18,
-     "sure": 9.8,
-     "begeni": 0,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-17 19:29"
-    }
-   ]
-  },
-  {
-   "video": "Dünya'nın manyetik alanı kaybolsa ne olurdu? 🧲",
-   "ad": "Dünya'nın manyetik alanı kaybolsa ne olurdu? 🧲",
+   "video": "v10_manyetik.mp4",
+   "ad": "Manyetik Alan Kaybolursa",
    "toplam": 1383,
-   "kat": 1.13,
+   "kat": 3.44,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 1383,
-     "kat": 1.13,
+     "kat": 3.44,
      "sure": 11.9,
      "begeni": 13,
      "yorum": 0,
@@ -525,16 +509,16 @@
   },
   {
    "video": "s09_roma_yol.mp4",
-   "ad": "Roma Yolları (pilot)",
+   "ad": "Roma Yolları",
    "toplam": 1375,
-   "kat": 1.13,
+   "kat": 3.42,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 1375,
-     "kat": 1.13,
+     "kat": 3.42,
      "sure": 15.7,
-     "begeni": 13,
+     "begeni": 12,
      "yorum": 0,
      "gonderme": 2,
      "kaydetme": 3,
@@ -543,34 +527,15 @@
    ]
   },
   {
-   "video": "v3_plaka.mp4",
-   "ad": "Plaka",
-   "toplam": 482,
-   "kat": 1.1,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 482,
-     "kat": 1.1,
-     "sure": 12.2,
-     "begeni": 2,
-     "yorum": 1,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-12 13:44"
-    }
-   ]
-  },
-  {
    "video": "v11_kizkulesi.mp4",
-   "ad": "v11_kizkulesi",
-   "toplam": 1308,
-   "kat": 1.07,
+   "ad": "Kız Kulesi'nin Gerçek Tarihi",
+   "toplam": 1309,
+   "kat": 3.26,
    "paylasim": [
     {
      "hesap": "merak",
-     "izlenme": 1308,
-     "kat": 1.07,
+     "izlenme": 1309,
+     "kat": 3.26,
      "sure": 21.4,
      "begeni": 9,
      "yorum": 0,
@@ -584,12 +549,12 @@
    "video": "v7_statik.mp4",
    "ad": "Statik",
    "toplam": 1289,
-   "kat": 1.06,
+   "kat": 3.21,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 1289,
-     "kat": 1.06,
+     "kat": 3.21,
      "sure": 8.6,
      "begeni": 6,
      "yorum": 0,
@@ -600,15 +565,34 @@
    ]
   },
   {
+   "video": "Çakarta'nın gizemi 🔍",
+   "ad": "Çakarta'nın gizemi 🔍",
+   "toplam": 1329,
+   "kat": 3.21,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 1329,
+     "kat": 3.21,
+     "sure": 12.2,
+     "begeni": 16,
+     "yorum": 0,
+     "gonderme": 8,
+     "kaydetme": 4,
+     "tarih": "2026-12-13 12:27"
+    }
+   ]
+  },
+  {
    "video": "v3_hickirik.mp4",
    "ad": "Hıçkırık",
    "toplam": 1279,
-   "kat": 1.05,
+   "kat": 3.18,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 1279,
-     "kat": 1.05,
+     "kat": 3.18,
      "sure": 8.5,
      "begeni": 4,
      "yorum": 0,
@@ -619,72 +603,15 @@
    ]
   },
   {
-   "video": "v7_fren.mp4",
-   "ad": "Fren",
-   "toplam": 164,
-   "kat": 1.04,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 164,
-     "kat": 1.04,
-     "sure": 10.1,
-     "begeni": 1,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-08 12:03"
-    }
-   ]
-  },
-  {
-   "video": "s07_kare_bayrak.mp4",
-   "ad": "Kare Bayrak",
-   "toplam": 447,
-   "kat": 1.02,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 447,
-     "kat": 1.02,
-     "sure": 13.3,
-     "begeni": 4,
-     "yorum": 0,
-     "gonderme": 1,
-     "kaydetme": 0,
-     "tarih": "2026-12-12 18:16"
-    }
-   ]
-  },
-  {
-   "video": "rnd8_kule.mp4",
-   "ad": "Karşı Kule",
-   "toplam": 159,
-   "kat": 1.01,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 159,
-     "kat": 1.01,
-     "sure": 10.9,
-     "begeni": 0,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-19 13:57"
-    }
-   ]
-  },
-  {
    "video": "s02_ipek.mp4",
    "ad": "İpek Yolu",
    "toplam": 1239,
-   "kat": 1.01,
+   "kat": 3.08,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 1239,
-     "kat": 1.01,
+     "kat": 3.08,
      "sure": 12.8,
      "begeni": 5,
      "yorum": 0,
@@ -695,21 +622,21 @@
    ]
   },
   {
-   "video": "Karıncalar yolunu nasıl buluyor? 🐜",
-   "ad": "Karıncalar yolunu nasıl buluyor? 🐜",
-   "toplam": 439,
-   "kat": 1.0,
+   "video": "s20_yesil_duvar.mp4",
+   "ad": "Büyük Yeşil Duvar",
+   "toplam": 1262,
+   "kat": 3.04,
    "paylasim": [
     {
      "hesap": "gizli",
-     "izlenme": 439,
-     "kat": 1.0,
-     "sure": 9.9,
-     "begeni": 5,
+     "izlenme": 1262,
+     "kat": 3.04,
+     "sure": 13.0,
+     "begeni": 22,
      "yorum": 0,
      "gonderme": 0,
      "kaydetme": 1,
-     "tarih": "2026-12-17 12:42"
+     "tarih": "2026-12-13 18:12"
     }
    ]
   },
@@ -717,12 +644,12 @@
    "video": "v4_bugu.mp4",
    "ad": "Buğu",
    "toplam": 1221,
-   "kat": 1.0,
+   "kat": 3.04,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 1221,
-     "kat": 1.0,
+     "kat": 3.04,
      "sure": 9.1,
      "begeni": 5,
      "yorum": 0,
@@ -733,15 +660,341 @@
    ]
   },
   {
-   "video": "v10_buzul.mp4",
-   "ad": "buzul",
-   "toplam": 411,
-   "kat": 0.94,
+   "video": "rnd8_sokak.mp4",
+   "ad": "1994 Sokağı",
+   "toplam": 1213,
+   "kat": 3.02,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 1213,
+     "kat": 3.02,
+     "sure": 12.7,
+     "begeni": 11,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-21 12:07"
+    }
+   ]
+  },
+  {
+   "video": "fon_tir.mp4",
+   "ad": "826 Milyar Kaç Tır Eder?",
+   "toplam": 450,
+   "kat": 2.75,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 450,
+     "kat": 2.75,
+     "sure": 32.8,
+     "begeni": 10,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-25 20:19"
+    }
+   ]
+  },
+  {
+   "video": "rnd3_kapidaki_paket.mp4",
+   "ad": "Kapıdaki Paket",
+   "toplam": 1007,
+   "kat": 2.5,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 1007,
+     "kat": 2.5,
+     "sure": 20.0,
+     "begeni": 14,
+     "yorum": 46,
+     "gonderme": 6,
+     "kaydetme": 6,
+     "tarih": "2026-12-17 13:42"
+    }
+   ]
+  },
+  {
+   "video": "s01_sealand.mp4",
+   "ad": "Sealand - Denizdeki Ülke",
+   "toplam": 350,
+   "kat": 2.14,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 350,
+     "kat": 2.14,
+     "sure": 14.2,
+     "begeni": 3,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-14 13:16"
+    }
+   ]
+  },
+  {
+   "video": "s08_olu_deniz.mp4",
+   "ad": "Ölü Deniz",
+   "toplam": 793,
+   "kat": 1.91,
    "paylasim": [
     {
      "hesap": "gizli",
-     "izlenme": 411,
-     "kat": 0.94,
+     "izlenme": 793,
+     "kat": 1.91,
+     "sure": 16.4,
+     "begeni": 10,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-11 13:54"
+    }
+   ]
+  },
+  {
+   "video": "v7_pencere.mp4",
+   "ad": "Pencere",
+   "toplam": 1277,
+   "kat": 1.65,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 1218,
+     "kat": 2.94,
+     "sure": 8.3,
+     "begeni": 6,
+     "yorum": 0,
+     "gonderme": 1,
+     "kaydetme": 0,
+     "tarih": "2026-12-11 20:20"
+    },
+    {
+     "hesap": "bunu",
+     "izlenme": 59,
+     "kat": 0.36,
+     "sure": 10.8,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-21 21:20"
+    }
+   ]
+  },
+  {
+   "video": "v8_kaime.mp4",
+   "ad": "Kaime",
+   "toplam": 596,
+   "kat": 1.56,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 448,
+     "kat": 2.74,
+     "sure": 17.2,
+     "begeni": 3,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-08 21:09"
+    },
+    {
+     "hesap": "merak",
+     "izlenme": 148,
+     "kat": 0.37,
+     "sure": 15.6,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-22 21:17"
+    }
+   ]
+  },
+  {
+   "video": "v12_yanki.mp4",
+   "ad": "Boş Salonda Ses Neden Yankılanır",
+   "toplam": 231,
+   "kat": 1.41,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 231,
+     "kat": 1.41,
+     "sure": 4.3,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-21 11:57"
+    }
+   ]
+  },
+  {
+   "video": "Tabelada \"son durak\" yazıyordu ama sen yeni binmiştin… 🚌",
+   "ad": "Tabelada \"son durak\" yazıyordu ama sen yeni binmiştin… 🚌",
+   "toplam": 213,
+   "kat": 1.3,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 213,
+     "kat": 1.3,
+     "sure": 12.7,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 2,
+     "kaydetme": 1,
+     "tarih": "2026-12-16 11:42"
+    }
+   ]
+  },
+  {
+   "video": "kedi.mp4",
+   "ad": "Kediler Ayak Üstü",
+   "toplam": 202,
+   "kat": 1.24,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 202,
+     "kat": 1.24,
+     "sure": 6.0,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-16 20:26"
+    }
+   ]
+  },
+  {
+   "video": "v3_plaka.mp4",
+   "ad": "Plaka",
+   "toplam": 482,
+   "kat": 1.16,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 482,
+     "kat": 1.16,
+     "sure": 12.2,
+     "begeni": 2,
+     "yorum": 1,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-12 13:44"
+    }
+   ]
+  },
+  {
+   "video": "v7_kil.mp4",
+   "ad": "Kıl",
+   "toplam": 187,
+   "kat": 1.14,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 187,
+     "kat": 1.14,
+     "sure": 9.9,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-17 19:29"
+    }
+   ]
+  },
+  {
+   "video": "s07_kare_bayrak.mp4",
+   "ad": "Kare Bayrak",
+   "toplam": 447,
+   "kat": 1.08,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 447,
+     "kat": 1.08,
+     "sure": 13.3,
+     "begeni": 4,
+     "yorum": 0,
+     "gonderme": 1,
+     "kaydetme": 0,
+     "tarih": "2026-12-12 18:16"
+    }
+   ]
+  },
+  {
+   "video": "Karıncalar yolunu nasıl buluyor? 🐜",
+   "ad": "Karıncalar yolunu nasıl buluyor? 🐜",
+   "toplam": 440,
+   "kat": 1.06,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 440,
+     "kat": 1.06,
+     "sure": 9.9,
+     "begeni": 5,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 1,
+     "tarih": "2026-12-17 12:42"
+    }
+   ]
+  },
+  {
+   "video": "rnd10_sinema.mp4",
+   "ad": "Boş Sinema",
+   "toplam": 402,
+   "kat": 1.0,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 402,
+     "kat": 1.0,
+     "sure": 9.6,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-24 11:56"
+    }
+   ]
+  },
+  {
+   "video": "rnd8_kule.mp4",
+   "ad": "Karşı Kule",
+   "toplam": 163,
+   "kat": 1.0,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 163,
+     "kat": 1.0,
+     "sure": 11.1,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-19 13:57"
+    }
+   ]
+  },
+  {
+   "video": "v10_buzul.mp4",
+   "ad": "Bütün Buzullar Erirse",
+   "toplam": 415,
+   "kat": 1.0,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 415,
+     "kat": 1.0,
      "sure": 11.4,
      "begeni": 0,
      "yorum": 0,
@@ -755,12 +1008,12 @@
    "video": "s04_iskenderiye.mp4",
    "ad": "İskenderiye Kütüphanesi",
    "toplam": 414,
-   "kat": 0.94,
+   "kat": 1.0,
    "paylasim": [
     {
      "hesap": "gizli",
      "izlenme": 414,
-     "kat": 0.94,
+     "kat": 1.0,
      "sure": 14.5,
      "begeni": 4,
      "yorum": 2,
@@ -771,15 +1024,34 @@
    ]
   },
   {
+   "video": "v7_fren.mp4",
+   "ad": "Fren",
+   "toplam": 164,
+   "kat": 1.0,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 164,
+     "kat": 1.0,
+     "sure": 10.1,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-08 12:03"
+    }
+   ]
+  },
+  {
    "video": "s17_atlantis.mp4",
    "ad": "Atlantis",
    "toplam": 146,
-   "kat": 0.92,
+   "kat": 0.89,
    "paylasim": [
     {
      "hesap": "bunu",
      "izlenme": 146,
-     "kat": 0.92,
+     "kat": 0.89,
      "sure": 8.8,
      "begeni": 1,
      "yorum": 0,
@@ -790,16 +1062,54 @@
    ]
   },
   {
-   "video": "v4_kar.mp4",
-   "ad": "Kar (araba)",
-   "toplam": 140,
-   "kat": 0.89,
+   "video": "v4_antifriz.mp4",
+   "ad": "Antifriz",
+   "toplam": 365,
+   "kat": 0.88,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 365,
+     "kat": 0.88,
+     "sure": 6.7,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 1,
+     "kaydetme": 1,
+     "tarih": "2026-12-18 12:09"
+    }
+   ]
+  },
+  {
+   "video": "rnd7_vasiyet.mp4",
+   "ad": "Vasiyet",
+   "toplam": 141,
+   "kat": 0.86,
    "paylasim": [
     {
      "hesap": "bunu",
-     "izlenme": 140,
-     "kat": 0.89,
-     "sure": 4.4,
+     "izlenme": 141,
+     "kat": 0.86,
+     "sure": 66.3,
+     "begeni": 2,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-24 12:19"
+    }
+   ]
+  },
+  {
+   "video": "v4_kar.mp4",
+   "ad": "Kar Tanesi Neden 6 Köşeli",
+   "toplam": 141,
+   "kat": 0.86,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 141,
+     "kat": 0.86,
+     "sure": 4.5,
      "begeni": 0,
      "yorum": 0,
      "gonderme": 0,
@@ -811,13 +1121,13 @@
   {
    "video": "v7_hipnoz.mp4",
    "ad": "Hipnoz",
-   "toplam": 139,
-   "kat": 0.88,
+   "toplam": 140,
+   "kat": 0.86,
    "paylasim": [
     {
      "hesap": "bunu",
-     "izlenme": 139,
-     "kat": 0.88,
+     "izlenme": 140,
+     "kat": 0.86,
      "sure": 8.4,
      "begeni": 1,
      "yorum": 0,
@@ -828,16 +1138,35 @@
    ]
   },
   {
-   "video": "s13_takimyildiz.mp4",
-   "ad": "Takımyıldız",
-   "toplam": 132,
-   "kat": 0.84,
+   "video": "v3_kalem.mp4",
+   "ad": "Kurşun Kalemde Kurşun Yok",
+   "toplam": 139,
+   "kat": 0.85,
    "paylasim": [
     {
      "hesap": "bunu",
-     "izlenme": 132,
-     "kat": 0.84,
+     "izlenme": 139,
+     "kat": 0.85,
      "sure": 10.5,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-22 11:35"
+    }
+   ]
+  },
+  {
+   "video": "s13_takimyildiz.mp4",
+   "ad": "Takımyıldız",
+   "toplam": 134,
+   "kat": 0.82,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 134,
+     "kat": 0.82,
+     "sure": 10.9,
      "begeni": 0,
      "yorum": 0,
      "gonderme": 0,
@@ -847,83 +1176,45 @@
    ]
   },
   {
-   "video": "v4_antifriz.mp4",
-   "ad": "Antifriz",
-   "toplam": 363,
-   "kat": 0.83,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 363,
-     "kat": 0.83,
-     "sure": 6.7,
-     "begeni": 1,
-     "yorum": 0,
-     "gonderme": 1,
-     "kaydetme": 1,
-     "tarih": "2026-12-18 12:09"
-    }
-   ]
-  },
-  {
-   "video": "rnd3_kapidaki_paket.mp4",
-   "ad": "Kapıdaki Paket",
-   "toplam": 1006,
-   "kat": 0.82,
-   "paylasim": [
-    {
-     "hesap": "merak",
-     "izlenme": 1006,
-     "kat": 0.82,
-     "sure": 20.0,
-     "begeni": 14,
-     "yorum": 46,
-     "gonderme": 6,
-     "kaydetme": 6,
-     "tarih": "2026-12-17 13:42"
-    }
-   ]
-  },
-  {
    "video": "v7_bal.mp4",
    "ad": "Bal",
-   "toplam": 342,
-   "kat": 0.61,
+   "toplam": 349,
+   "kat": 0.76,
    "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 177,
+     "kat": 1.08,
+     "sure": 8.8,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-19 17:12"
+    },
     {
      "hesap": "merak",
      "izlenme": 172,
-     "kat": 0.14,
+     "kat": 0.43,
      "sure": 8.8,
      "begeni": 2,
      "yorum": 0,
      "gonderme": 0,
      "kaydetme": 1,
      "tarih": "2026-12-08 21:07"
-    },
-    {
-     "hesap": "bunu",
-     "izlenme": 170,
-     "kat": 1.08,
-     "sure": 8.6,
-     "begeni": 1,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-19 17:12"
     }
    ]
   },
   {
    "video": "s12_kagit_para.mp4",
    "ad": "Kağıt Para",
-   "toplam": 354,
-   "kat": 0.57,
+   "toplam": 357,
+   "kat": 0.73,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 197,
-     "kat": 0.16,
+     "kat": 0.49,
      "sure": 14.4,
      "begeni": 1,
      "yorum": 0,
@@ -933,9 +1224,9 @@
     },
     {
      "hesap": "bunu",
-     "izlenme": 157,
-     "kat": 0.99,
-     "sure": 13.0,
+     "izlenme": 160,
+     "kat": 0.98,
+     "sure": 13.6,
      "begeni": 1,
      "yorum": 0,
      "gonderme": 0,
@@ -945,45 +1236,94 @@
    ]
   },
   {
-   "video": "v3_fermuar.mp4",
-   "ad": "Fermuar",
-   "toplam": 290,
-   "kat": 0.52,
+   "video": "v4_turbo.mp4",
+   "ad": "Turbo",
+   "toplam": 304,
+   "kat": 0.65,
    "paylasim": [
     {
-     "hesap": "merak",
-     "izlenme": 146,
-     "kat": 0.12,
-     "sure": 31.8,
+     "hesap": "gizli",
+     "izlenme": 154,
+     "kat": 0.37,
+     "sure": 7.6,
+     "begeni": 3,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-15 20:17"
+    },
+    {
+     "hesap": "bunu",
+     "izlenme": 150,
+     "kat": 0.92,
+     "sure": 9.8,
      "begeni": 0,
      "yorum": 0,
      "gonderme": 0,
      "kaydetme": 0,
-     "tarih": "2026-12-13 12:25"
-    },
+     "tarih": "2026-12-23 12:21"
+    }
+   ]
+  },
+  {
+   "video": "v3_fermuar.mp4",
+   "ad": "Fermuar",
+   "toplam": 292,
+   "kat": 0.62,
+   "paylasim": [
     {
      "hesap": "bunu",
-     "izlenme": 144,
-     "kat": 0.91,
+     "izlenme": 146,
+     "kat": 0.89,
      "sure": 6.4,
      "begeni": 1,
      "yorum": 0,
      "gonderme": 0,
      "kaydetme": 0,
      "tarih": "2026-12-18 11:53"
+    },
+    {
+     "hesap": "merak",
+     "izlenme": 146,
+     "kat": 0.36,
+     "sure": 31.8,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-13 12:25"
+    }
+   ]
+  },
+  {
+   "video": "v16_akil_b2.mp4",
+   "ad": "Akıl Okuyan Gün · B2",
+   "toplam": 185,
+   "kat": 0.45,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 185,
+     "kat": 0.45,
+     "sure": 9.0,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-22 21:16"
     }
    ]
   },
   {
    "video": "v6_canta.mp4",
-   "ad": "Çanta",
+   "ad": "Kapıdaki Çanta · B1",
    "toplam": 183,
-   "kat": 0.42,
+   "kat": 0.44,
    "paylasim": [
     {
      "hesap": "gizli",
      "izlenme": 183,
-     "kat": 0.42,
+     "kat": 0.44,
      "sure": 10.9,
      "begeni": 2,
      "yorum": 0,
@@ -994,216 +1334,15 @@
    ]
   },
   {
-   "video": "v4_lastik.mp4",
-   "ad": "Lastik",
-   "toplam": 171,
-   "kat": 0.39,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 171,
-     "kat": 0.39,
-     "sure": 10.3,
-     "begeni": 2,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 1,
-     "tarih": "2026-12-08 12:04"
-    }
-   ]
-  },
-  {
-   "video": "v3_kahve.mp4",
-   "ad": "Kahve",
-   "toplam": 58,
-   "kat": 0.37,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 58,
-     "kat": 0.37,
-     "sure": 3.9,
-     "begeni": 0,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-07 12:31"
-    }
-   ]
-  },
-  {
-   "video": "gece2.mp4",
-   "ad": "Gece 03:00 Bölüm 2",
-   "toplam": 157,
-   "kat": 0.36,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 157,
-     "kat": 0.36,
-     "sure": 9.6,
-     "begeni": 2,
-     "yorum": 1,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-08 21:04"
-    }
-   ]
-  },
-  {
-   "video": "v4_turbo.mp4",
-   "ad": "Turbo",
-   "toplam": 154,
-   "kat": 0.35,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 154,
-     "kat": 0.35,
-     "sure": 7.6,
-     "begeni": 3,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-15 20:17"
-    }
-   ]
-  },
-  {
-   "video": "v9_tarih_yeralti.mp4",
-   "ad": "Yeraltı şehri",
-   "toplam": 146,
-   "kat": 0.33,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 146,
-     "kat": 0.33,
-     "sure": 15.4,
-     "begeni": 1,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-15 13:16"
-    }
-   ]
-  },
-  {
-   "video": "7 yılda bir vücut yenileniyor efsanesi doğru mu? 🧬",
-   "ad": "7 yılda bir vücut yenileniyor efsanesi doğru mu? 🧬",
-   "toplam": 141,
-   "kat": 0.32,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 141,
-     "kat": 0.32,
-     "sure": 9.2,
-     "begeni": 1,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-19 19:53"
-    }
-   ]
-  },
-  {
-   "video": "v3_kelime.mp4",
-   "ad": "Kelime",
-   "toplam": 51,
-   "kat": 0.32,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 51,
-     "kat": 0.32,
-     "sure": 7.9,
-     "begeni": 1,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-14 18:47"
-    }
-   ]
-  },
-  {
-   "video": "Herkesin aklından geçeni duysan ne yapardın? 🧠",
-   "ad": "Herkesin aklından geçeni duysan ne yapardın? 🧠",
-   "toplam": 135,
-   "kat": 0.31,
-   "paylasim": [
-    {
-     "hesap": "gizli",
-     "izlenme": 135,
-     "kat": 0.31,
-     "sure": 10.8,
-     "begeni": 0,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-16 11:21"
-    }
-   ]
-  },
-  {
-   "video": "v7_buzdolabi.mp4",
-   "ad": "Buzdolabı",
-   "toplam": 33,
-   "kat": 0.21,
-   "paylasim": [
-    {
-     "hesap": "bunu",
-     "izlenme": 33,
-     "kat": 0.21,
-     "sure": 4.1,
-     "begeni": 0,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-12 19:56"
-    }
-   ]
-  },
-  {
-   "video": "v9_kripto_cuzdan.mp4",
-   "ad": "Dedemin şifreli cüzdanı B1",
-   "toplam": 273,
-   "kat": 0.2,
-   "paylasim": [
-    {
-     "hesap": "merak",
-     "izlenme": 148,
-     "kat": 0.12,
-     "sure": 6.2,
-     "begeni": 1,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-10 21:12"
-    },
-    {
-     "hesap": "gizli",
-     "izlenme": 125,
-     "kat": 0.28,
-     "sure": 9.2,
-     "begeni": 0,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-16 20:25"
-    }
-   ]
-  },
-  {
    "video": "v4_abs.mp4",
    "ad": "ABS",
    "toplam": 170,
-   "kat": 0.14,
+   "kat": 0.42,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 170,
-     "kat": 0.14,
+     "kat": 0.42,
      "sure": 9.2,
      "begeni": 2,
      "yorum": 0,
@@ -1214,59 +1353,78 @@
    ]
   },
   {
-   "video": "v4_f1.mp4",
-   "ad": "Formula 1",
-   "toplam": 144,
-   "kat": 0.12,
+   "video": "fon_masa.mp4",
+   "ad": "826 Milyar: Hesap Makinesi",
+   "toplam": 172,
+   "kat": 0.41,
    "paylasim": [
     {
-     "hesap": "merak",
-     "izlenme": 144,
-     "kat": 0.12,
-     "sure": 13.0,
-     "begeni": 1,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-20 17:44"
-    }
-   ]
-  },
-  {
-   "video": "s14_tambora.mp4",
-   "ad": "Tambora - Yazsız Yıl",
-   "toplam": 142,
-   "kat": 0.12,
-   "paylasim": [
-    {
-     "hesap": "merak",
-     "izlenme": 142,
-     "kat": 0.12,
-     "sure": 6.5,
-     "begeni": 1,
-     "yorum": 0,
-     "gonderme": 0,
-     "kaydetme": 0,
-     "tarih": "2026-12-12 11:06"
-    }
-   ]
-  },
-  {
-   "video": "v7_benzinlik.mp4",
-   "ad": "Benzinlik",
-   "toplam": 141,
-   "kat": 0.12,
-   "paylasim": [
-    {
-     "hesap": "merak",
-     "izlenme": 141,
-     "kat": 0.12,
-     "sure": 7.2,
+     "hesap": "gizli",
+     "izlenme": 172,
+     "kat": 0.41,
+     "sure": 83.3,
      "begeni": 0,
      "yorum": 0,
      "gonderme": 0,
      "kaydetme": 0,
-     "tarih": "2026-12-11 12:56"
+     "tarih": "2026-12-25 20:13"
+    }
+   ]
+  },
+  {
+   "video": "v4_lastik.mp4",
+   "ad": "Kış Lastiği Nasıl Tutunur",
+   "toplam": 171,
+   "kat": 0.41,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 171,
+     "kat": 0.41,
+     "sure": 10.3,
+     "begeni": 2,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 1,
+     "tarih": "2026-12-08 12:04"
+    }
+   ]
+  },
+  {
+   "video": "fon_kupur.mp4",
+   "ad": "826 Milyar: Baskı Grafik",
+   "toplam": 155,
+   "kat": 0.39,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 155,
+     "kat": 0.39,
+     "sure": 18.6,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 1,
+     "tarih": "2026-12-25 20:09"
+    }
+   ]
+  },
+  {
+   "video": "gece2.mp4",
+   "ad": "Gece 03:00 Bölüm 2",
+   "toplam": 157,
+   "kat": 0.38,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 157,
+     "kat": 0.38,
+     "sure": 9.6,
+     "begeni": 2,
+     "yorum": 1,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-08 21:04"
     }
    ]
   },
@@ -1274,12 +1432,12 @@
    "video": "v4_aku.mp4",
    "ad": "Akü",
    "toplam": 150,
-   "kat": 0.12,
+   "kat": 0.37,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 150,
-     "kat": 0.12,
+     "kat": 0.37,
      "sure": 5.1,
      "begeni": 0,
      "yorum": 0,
@@ -1290,21 +1448,274 @@
    ]
   },
   {
-   "video": "s15_nil.mp4",
-   "ad": "Nil Nehrinin Kaynağı",
-   "toplam": 130,
-   "kat": 0.11,
+   "video": "v4_f1.mp4",
+   "ad": "Formula 1 Aracı Tavanda Gider mi",
+   "toplam": 144,
+   "kat": 0.36,
    "paylasim": [
     {
      "hesap": "merak",
-     "izlenme": 130,
-     "kat": 0.11,
-     "sure": 5.4,
+     "izlenme": 144,
+     "kat": 0.36,
+     "sure": 13.0,
      "begeni": 1,
      "yorum": 0,
      "gonderme": 0,
      "kaydetme": 0,
-     "tarih": "2026-12-11 19:34"
+     "tarih": "2026-12-20 17:44"
+    }
+   ]
+  },
+  {
+   "video": "v12_sessiz.mp4",
+   "ad": "Dünyanın En Sessiz Odaları",
+   "toplam": 289,
+   "kat": 0.35,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 154,
+     "kat": 0.38,
+     "sure": 9.7,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 1,
+     "tarih": "2026-12-22 11:32"
+    },
+    {
+     "hesap": "gizli",
+     "izlenme": 135,
+     "kat": 0.33,
+     "sure": 8.2,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-22 12:08"
+    }
+   ]
+  },
+  {
+   "video": "7 yılda bir vücut yenileniyor efsanesi doğru mu? 🧬",
+   "ad": "7 yılda bir vücut yenileniyor efsanesi doğru mu? 🧬",
+   "toplam": 144,
+   "kat": 0.35,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 144,
+     "kat": 0.35,
+     "sure": 9.3,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-19 19:53"
+    }
+   ]
+  },
+  {
+   "video": "v9_tarih_yeralti.mp4",
+   "ad": "Yeraltı şehri",
+   "toplam": 146,
+   "kat": 0.35,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 146,
+     "kat": 0.35,
+     "sure": 15.3,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-15 13:16"
+    }
+   ]
+  },
+  {
+   "video": "v3_kahve.mp4",
+   "ad": "Türk Kahvesinin Yolculuğu",
+   "toplam": 58,
+   "kat": 0.35,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 58,
+     "kat": 0.35,
+     "sure": 3.9,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-07 12:31"
+    }
+   ]
+  },
+  {
+   "video": "v7_benzinlik.mp4",
+   "ad": "Benzinlik",
+   "toplam": 141,
+   "kat": 0.35,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 141,
+     "kat": 0.35,
+     "sure": 7.2,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-11 12:56"
+    }
+   ]
+  },
+  {
+   "video": "v12_mesaj.mp4",
+   "ad": "Mesajın Nasıl Gidiyor",
+   "toplam": 137,
+   "kat": 0.33,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 137,
+     "kat": 0.33,
+     "sure": 5.6,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 2,
+     "kaydetme": 0,
+     "tarih": "2026-12-23 11:37"
+    }
+   ]
+  },
+  {
+   "video": "v9_kripto_cuzdan.mp4",
+   "ad": "Dedemin şifreli cüzdanı B1",
+   "toplam": 274,
+   "kat": 0.33,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 148,
+     "kat": 0.37,
+     "sure": 6.2,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-10 21:12"
+    },
+    {
+     "hesap": "gizli",
+     "izlenme": 126,
+     "kat": 0.3,
+     "sure": 9.1,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-16 20:25"
+    }
+   ]
+  },
+  {
+   "video": "Herkesin aklından geçeni duysan ne yapardın? 🧠",
+   "ad": "Herkesin aklından geçeni duysan ne yapardın? 🧠",
+   "toplam": 135,
+   "kat": 0.33,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 135,
+     "kat": 0.33,
+     "sure": 10.7,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-16 11:21"
+    }
+   ]
+  },
+  {
+   "video": "s14_tambora.mp4",
+   "ad": "Tambora - Yazsız Yıl",
+   "toplam": 262,
+   "kat": 0.32,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 142,
+     "kat": 0.35,
+     "sure": 6.5,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-12 11:06"
+    },
+    {
+     "hesap": "gizli",
+     "izlenme": 120,
+     "kat": 0.29,
+     "sure": 9.5,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-24 12:25"
+    }
+   ]
+  },
+  {
+   "video": "rnd5_otel_havuzu.mp4",
+   "ad": "Otel Havuzu",
+   "toplam": 130,
+   "kat": 0.32,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 130,
+     "kat": 0.32,
+     "sure": 14.3,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-23 10:09"
+    }
+   ]
+  },
+  {
+   "video": "s25_kehribar_odasi.mp4",
+   "ad": "Kehribar Odası",
+   "toplam": 260,
+   "kat": 0.32,
+   "paylasim": [
+    {
+     "hesap": "gizli",
+     "izlenme": 138,
+     "kat": 0.33,
+     "sure": 9.6,
+     "begeni": 2,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-21 12:11"
+    },
+    {
+     "hesap": "merak",
+     "izlenme": 122,
+     "kat": 0.3,
+     "sure": 7.3,
+     "begeni": 2,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-21 21:18"
     }
    ]
   },
@@ -1312,12 +1723,12 @@
    "video": "Dünyanın en ücra adası: Tristan da Cunha 🏝️",
    "ad": "Dünyanın en ücra adası: Tristan da Cunha 🏝️",
    "toplam": 127,
-   "kat": 0.1,
+   "kat": 0.32,
    "paylasim": [
     {
      "hesap": "merak",
      "izlenme": 127,
-     "kat": 0.1,
+     "kat": 0.32,
      "sure": 4.4,
      "begeni": 1,
      "yorum": 0,
@@ -1328,16 +1739,73 @@
    ]
   },
   {
-   "video": "v12_kar_b2.mp4",
-   "ad": "Karda Kalan Okul Otobüsü · B2",
-   "toplam": 9,
-   "kat": 0.06,
+   "video": "s15_nil.mp4",
+   "ad": "Nil Nehrinin Kaynağı",
+   "toplam": 130,
+   "kat": 0.32,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 130,
+     "kat": 0.32,
+     "sure": 5.4,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-11 19:34"
+    }
+   ]
+  },
+  {
+   "video": "v3_kelime.mp4",
+   "ad": "En Uzun Türkçe Kelimeyi Oku",
+   "toplam": 52,
+   "kat": 0.32,
    "paylasim": [
     {
      "hesap": "bunu",
-     "izlenme": 9,
-     "kat": 0.06,
-     "sure": 8.9,
+     "izlenme": 52,
+     "kat": 0.32,
+     "sure": 7.8,
+     "begeni": 1,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-14 18:47"
+    }
+   ]
+  },
+  {
+   "video": "v7_buzdolabi.mp4",
+   "ad": "Buzdolabı",
+   "toplam": 34,
+   "kat": 0.21,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 34,
+     "kat": 0.21,
+     "sure": 4.0,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-12 19:56"
+    }
+   ]
+  },
+  {
+   "video": "v12_kar_b2.mp4",
+   "ad": "Karda Kalan Okul Otobüsü · B2",
+   "toplam": 16,
+   "kat": 0.1,
+   "paylasim": [
+    {
+     "hesap": "bunu",
+     "izlenme": 16,
+     "kat": 0.1,
+     "sure": 9.7,
      "begeni": 0,
      "yorum": 0,
      "gonderme": 0,
@@ -1347,8 +1815,27 @@
    ]
   },
   {
+   "video": "v12_karinca.mp4",
+   "ad": "Bir Karıncanın Gözünden",
+   "toplam": 5,
+   "kat": 0.01,
+   "paylasim": [
+    {
+     "hesap": "merak",
+     "izlenme": 5,
+     "kat": 0.01,
+     "sure": 12.2,
+     "begeni": 0,
+     "yorum": 0,
+     "gonderme": 0,
+     "kaydetme": 0,
+     "tarih": "2026-12-23 21:24"
+    }
+   ]
+  },
+  {
    "video": "v10_kar_b1.mp4",
-   "ad": "Kar B1",
+   "ad": "Karda Kalan Okul Otobüsü · B1",
    "toplam": 2,
    "kat": 0.01,
    "paylasim": [
