@@ -1,4 +1,4 @@
-"""3 insta hesabi: Buffer <-> plan.csv esitle, kanal basina 10 planliya tamamla (gunde 1: AKSAM 19-22 arasi rastgele, oglene planli olanlari da aksama ceker; gunde 2+ planli varsa fazlasini siler).
+"""3 insta hesabi: Buffer <-> plan.csv esitle, kanal basina 10 planliya tamamla (gunde 1: 17:30-20:30 arasi rastgele, aralik disindaki planlilari da icine ceker; gunde 2+ planli varsa fazlasini siler).
 MODE=probe: sema yazdirir. MODE=dry: yapacagini yazar. MODE=live: planlar. Buffer GraphQL semasi dogrulanmadi: ilk calistirmada probe/dry bak."""
 import csv, io, json, os, random, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -7,7 +7,8 @@ TOKEN = os.environ["BUFFER_TOKEN_INSTA"]; API = os.environ.get("BUFFER_API", "ht
 CH = {2: "6b1652f05ead0a865d4062ac", 3: "6b16533b5ead0a865d4064c9", 4: "6b1653855ead0a865d40671a"}
 AYLAR = ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"]
 SKIP = {"test_paralel.mp4"}
-AKSAM = (19, 22)  # kullanici karari, 24.12.2026
+def aksam(g): return g.replace(hour=17, minute=30, second=0, microsecond=0) + timedelta(minutes=random.randint(0, 175))  # 17:30-20:25 karisik (kullanici, 29.12.2026: 20:30'u gecmesin)
+def uygun(d): return "17:30" <= f"{d:%H:%M}" <= "20:30"
 RAW = "https://raw.githubusercontent.com/SNEYVER42/randomania-videos/main/final/"
 
 def gql(q, v=None, soft=False):
@@ -34,7 +35,6 @@ def posts(ch):
         if not d["pageInfo"]["hasNextPage"]: return out
         after = d["pageInfo"]["endCursor"]
 
-SAAT = json.load(open("paylasim/saatler_insta.json")) if os.path.exists("paylasim/saatler_insta.json") else {}
 raw = open("paylasim/plan.csv", encoding="utf-8-sig").read()
 import subprocess
 FINAL = set(subprocess.check_output(["git","ls-tree","--name-only","HEAD","final/"],text=True).replace("final/","").split())
@@ -59,8 +59,8 @@ for c, ch in CH.items():
     for p in sorted((p for p in ps if p["status"] == "scheduled"), key=lambda p: p["dueAt"]):
         dt = datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR)
         if dt.date() not in gun:
-            y = dt.replace(hour=random.randint(AKSAM[0], AKSAM[1] - 1), minute=random.randint(0, 59))
-            if not AKSAM[0] <= dt.hour < AKSAM[1] and y > now + timedelta(minutes=15):
+            y = aksam(dt)
+            if not uygun(dt) and y > now + timedelta(minutes=15):
                 print(f"[{MODE}] kanal{c} saat {dt:%Y-%m-%d %H:%M} -> {y:%H:%M}")
                 if MODE == "live":
                     s = gql('mutation($i:EditPostInput!){editPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"id": p["id"], "mode": "customScheduled", "dueAt": y.isoformat()}})["editPost"]
@@ -85,16 +85,8 @@ for c, ch in CH.items():
     stock = [r for r in body if r[c] == "sırada" and r[1] in FINAL and r[1] not in SKIP and r[1] not in used]
     random.shuffle(stock); last_cat = None; day = now.replace(hour=0, minute=0, second=0, microsecond=0)
     while need > 0 and stock and day < now + timedelta(days=30):
-        for lo, hi in (AKSAM,):
-            if need <= 0 or day.date() in gun: break
-            if any(s.date() == day.date() and lo <= s.hour < hi for s in sched): continue
-            for _ in range(20):
-                iyi = [k for k in SAAT.get("en_iyi", []) if lo <= int(k[:2]) < hi]
-                if SAAT.get("hazir") and iyi and random.random() < 0.8:  # %80 en iyi dilim, %20 deneme
-                    h, m = map(int, random.choice(iyi).split(":")); due = day.replace(hour=h, minute=m + random.randint(0, 29))
-                else: due = day.replace(hour=random.randint(lo, hi - 1), minute=random.randint(0, 59))
-                if due > now + timedelta(minutes=15) and all(abs((due - s).total_seconds()) > 1800 for s in sched): break
-            else: continue
+        due = aksam(day)
+        if day.date() not in gun and due > now + timedelta(minutes=15):
             i = next((k for k, r in enumerate(stock) if r[1].split("_")[0] != last_cat), 0); r = stock.pop(i); last_cat = r[1].split("_")[0]
             text = METIN.get(r[1]) or q.get(r[1]) or f"{r[0]}\n\n#keşfet #reels"
             print(f"[{MODE}] kanal{c} {r[1]} -> {due:%Y-%m-%d %H:%M}")

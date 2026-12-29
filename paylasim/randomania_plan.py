@@ -1,7 +1,7 @@
 """Randomania (IG/TT/YT): Buffer <-> randomania.csv esitle, bos yerleri sıradaki videolarla doldur.
 - Buffer'da gonderilmis planlilar -> "paylaşıldı <gün ay>"
-- Kanal basina en fazla 10 planli (ucretsiz plan). Instagram ve TikTok ayni gun ayni saatte, gunde 1 video, 20:00-22:00.
-- YouTube HER GUN 21:00: ucretsiz Buffer kanal basina 24 saatte 1 Shorts gonderir; saat bir onceki gunden erkene dusunce video cikmiyordu.
+- Kanal basina en fazla 10 planli (ucretsiz plan). Instagram ve TikTok ayni gun ayni saatte, gunde 1 video, 17:30-20:30 arasi karisik.
+- YouTube HER GUN 20:00: ucretsiz Buffer kanal basina 24 saatte 1 Shorts gonderir; saat bir onceki gunden erkene dusunce video cikmiyordu.
   Sinira takilan video bos gune yeniden planlanir; YouTube'da yer yoksa video paylasim/yt_bekleyen.json'da bekler.
 - Sira: RASTGELE (yeni eklenenler sona birakilmaz); o gun doluysa sonraki bos gune kayar.
 - TEKRAR YOK: buffer_gonderilen.txt'deki ya da durumu "sırada" olmayan hicbir video tekrar planlanmaz.
@@ -41,7 +41,8 @@ now = datetime.now(TR)
 assert parse("2", "Oca", "20:10", datetime(2026, 12, 20, tzinfo=TR)).year == 2027
 rows = list(csv.reader(open(CSV, encoding="utf-8-sig").read().splitlines())); hdr, body = rows[0], rows[1:]
 log = set(open(LOG, encoding="utf-8").read().split()) if os.path.exists(LOG) else set()
-SAAT = json.load(open("paylasim/saatler_randomania.json")) if os.path.exists("paylasim/saatler_randomania.json") else {}
+def aksam(g): return g.replace(hour=17, minute=30, second=0, microsecond=0) + timedelta(minutes=random.randint(0, 175))  # 17:30-20:25 karisik (kullanici, 29.12.2026: 20:30'u gecmesin)
+def uygun(d): return "17:30" <= f"{d:%H:%M}" <= "20:30"
 METIN = json.load(open("paylasim/insta_metin.json", encoding="utf-8"))
 ab = {r[0]: (r[2], r[3]) for r in csv.reader(open("paylasim/ab_secenekleri.csv", encoding="utf-8-sig")) if len(r) >= 4}
 
@@ -55,6 +56,25 @@ for r in body:
         r[3] = f"paylaşıldı {m[1]} {m[2]}"; sent_n += 1
     if not r[3].startswith("sırada"): log.add(r[1])  # planli/paylasilmis her video kalici kayda
 
+def istek(ad, tip, girdi):
+    if MODE != "live": return True
+    r = gql("mutation($i:%s!){%s(input:$i){__typename ... on MutationError{message}}}" % (tip, ad), {"i": girdi})[ad]
+    if r["__typename"] != "PostActionSuccess": print("UYARI Buffer reddetti:", ad, r)
+    return r["__typename"] == "PostActionSuccess"
+def fmt(d): return f"{d.day} {AY[d.month-1]} {d:%H:%M} planlı"
+yeni_saat = {}  # araligin disindaki planlilar: Instagram ve TikTok birlikte ayni yeni saate
+for ch in (IG, TT):
+    for p in P[ch]:
+        if p["status"] != "scheduled" or not p["dueAt"] or uygun(e := tr(p["dueAt"])): continue
+        y = yeni_saat.setdefault(e, aksam(e))
+        if y < now + timedelta(minutes=15): continue
+        print(f"[{MODE}] saat {'IG' if ch == IG else 'TT'} {e:%Y-%m-%d %H:%M} -> {y:%H:%M}")
+        if istek("editPost", "EditPostInput", {"id": p["id"], "mode": "customScheduled", "dueAt": y.isoformat()}):
+            p["dueAt"] = y.isoformat()
+            if ch == IG:
+                for r in body:
+                    if r[3] == fmt(e): r[3] = fmt(y)
+
 sched = [tr(p["dueAt"]) for ch in (IG, TT) for p in P[ch] if p["status"] == "scheduled" and p["dueAt"]]
 need = 10 - max(sum(p["status"] == "scheduled" for p in P[ch]) for ch in (IG, TT))
 
@@ -63,25 +83,21 @@ yt_bekleyen = json.load(open(YTB, encoding="utf-8")) if os.path.exists(YTB) else
 yt_bekleyen = list({x["f"]: x for x in reversed(yt_bekleyen)}.values())[::-1]  # ayni video bir kez
 yt_var = {((p.get("assets") or [{}])[0].get("source") or "").rsplit("/", 1)[-1].split("?")[0] for p in P[YT]}  # YouTube'da planli, cikmis ya da yeniden planlanacak
 yt_bekleyen = [x for x in yt_bekleyen if x["f"] not in yt_var]
-def saat21(d): return d.astimezone(TR).replace(hour=21, minute=0, second=0, microsecond=0)
-def istek(ad, tip, girdi):
-    if MODE != "live": return True
-    r = gql("mutation($i:%s!){%s(input:$i){__typename ... on MutationError{message}}}" % (tip, ad), {"i": girdi})[ad]
-    if r["__typename"] != "PostActionSuccess": print("UYARI Buffer reddetti:", ad, r)
-    return r["__typename"] == "PostActionSuccess"
+def ytsaat(d): return d.astimezone(TR).replace(hour=20, minute=0, second=0, microsecond=0)
 yt_dolu = set()
-for p in P[YT]:  # planli YouTube gonderilerini 21:00'e ceker
-    if p["status"] != "scheduled" or not p["dueAt"]: continue
-    d, y = tr(p["dueAt"]), saat21(tr(p["dueAt"])); yt_dolu.add(d.date())
-    if d != y and y > now + timedelta(minutes=10):
-        print(f"[{MODE}] YouTube saat {d:%Y-%m-%d %H:%M} -> 21:00")
-        istek("editPost", "EditPostInput", {"id": p["id"], "mode": "customScheduled", "dueAt": y.isoformat()})
 yt_yer = 10 - sum(p["status"] == "scheduled" for p in P[YT])
 yt_son = max((tr(p["dueAt"]) for p in P[YT] if p["status"] == "sent" and p["dueAt"]), default=now - timedelta(days=9))
-def yt_gun():  # son cikandan 24 saat sonraki ilk bos gun, 21:00 (ayni saatte birkac dakika gecikme sorun degil)
-    y = saat21(now)
+def yt_gun():  # son cikandan 24 saat sonraki ilk bos gun, 20:00 (ayni saatte birkac dakika gecikme sorun degil)
+    y = ytsaat(now)
     while y.date() in yt_dolu or y <= now + timedelta(minutes=30) or y < yt_son + timedelta(hours=23, minutes=45): y += timedelta(days=1)
     return y
+yt_dolu = {tr(p["dueAt"]).date() for p in P[YT] if p["status"] == "scheduled" and p["dueAt"]}
+for p in sorted((p for p in P[YT] if p["status"] == "scheduled" and p["dueAt"]), key=lambda p: p["dueAt"]):  # planli YouTube gonderilerini 20:00'ye ceker
+    d = tr(p["dueAt"]); y = ytsaat(d)
+    if d == y or d < now + timedelta(minutes=10): continue
+    if y < yt_son + timedelta(hours=23, minutes=45) or y < now + timedelta(minutes=15): y = yt_gun()  # son cikana 24 saatten yakin: Buffer reddeder, ilk bos gune gider
+    print(f"[{MODE}] YouTube saat {d:%Y-%m-%d %H:%M} -> {y:%Y-%m-%d %H:%M}")
+    if istek("editPost", "EditPostInput", {"id": p["id"], "mode": "customScheduled", "dueAt": y.isoformat()}): p["dueAt"] = y.isoformat(); yt_dolu.add(y.date())
 def yt_ekle(f, text, title):
     y = yt_gun(); print(f"[{MODE}] YouTube {f} -> {y:%Y-%m-%d %H:%M}")
     ok = istek("createPost", "CreatePostInput", {"channelId": YT, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": y.isoformat(), "text": text,
@@ -118,16 +134,13 @@ def esitle():  # planli gonderilerin eski aciklamasini insta_metin.json'dakiyle 
             text = caption(satir[f])[0]
             if (p.get("text") or "").strip() == text: continue
             print(f"[{MODE}] metin { {IG: 'IG', TT: 'TT', YT: 'YT'}[ch] } {tr(p['dueAt']):%d.%m} {f}")
-            istek("editPost", "EditPostInput", {"id": p["id"], "mode": "customScheduled", "dueAt": (saat21(tr(p["dueAt"])) if ch == YT else tr(p["dueAt"])).isoformat(), "text": text})
+            istek("editPost", "EditPostInput", {"id": p["id"], "mode": "customScheduled", "dueAt": (ytsaat(tr(p["dueAt"])) if ch == YT else tr(p["dueAt"])).isoformat(), "text": text})
 esitle()
 
 new = 0
 for r in stock:
     if need <= 0: break
-    due = now.replace(hour=20, minute=0, second=0, microsecond=0)  # en yakin bos gunden basla; eski 'sırada · tarih' yok sayilir
-    if SAAT.get("hazir") and random.random() < 0.8:  # %80 en iyi dilim, %20 deneme
-        h, m = map(int, random.choice(SAAT["en_iyi"]).split(":")); due = due.replace(hour=h, minute=m + random.choice(range(0, 30, 5)))
-    elif not 20 <= due.hour < 22: due = due.replace(hour=20 + random.randint(0, 1), minute=random.choice(range(0, 60, 5)))
+    due = aksam(now)  # en yakin bos gunden basla; eski 'sırada · tarih' yok sayilir
     while due.date() in busy or due <= now + timedelta(minutes=30): due += timedelta(days=1)
     text, title = caption(r)
     print(f"[{MODE}] {r[1]} -> {due:%Y-%m-%d %H:%M}")

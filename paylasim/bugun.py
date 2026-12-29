@@ -1,4 +1,4 @@
-"""Bir videoyu verilen günde (tarih: bugün ya da sonrası; dosya liste ise SIRA ile seçilir) Randomania'da (IG+TT aynı saat, YT 21:00) yayınlatır; bugün planlı olanları kuyruğun başına atar.
+"""Bir videoyu verilen günde (tarih: bugün ya da sonrası; dosya liste ise SIRA ile seçilir) Randomania'da (IG+TT aynı saat, YT 20:00) yayınlatır; bugün planlı olanları kuyruğun başına atar.
 Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. mod=dry yalnız yazar, mod=live uygular,
 mod=duzelt bugün planlı AYNI videonun dosyasını, metnini, kapağını (kapak_ms) ve YouTube başlığını yeniler (saat değişmez; saat_degis: true ise IG/TT 'saat'e alınır, randomania.csv elle güncellenir).
 Buffer'da kanal başına 10 plan sınırı var: bu yüzden önce bugünküler silinir, sonra yeni video eklenir. Silinenler
@@ -23,7 +23,7 @@ def planli(ch):
 rows = list(csv.reader(open(CSV, encoding="utf-8-sig").read().splitlines())); hdr, body = rows[0], rows[1:]; by = {r[1]: r for r in body}
 log = set(open(LOG, encoding="utf-8").read().split()); bekle = json.load(open(YTB, encoding="utf-8")) if os.path.exists(YTB) else []
 ab = {r[0] for r in csv.reader(open("paylasim/ab_secenekleri.csv", encoding="utf-8-sig"))}
-h, m = map(int, G["saat"].split(":")); D = {"IG": GUN.replace(hour=h, minute=m)}; D["TT"] = D["IG"]; D["YT"] = GUN.replace(hour=21)
+h, m = map(int, G["saat"].split(":")); D = {"IG": GUN.replace(hour=h, minute=m)}; D["TT"] = D["IG"]; D["YT"] = GUN.replace(hour=20)
 P = {k: planli(c) for k, c in KAN.items()}
 META = {"IG": {"instagram": {"type": "reel", "shouldShareToFeed": True, "isAiGenerated": True}}, "TT": {"tiktok": {"isAiGenerated": True}},
         "YT": {"youtube": {"type": "short", "title": G["yt_baslik"], "categoryId": "24", "isAiGenerated": True}}}
