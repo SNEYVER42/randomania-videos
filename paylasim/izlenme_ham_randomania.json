@@ -1250,7 +1250,7 @@
 "u": "2026-12-25T12:13:15.114Z"
 }
 ],
-"plan_zaman": "2026-12-29T20:25+03:00",
+"plan_zaman": "2026-12-29T21:18+03:00",
 "plan": [
 {
 "d": "sent",
@@ -1259,6 +1259,15 @@
 "k": "6b11120a8541f09ecb2b7ed0",
 "m": "Çöpü atıp hemen dönecektin, kapı arkandan kapandı. Sizde yedek anahtar kimde?\n\nB",
 "f": "6b2e5ddb6a8dfd2bf7c29fa2_video.mp4",
+"t": "2026-12-29T20:00+03:00"
+},
+{
+"d": "sent",
+"s": "instagram",
+"h": "randomaniatr",
+"k": "6b1082e68541f09ecb22fd00",
+"m": "Çöpü atıp hemen dönecektin, kapı arkandan kapandı. Sizde yedek anahtar kimde?\n\nB",
+"f": "zincir_kapi.mp4",
 "t": "2026-12-29T20:00+03:00"
 },
 {

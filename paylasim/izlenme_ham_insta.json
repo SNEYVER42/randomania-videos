@@ -1334,7 +1334,7 @@
 "u": "2026-12-23T08:27:54.505Z"
 }
 ],
-"plan_zaman": "2026-12-29T20:25+03:00",
+"plan_zaman": "2026-12-29T21:18+03:00",
 "plan": [
 {
 "d": "sent",
@@ -1353,6 +1353,15 @@
 "m": "Kanepe beşinci kata çıkacak, merdiven dar, herkes bir şey söylüyor.\n\nBunun matem",
 "f": "zincir_kanepe.mp4",
 "t": "2026-12-29T19:54+03:00"
+},
+{
+"d": "sent",
+"s": "instagram",
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Bazı denizler gece dalga vurdukça mavi parlıyor. Işığı yapan, gözle göremediğin ",
+"f": "s27_neon_deniz.mp4",
+"t": "2026-12-29T20:24+03:00"
 },
 {
 "d": "scheduled",
