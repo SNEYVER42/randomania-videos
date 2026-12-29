@@ -1,0 +1,18 @@
+name: veda
+on:
+  push:
+    paths: ['veda/kurgu.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: veda}
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg fonts-dejavu-core
+      - run: cd veda && python3 kurgu.py ya_tutarsa_veda.mp4
+      - run: |
+          git config user.name bot; git config user.email bot@x
+          git add veda/ya_tutarsa_veda.mp4 && git commit -m "veda render" && git pull --rebase -q && git push
