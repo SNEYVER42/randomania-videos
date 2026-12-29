@@ -1310,16 +1310,16 @@
 "u": "2026-12-23T08:27:45.984Z"
 }
 ],
-"plan_zaman": "2026-12-29T10:24+03:00",
+"plan_zaman": "2026-12-29T13:29+03:00",
 "plan": [
 {
 "d": "scheduled",
 "s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Bazı denizler gece dalga vurdukça mavi parlıyor. Işığı yapan, gözle göremediğin ",
-"f": "s27_neon_deniz.mp4",
-"t": "2026-12-29T20:24+03:00"
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Pikniğe önce bir karınca geldi, sonra bütün sülalesi.\n\nBazı karıncalar birbirine",
+"f": "zincir_karinca.mp4",
+"t": "2026-12-29T17:36+03:00"
 },
 {
 "d": "scheduled",
@@ -1328,16 +1328,16 @@
 "k": "6b16533b5ead0a865d4064c9",
 "m": "Kanepe beşinci kata çıkacak, merdiven dar, herkes bir şey söylüyor.\n\nBunun matem",
 "f": "zincir_kanepe.mp4",
-"t": "2026-12-29T20:31+03:00"
+"t": "2026-12-29T19:54+03:00"
 },
 {
 "d": "scheduled",
 "s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Pikniğe önce bir karınca geldi, sonra bütün sülalesi.\n\nBazı karıncalar birbirine",
-"f": "zincir_karinca.mp4",
-"t": "2026-12-29T21:17+03:00"
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Bazı denizler gece dalga vurdukça mavi parlıyor. Işığı yapan, gözle göremediğin ",
+"f": "s27_neon_deniz.mp4",
+"t": "2026-12-29T20:24+03:00"
 },
 {
 "d": "scheduled",
@@ -1351,6 +1351,15 @@
 {
 "d": "scheduled",
 "s": "instagram",
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "İki bin kişi rüyasında aynı adamı gördüğünü söyledi. Bu yüz sana tanıdık geliyor",
+"f": "v9_gizem_ruya.mp4",
+"t": "2026-12-30T19:22+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
 "h": "sneyver401",
 "k": "6b1653855ead0a865d40671a",
 "m": "Gece üçte fırın yanıyor, çöp kamyonu geziyor, bir eczane nöbette. Gece çalışanla",
@@ -1360,11 +1369,11 @@
 {
 "d": "scheduled",
 "s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "İki bin kişi rüyasında aynı adamı gördüğünü söyledi. Bu yüz sana tanıdık geliyor",
-"f": "v9_gizem_ruya.mp4",
-"t": "2026-12-30T21:46+03:00"
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Can son vapuru kaçırdı. Sisin içinden çıkan kayıkçı para istemedi, bir anısını i",
+"f": "rnd10_kayikci.mp4",
+"t": "2026-12-31T19:02+03:00"
 },
 {
 "d": "scheduled",
@@ -1387,11 +1396,11 @@
 {
 "d": "scheduled",
 "s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Can son vapuru kaçırdı. Sisin içinden çıkan kayıkçı para istemedi, bir anısını i",
-"f": "rnd10_kayikci.mp4",
-"t": "2026-12-31T20:57+03:00"
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "Pazartesiden sonra çarşamba geldi. Salıyı bir tek sen hatırlıyorsun.\n\n#zaman #gi",
+"f": "v12_takvim.mp4",
+"t": "2027-01-01T18:20+03:00"
 },
 {
 "d": "scheduled",
@@ -1405,20 +1414,20 @@
 {
 "d": "scheduled",
 "s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "Pazartesiden sonra çarşamba geldi. Salıyı bir tek sen hatırlıyorsun.\n\n#zaman #gi",
-"f": "v12_takvim.mp4",
-"t": "2027-01-01T20:40+03:00"
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Mars'taki koloni boşaltılıyor, Dünya'ya dönen son mekikte tek koltuk kaldı.\n\nA: ",
+"f": "rnd11_mars.mp4",
+"t": "2027-01-01T20:23+03:00"
 },
 {
 "d": "scheduled",
 "s": "instagram",
 "h": "sneyver201",
 "k": "6b1652f05ead0a865d4062ac",
-"m": "Mars'taki koloni boşaltılıyor, Dünya'ya dönen son mekikte tek koltuk kaldı.\n\nA: ",
-"f": "rnd11_mars.mp4",
-"t": "2027-01-01T21:19+03:00"
+"m": "Sultanahmet'in altı minaresi için \"padişah altın dedi, mimar altı anladı\" derler",
+"f": "v11_sultanahmet.mp4",
+"t": "2027-01-02T18:18+03:00"
 },
 {
 "d": "scheduled",
@@ -1437,15 +1446,6 @@
 "m": "Telefonun gece uyurken üç saat ses kaydetmiş. Kayıtta yatağının başında biri nef",
 "f": "rnd9_seskaydi.mp4",
 "t": "2027-01-02T19:40+03:00"
-},
-{
-"d": "scheduled",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Sultanahmet'in altı minaresi için \"padişah altın dedi, mimar altı anladı\" derler",
-"f": "v11_sultanahmet.mp4",
-"t": "2027-01-02T21:54+03:00"
 },
 {
 "d": "scheduled",
