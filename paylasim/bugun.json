@@ -1,5 +1,5 @@
 {
- "mod": "live",
+ "mod": "dry",
  "tarih": "2026-12-30",
  "dosya": "ip_film.mp4",
  "baslik": "İp Koptu",
@@ -9,6 +9,5 @@
  "yt_baslik": "Asansörün ipi koparsa ne olur? #shorts",
  "kanal": [
   "IG"
- ],
- "simdi": true
+ ]
 }
