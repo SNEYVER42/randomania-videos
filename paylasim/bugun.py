@@ -48,7 +48,7 @@ if G["mod"] == "duzelt":
 for k in KAN: print("OKUMA", k, [(p["f"], p["t"].strftime("%H:%M"), p["text"][:90]) for p in P[k] if p["t"].date() == GUN.date()])
 for k in KAN:
     print(k, "planlı", len(P[k]), "| bugün:", [(p["f"], p["t"].strftime("%H:%M")) for p in P[k] if p["t"].date() == GUN.date()])
-    if any(p["f"] == G["dosya"] for p in P[k]): sys.exit(k + ": video zaten planlı, bir şey yapılmadı")
+    if any(p["f"] == G["dosya"] and not (G.get("simdi") and p["t"].date() == GUN.date()) for p in P[k]): sys.exit(k + ": video zaten planlı, bir şey yapılmadı")
     if D[k] < now + timedelta(minutes=5): sys.exit(k + ": saat geçmiş")
     for p in P[k]:  # silmeden önce: geri koyabilecek miyiz?
         if p["t"].date() == GUN.date() and p["f"] not in by: sys.exit(f"{k}: {p['f']} randomania.csv'de yok, silinmedi")
