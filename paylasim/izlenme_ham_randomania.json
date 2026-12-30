@@ -1298,35 +1298,8 @@
 "u": "2026-12-26T00:40:41.307Z"
 }
 ],
-"plan_zaman": "2026-12-30T22:25+03:00",
+"plan_zaman": "2026-12-31T01:43+03:00",
 "plan": [
-{
-"d": "sent",
-"s": "instagram",
-"h": "randomaniatr",
-"k": "6b1082e68541f09ecb22fd00",
-"m": "Asansörün bütün ipleri kopsa bile kabin çoğu zaman yere çakılmaz. Hız sınırını a",
-"f": "ip_film.mp4",
-"t": "2026-12-30T12:20+03:00"
-},
-{
-"d": "sent",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Asansörün bütün ipleri kopsa bile kabin çoğu zaman yere çakılmaz. Hız sınırını a",
-"f": "5v78bQ5CLSk",
-"t": "2026-12-30T17:30+03:00"
-},
-{
-"d": "sent",
-"s": "tiktok",
-"h": "randomaniatr",
-"k": "6b11120a8541f09ecb2b7ed0",
-"m": "Asansörün bütün ipleri kopsa bile kabin çoğu zaman yere çakılmaz. Hız sınırını a",
-"f": "6b2f0d091190b2fe84cf7ce2_video.mp4",
-"t": "2026-12-30T18:20+03:00"
-},
 {
 "d": "scheduled",
 "s": "tiktok",

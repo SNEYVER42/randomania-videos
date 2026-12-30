@@ -1382,44 +1382,8 @@
 "u": "2026-12-23T08:28:02.451Z"
 }
 ],
-"plan_zaman": "2026-12-30T22:25+03:00",
+"plan_zaman": "2026-12-31T01:43+03:00",
 "plan": [
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Bir pasta üç kesikte sekiz eşit parçaya bölünür. Üçüncü kesik yandan atılıyor. T",
-"f": "6b34c8ee2a84d7a2711ea5f9",
-"t": "2026-12-30T12:10+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "Mürekkebi dolu kalem yazmıyorsa ucundaki bilye kurumuş mürekkepten yapışmıştır. ",
-"f": "kalem_film.mp4",
-"t": "2026-12-30T18:47+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Rögar kapakları çoğunlukla yuvarlak, çünkü yuvarlak kapağı nasıl çevirirsen çevi",
-"f": "kapak_film.mp4",
-"t": "2026-12-30T19:36+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Emniyet kemerini ani frende kilitleyen parça, makaranın içindeki küçük bir bilye",
-"f": "kemer_film.mp4",
-"t": "2026-12-30T20:12+03:00"
-},
 {
 "d": "scheduled",
 "s": "instagram",
