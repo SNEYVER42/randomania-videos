@@ -1,18 +1,21 @@
 {
- "mod": "durdur",
- "tarih": "2026-12-25",
+ "mod": "dry",
+ "tarih": "2026-12-30",
  "is": [
   {
    "kanal": "merak",
-   "dosya": "fon_kupur.mp4"
+   "dosya": "kemer_film.mp4",
+   "saat": "20:12"
   },
   {
    "kanal": "bunu",
-   "dosya": "fon_tir.mp4"
+   "dosya": "kalem_film.mp4",
+   "saat": "18:47"
   },
   {
    "kanal": "gizli",
-   "dosya": "fon_masa.mp4"
+   "dosya": "kapak_film.mp4",
+   "saat": "19:36"
   }
  ]
 }
