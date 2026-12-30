@@ -1,5 +1,5 @@
 """Bir videoyu verilen günde (tarih: bugün ya da sonrası; dosya liste ise SIRA ile seçilir) Randomania'da (IG+TT aynı saat, YT 20:00) yayınlatır; bugün planlı olanları kuyruğun başına atar.
-Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. ad: {Buffer'daki adsız dosya: final/ adı}. mod=dry yalnız yazar, mod=live uygular,
+Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. kanal: ["YT"] yalnız o kanal(lar). ad: {Buffer'daki adsız dosya: final/ adı}. mod=dry yalnız yazar, mod=live uygular,
 mod=duzelt bugün planlı AYNI videonun dosyasını, metnini, kapağını (kapak_ms) ve YouTube başlığını yeniler (saat değişmez; saat_degis: true ise IG/TT 'saat'e alınır, randomania.csv elle güncellenir).
 Buffer'da kanal başına 10 plan sınırı var: bu yüzden bugünkü gönderi yerinde yeni videoya çevrilir. Eski video
 'sırada öncelikli' (IG/TT) ve yt_bekleyen.json'un başı (YT) olur; randomania_plan.py 23:50'de ilk boş güne koyar."""
@@ -10,7 +10,7 @@ TR = timezone(timedelta(hours=3)); now = datetime.now(TR); AY = ["Oca","Şub","M
 GUN = datetime.strptime(G["tarih"], "%Y-%m-%d").replace(tzinfo=TR)
 if GUN.date() < now.date(): sys.exit("tarih geçmiş, bir şey yapılmadı")
 print("==", G["tarih"], G["dosya"])
-ORG = "6b1081fa5f2dd000780bab7c"; KAN = {"IG": "6b1082e68541f09ecb22fd00", "TT": "6b11120a8541f09ecb2b7ed0", "YT": "6b11125b8541f09ecb2b80d3"}
+ORG = "6b1081fa5f2dd000780bab7c"; KAN = {"IG": "6b1082e68541f09ecb22fd00", "TT": "6b11120a8541f09ecb2b7ed0", "YT": "6b11125b8541f09ecb2b80d3"}; KAN = {k: c for k, c in KAN.items() if k in G.get("kanal", KAN)}
 RAW = "https://raw.githubusercontent.com/SNEYVER42/randomania-videos/main/final/"; CSV, LOG, YTB = "paylasim/randomania.csv", "paylasim/buffer_gonderilen.txt", "paylasim/yt_bekleyen.json"
 def gql(q, v):
     r = urllib.request.Request("https://api.buffer.com", json.dumps({"query": q, "variables": v}).encode(), {"Authorization": "Bearer " + os.environ["BUFFER_TOKEN_RANDOMANIA"], "Content-Type": "application/json"})
@@ -61,10 +61,12 @@ for k, c in KAN.items():
     print(f"[{G['mod']}] {k} {G['dosya']} -> {D[k]:%Y-%m-%d %H:%M}")
     if LIVE:  # o günün gönderisi yerinde değişir; Buffer reddederse eski video planında kalır
         i = {"mode": "customScheduled", "dueAt": D[k].isoformat(), "text": G["metin"], "assets": medya(k), "metadata": META[k]}
+        if L and L[0]["t"] == D[k]: del i["mode"], i["dueAt"]  # saat aynıysa yeniden planlama: YouTube günlük sınırı buna takılıyor
         if L: s = gql('mutation($i:EditPostInput!){editPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"id": L[0]["id"], **i}})["editPost"]
         else: s = gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"channelId": c, "schedulingType": "automatic", **i}})["createPost"]
         print("  ", s)
         if s["__typename"] != "PostActionSuccess": hata += 1; continue
+    if k == "YT": bekle = [x for x in bekle if x["f"] != G["dosya"]]
     for n, p in enumerate(L):
         print(f"[{G['mod']}] {k} arkaya: {p['f']}")
         if LIVE and n: gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}})
