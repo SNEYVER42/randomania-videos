@@ -1,7 +1,7 @@
 """Bir videoyu verilen günde (tarih: bugün ya da sonrası; dosya liste ise SIRA ile seçilir) Randomania'da (IG+TT aynı saat, YT 20:00) yayınlatır; bugün planlı olanları kuyruğun başına atar.
-Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. mod=dry yalnız yazar, mod=live uygular,
+Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. ad: {Buffer'daki adsız dosya: final/ adı}. mod=dry yalnız yazar, mod=live uygular,
 mod=duzelt bugün planlı AYNI videonun dosyasını, metnini, kapağını (kapak_ms) ve YouTube başlığını yeniler (saat değişmez; saat_degis: true ise IG/TT 'saat'e alınır, randomania.csv elle güncellenir).
-Buffer'da kanal başına 10 plan sınırı var: bu yüzden önce bugünküler silinir, sonra yeni video eklenir. Silinenler
+Buffer'da kanal başına 10 plan sınırı var: bu yüzden bugünkü gönderi yerinde yeni videoya çevrilir. Eski video
 'sırada öncelikli' (IG/TT) ve yt_bekleyen.json'un başı (YT) olur; randomania_plan.py 23:50'de ilk boş güne koyar."""
 import csv, io, json, os, sys, urllib.request
 from datetime import datetime, timedelta, timezone
@@ -19,7 +19,7 @@ def gql(q, v):
     return d["data"]
 def planli(ch):
     d = gql('query($o:OrganizationId!,$c:[ChannelId!]){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled]},sort:[{field:dueAt,direction:asc}]},first:100){edges{node{id dueAt text assets{source}}}}}', {"o": ORG, "c": [ch]})
-    return [{**e["node"], "t": datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")).astimezone(TR), "f": ((e["node"]["assets"] or [{}])[0].get("source") or "").rsplit("/", 1)[-1]} for e in d["posts"]["edges"]]
+    return [{**e["node"], "t": datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")).astimezone(TR), "f": G.get("ad", {}).get(f := ((e["node"]["assets"] or [{}])[0].get("source") or "").rsplit("/", 1)[-1], f)} for e in d["posts"]["edges"]]
 rows = list(csv.reader(open(CSV, encoding="utf-8-sig").read().splitlines())); hdr, body = rows[0], rows[1:]; by = {r[1]: r for r in body}
 log = set(open(LOG, encoding="utf-8").read().split()); bekle = json.load(open(YTB, encoding="utf-8")) if os.path.exists(YTB) else []
 ab = {r[0] for r in csv.reader(open("paylasim/ab_secenekleri.csv", encoding="utf-8-sig"))}
@@ -57,15 +57,19 @@ def kaydet():
     open(CSV, "w", encoding="utf-8").write(b.getvalue()); open(LOG, "w", encoding="utf-8").write("\n".join(sorted(log)) + "\n"); json.dump(bekle, open(YTB, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 hata = 0
 for k, c in KAN.items():
-    for p in [p for p in P[k] if p["t"].date() == GUN.date()]:
+    L = [p for p in P[k] if p["t"].date() == GUN.date()]
+    print(f"[{G['mod']}] {k} {G['dosya']} -> {D[k]:%Y-%m-%d %H:%M}")
+    if LIVE:  # o günün gönderisi yerinde değişir; Buffer reddederse eski video planında kalır
+        i = {"mode": "customScheduled", "dueAt": D[k].isoformat(), "text": G["metin"], "assets": medya(k), "metadata": META[k]}
+        if L: s = gql('mutation($i:EditPostInput!){editPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"id": L[0]["id"], **i}})["editPost"]
+        else: s = gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"channelId": c, "schedulingType": "automatic", **i}})["createPost"]
+        print("  ", s)
+        if s["__typename"] != "PostActionSuccess": hata += 1; continue
+    for n, p in enumerate(L):
         print(f"[{G['mod']}] {k} arkaya: {p['f']}")
-        if LIVE: gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}})
+        if LIVE and n: gql('mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}', {"i": {"id": p["id"]}})
         if k == "YT": bekle = [x for x in bekle if x["f"] != p["f"]]; bekle.insert(0, {"f": p["f"], "text": p["text"], "title": by[p["f"]][2] + (": A mı B mi? #shorts" if p["f"] in ab else " #shorts")})
         elif p["f"] in by: by[p["f"]][3] = "sırada öncelikli"; log.discard(p["f"])
-    print(f"[{G['mod']}] {k} {G['dosya']} -> {D[k]:%Y-%m-%d %H:%M}")
-    if LIVE:
-        s = gql('mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on MutationError{message}}}', {"i": {"channelId": c, "schedulingType": "automatic", "mode": "customScheduled", "dueAt": D[k].isoformat(), "text": G["metin"], "assets": medya(k), "metadata": META[k]}})["createPost"]
-        print("  ", s); hata += s["__typename"] != "PostActionSuccess"
 if G["dosya"] not in by: body.append([G["dosya"][:-4], G["dosya"], G["baslik"], ""])
 [r for r in body if r[1] == G["dosya"]][0][3] = f"{D['IG'].day} {AY[D['IG'].month-1]} {D['IG']:%H:%M} planlı"; log.add(G["dosya"])
 if LIVE:
