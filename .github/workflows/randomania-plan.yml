@@ -30,5 +30,5 @@ jobs:
           git add paylasim/randomania.csv; git add paylasim/buffer_gonderilen.txt paylasim/yt_bekleyen.json 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "randomania: gunluk Buffer plani"; git pull --rebase -q; git push
-          gh workflow run panel.yml
+          gh workflow run panel.yml; gh workflow run izlenme-topla.yml
         env: {GH_TOKEN: '${{ github.token }}'}

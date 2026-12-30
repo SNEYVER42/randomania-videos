@@ -2,7 +2,7 @@ name: izlenme-topla
 # Buffer planını ve (her gün 07:00 ve 20:00'de) izlenmeleri okur; https://sneyver42.github.io/sosyalmedya/izlenme.html okur. Elle paylaşılmış video hâlâ planlıysa o planı Buffer sırasından düşürür (sosyalmedya topla.py).
 on:
   schedule:
-    - cron: '20 */3 * * *'   # Buffer planını yeniler
+    - cron: '20 * * * *'   # Buffer planını yeniler (GitHub bazılarını atlıyor, 30 Aralık'ta 10 saat boşluk oldu)
     - cron: '40 21 * * *'  # 07:00 ölçümü
     - cron: '10 23 * * *'
     - cron: '40 10 * * *'  # 20:00 ölçümü

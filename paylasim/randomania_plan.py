@@ -56,6 +56,12 @@ for r in body:
         r[3] = f"paylaşıldı {m[1]} {m[2]}"; sent_n += 1
     if not r[3].startswith("sırada"): log.add(r[1])  # planli/paylasilmis her video kalici kayda
 
+oz = lambda s: re.sub(r"[\W_]", "", (s or "")[:80].lower())
+cikan = {oz(p["text"]): tr(p["dueAt"]) for ch in (IG, TT) for p in P[ch] if p["status"] == "sent" and p["dueAt"] and len(oz(p["text"])) > 15}
+for r in body:  # elle paylasilan video (Buffer'da dosyasi yok, metni ayni) ikinci kez planlanmaz
+    if r[3].startswith("sırada") and (t := cikan.get(oz(METIN.get(r[1])))):
+        print(f"[{MODE}] elle paylaşılmış {r[1]} {t:%d.%m}"); r[3] = f"paylaşıldı {t.day} {AY[t.month-1]}"; log.add(r[1]); sent_n += 1
+
 def istek(ad, tip, girdi):
     if MODE != "live": return True
     r = gql("mutation($i:%s!){%s(input:$i){__typename ... on MutationError{message}}}" % (tip, ad), {"i": girdi})[ad]

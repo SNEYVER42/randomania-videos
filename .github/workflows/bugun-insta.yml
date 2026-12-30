@@ -1,7 +1,7 @@
 name: bugun-insta
 # paylasim/bugun_insta.json push edilince çalışır (mod: dry | live)
 on: {push: {branches: [main], paths: [paylasim/bugun_insta.json]}}
-permissions: {contents: write}
+permissions: {contents: write, actions: write}
 concurrency: insta-plan
 jobs:
   plan:
@@ -20,3 +20,6 @@ jobs:
           git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
           git add paylasim/plan.csv; git diff --cached --quiet && exit 0
           git commit -qm "3 insta: bugüne video alındı"; git pull --rebase -q; git push -q
+      - if: always()   # Paylaşım Merkezi eski plana bakıp yanlış "çıkmadı" demesin
+        run: gh workflow run izlenme-topla.yml -R "$GITHUB_REPOSITORY"
+        env: {GH_TOKEN: '${{ github.token }}'}

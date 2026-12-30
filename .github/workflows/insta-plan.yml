@@ -7,6 +7,7 @@ on:
       mode: {description: 'probe | dry | live', default: 'dry'}
 permissions:
   contents: write
+  actions: write
 concurrency: insta-plan
 env: {ELLE: dry}   # push edilince kullanilacak mod; son: 24.12-1405
 jobs:
@@ -33,3 +34,6 @@ jobs:
           git config user.name "randomania-bot"; git config user.email "bot@users.noreply.github.com"
           git add paylasim/plan.csv; git diff --cached --quiet || git commit -m "plan.csv: gunluk insta plan"
           git pull --rebase -q; git push
+      - if: always()   # Paylaşım Merkezi eski plana bakıp yanlış "çıkmadı" demesin
+        run: gh workflow run izlenme-topla.yml -R "$GITHUB_REPOSITORY"
+        env: {GH_TOKEN: '${{ github.token }}'}

@@ -16,6 +16,9 @@ def bugun(ch, d0):
     d = gql('query($o:OrganizationId!,$c:[ChannelId!]){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[scheduled]},sort:[{field:dueAt,direction:asc}]},first:100){edges{node{id dueAt text assets{source}}}}}', {"o": ORG, "c": [ch]})
     L = [{**e["node"], "t": datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")).astimezone(TR), "f": ((e["node"]["assets"] or [{}])[0].get("source") or "").rsplit("/", 1)[-1]} for e in d["posts"]["edges"]]
     return [p for p in L if p["t"].date() == d0.date()]
+def cikmis(ch, d0):  # o gün çıkmış gönderi var mı
+    d = gql('query($o:OrganizationId!,$c:[ChannelId!]){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[sent]},sort:[{field:dueAt,direction:desc}]},first:10){edges{node{dueAt}}}}', {"o": ORG, "c": [ch]})
+    return any(e["node"]["dueAt"] and datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")).astimezone(TR).date() == d0.date() for e in d["posts"]["edges"])
 if G["mod"] == "durdur":  # o günün planlı gönderilerini Buffer'dan siler; kullanıcı elle paylaşacak
     for j in G["is"]:
         ch = KAN[j["kanal"]][1]
@@ -31,6 +34,7 @@ for j in G["is"]:  # önce hepsini denetle, sonra dokun
     if len(L) != 1 or L[0]["f"] not in by or j["dosya"] not in by or j["dosya"] not in METIN: sys.exit(f"{j['kanal']}: tek planlı gönderi ya da video kaydı yok, hiçbir şey yapılmadı")
     if L[0]["f"] == j["dosya"] and L[0]["t"].strftime("%H:%M") == j["saat"] and not j.get("yenile"): print("  zaten bu video ve saat"); continue
     if t < now + timedelta(minutes=5): sys.exit("saat geçmiş")
+    if not j.get("fazla") and cikmis(ch, g): sys.exit(f"{j['kanal']}: o gün zaten bir video çıkmış (günde 1). Kullanıcı ikinciyi istediyse işe \"fazla\": true yaz.")
     IS.append((j, c, ch, t, L[0]))
 hata = 0
 for j, c, ch, t, p in IS:

@@ -42,6 +42,8 @@ rows = list(csv.reader(raw.splitlines())); hdr, body = rows[0], rows[1:]
 q = {e["file"].split("/")[-1]: e.get("ig") for e in json.load(open("queue.json"))}
 METIN = json.load(open("paylasim/insta_metin.json", encoding="utf-8"))  # elle yazilan aciklamalar; queue.json'dan once gelir
 now = datetime.now(TR); sent_n = new = 0; hata = []
+oz = lambda s: re.sub(r"[\W_]", "", (s or "")[:80].lower())
+assert oz("Gece üçte, fırın!") == oz("gece  üçte fırın")
 def fmt(dt): return f"{dt.day} {AYLAR[dt.month-1]} {dt:%H:%M} planlı"
 for c, ch in CH.items():
     ps = posts(ch); hata += [p["id"] for p in ps if p["status"] == "error"]
@@ -54,6 +56,13 @@ for c, ch in CH.items():
             mo = AYLAR.index(m[2]) + 1; yr = now.year + (1 if mo < now.month - 6 else 0)
             p = by.get(f"{yr}-{mo:02d}-{int(m[1]):02d} {m[3]}")
             if p and p["status"] == "sent": r[c] = f"paylaşıldı {m[1]} {m[2]}"; sent_n += 1
+    # elle paylasilan (Buffer'da dosyasi yok, metni ayni) video "paylaşıldı" olur; yoksa ikinci kez planlanir
+    cikan = {oz(p["text"]): datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR) for p in ps if p["status"] == "sent" and p["dueAt"] and len(oz(p["text"])) > 15}
+    bekleyen = {(a.get("source") or "").rsplit("/", 1)[-1] for p in ps if p["status"] == "scheduled" for a in (p.get("assets") or [])}
+    for r in body:
+        t = cikan.get(oz(METIN.get(r[1])))
+        if t and (r[c] == "sırada" or r[c].endswith("planlı") and r[1] not in bekleyen):
+            print(f"[{MODE}] kanal{c} elle paylaşılmış {r[1]} {t:%d.%m}"); r[c] = f"paylaşıldı {t.day} {AYLAR[t.month-1]}"; sent_n += 1
     # bugun paylasilmis video da gunun 1 hakkini doldurur (23 Aralik'ta Merak'a bu yuzden 2 video gitti)
     sched, gun = [], {t.date() for p in ps if p["status"] == "sent" and p["dueAt"] and (t := datetime.fromisoformat(p["dueAt"].replace("Z", "+00:00")).astimezone(TR)).date() == now.date()}
     for p in sorted((p for p in ps if p["status"] == "scheduled"), key=lambda p: p["dueAt"]):
