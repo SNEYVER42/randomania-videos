@@ -18,7 +18,7 @@ def bugun(ch, d0):
     return [p for p in L if p["t"].date() == d0.date()]
 def cikmis(ch, d0):  # o gün çıkmış gönderi var mı
     d = gql('query($o:OrganizationId!,$c:[ChannelId!]){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[sent]},sort:[{field:dueAt,direction:desc}]},first:10){edges{node{dueAt}}}}', {"o": ORG, "c": [ch]})
-    return any(e["node"]["dueAt"] and datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")).astimezone(TR).date() == d0.date() for e in d["posts"]["edges"])
+    return any(e["node"]["dueAt"] and (datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")).astimezone(TR) - timedelta(hours=5)).date() == d0.date() for e in d["posts"]["edges"])
 if G["mod"] == "durdur":  # o günün planlı gönderilerini Buffer'dan siler; kullanıcı elle paylaşacak
     for j in G["is"]:
         ch = KAN[j["kanal"]][1]

@@ -9,7 +9,7 @@ permissions:
   contents: write
   actions: write
 concurrency: insta-plan
-env: {ELLE: dry}   # push edilince kullanilacak mod; son: 24.12-1405
+env: {ELLE: dry}   # push edilince kullanilacak mod; son: 31.12-0150
 jobs:
   plan:
     runs-on: ubuntu-latest

@@ -47,7 +47,7 @@ if G["mod"] == "duzelt":
     sys.exit(1 if hata else 0)
 def cikmis(ch):  # o gün çıkmış gönderi var mı (elle paylaşılan da sayılır)
     d = gql('query($o:OrganizationId!,$c:[ChannelId!]){posts(input:{organizationId:$o,filter:{channelIds:$c,status:[sent]},sort:[{field:dueAt,direction:desc}]},first:10){edges{node{dueAt}}}}', {"o": ORG, "c": [ch]})
-    return any(e["node"]["dueAt"] and datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")).astimezone(TR).date() == GUN.date() for e in d["posts"]["edges"])
+    return any(e["node"]["dueAt"] and (datetime.fromisoformat(e["node"]["dueAt"].replace("Z", "+00:00")).astimezone(TR) - timedelta(hours=5)).date() == GUN.date() for e in d["posts"]["edges"])
 if not G.get("fazla") and (L := [k for k, c in KAN.items() if cikmis(c)]): sys.exit(f'{L}: o gün zaten bir video çıkmış (günde 1). Kullanıcı ikinciyi istediyse bugun.json\'a "fazla": true yaz.')
 for k in KAN: print("OKUMA", k, [(p["f"], p["t"].strftime("%H:%M"), p["text"][:90]) for p in P[k] if p["t"].date() == GUN.date()])
 for k in KAN:
