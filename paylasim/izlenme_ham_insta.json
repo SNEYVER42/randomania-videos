@@ -1,5 +1,5 @@
 {
-"zaman": "2026-12-30T20:08+03:00",
+"zaman": "2026-12-31T07:00+03:00",
 "gonderi": [
 {
 "id": "6b16577b85735df213a00d91",
@@ -1380,9 +1380,21 @@
 "v": 0,
 "l": "https://www.instagram.com/reel/DhlGLKBhBUB/",
 "u": "2026-12-23T08:28:02.451Z"
+},
+{
+"id": "6b2b8603b381c8984ad8544f",
+"k": "6b1652f05ead0a865d4062ac",
+"s": "instagram",
+"h": "sneyver201",
+"m": "Emniyet kemerini ani frende kilitleyen parça, makaranın içindeki küçük bir bilye. Araba yavaşlayınca öne kayıyor, tırnağı itiyor, dişli duruyor. Arka koltukta takmayanı tutacak bir şey yok.\n\nGörüntüle",
+"f": "kemer_film.mp4",
+"t": "2026-12-30T20:35+03:00",
+"v": 0,
+"l": "https://www.instagram.com/reel/DhlMJy2BvvI/",
+"u": "2026-12-23T08:27:47.952Z"
 }
 ],
-"plan_zaman": "2026-12-31T06:45+03:00",
+"plan_zaman": "2026-12-31T07:00+03:00",
 "plan": [
 {
 "d": "scheduled",
