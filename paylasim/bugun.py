@@ -1,4 +1,4 @@
-"""Bir videoyu verilen günde (tarih: bugün ya da sonrası; dosya liste ise SIRA ile seçilir) Randomania'da (IG+TT aynı saat, YT 20:00) yayınlatır; bugün planlı olanları kuyruğun başına atar.
+"""Bir videoyu verilen günde (tarih: bugün ya da sonrası; dosya liste ise SIRA ile seçilir) Randomania'da (IG+TT aynı saat; YouTube'u kullanıcı elle paylaşır, yalnız kanal: ["YT"] yazılırsa dokunulur) yayınlatır; bugün planlı olanları kuyruğun başına atar.
 Girdi: paylasim/bugun.json {mod, tarih, dosya, baslik, metin, yt_baslik, saat}. kanal: ["YT"] yalnız o kanal(lar). simdi: true hemen yayınlar. ad: {Buffer'daki adsız dosya: final/ adı}. mod=dry yalnız yazar, mod=live uygular,
 mod=duzelt bugün planlı AYNI videonun dosyasını, metnini, kapağını (kapak_ms) ve YouTube başlığını yeniler (saat değişmez; saat_degis: true ise IG/TT 'saat'e alınır, randomania.csv elle güncellenir).
 Buffer'da kanal başına 10 plan sınırı var: bu yüzden bugünkü gönderi yerinde yeni videoya çevrilir. Eski video
@@ -10,7 +10,7 @@ TR = timezone(timedelta(hours=3)); now = datetime.now(TR); AY = ["Oca","Şub","M
 GUN = datetime.strptime(G["tarih"], "%Y-%m-%d").replace(tzinfo=TR)
 if GUN.date() < now.date(): sys.exit("tarih geçmiş, bir şey yapılmadı")
 print("==", G["tarih"], G["dosya"])
-ORG = "6b1081fa5f2dd000780bab7c"; KAN = {"IG": "6b1082e68541f09ecb22fd00", "TT": "6b11120a8541f09ecb2b7ed0", "YT": "6b11125b8541f09ecb2b80d3"}; KAN = {k: c for k, c in KAN.items() if k in G.get("kanal", KAN)}
+ORG = "6b1081fa5f2dd000780bab7c"; KAN = {"IG": "6b1082e68541f09ecb22fd00", "TT": "6b11120a8541f09ecb2b7ed0", "YT": "6b11125b8541f09ecb2b80d3"}; KAN = {k: c for k, c in KAN.items() if k in G.get("kanal", ("IG", "TT"))}  # YouTube elle paylaşılıyor
 RAW = "https://raw.githubusercontent.com/SNEYVER42/randomania-videos/main/final/"; CSV, LOG, YTB = "paylasim/randomania.csv", "paylasim/buffer_gonderilen.txt", "paylasim/yt_bekleyen.json"
 def gql(q, v):
     r = urllib.request.Request("https://api.buffer.com", json.dumps({"query": q, "variables": v}).encode(), {"Authorization": "Bearer " + os.environ["BUFFER_TOKEN_RANDOMANIA"], "Content-Type": "application/json"})
