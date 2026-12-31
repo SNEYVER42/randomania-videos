@@ -1358,7 +1358,7 @@
 "u": "2026-12-27T00:09:41.805Z"
 }
 ],
-"plan_zaman": "2026-12-31T22:13+03:00",
+"plan_zaman": "2026-12-31T22:14+03:00",
 "plan": [
 {
 "d": "sent",
@@ -1417,15 +1417,6 @@
 },
 {
 "d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Bu köyde konuşan ölüyor. Sen de girerken \"merhaba\" dedin.\n\nA: Koş\nB: Yazarak sor",
-"f": "v14_sessiz_b1.mp4",
-"t": "2027-01-01T20:00+03:00"
-},
-{
-"d": "scheduled",
 "s": "tiktok",
 "h": "randomaniatr",
 "k": "6b11120a8541f09ecb2b7ed0",
@@ -1462,15 +1453,6 @@
 },
 {
 "d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Dedenin dolabından otuz yıllık bir kaset çıktı, üstünde senin adın yazıyor. Teyb",
-"f": "rnd11_kaset.mp4",
-"t": "2027-01-02T20:00+03:00"
-},
-{
-"d": "scheduled",
 "s": "tiktok",
 "h": "randomaniatr",
 "k": "6b11120a8541f09ecb2b7ed0",
@@ -1486,15 +1468,6 @@
 "m": "Yağmurlu bir gece taksine yaşlı bir adam aldın. Camlar buğulu, onun tarafı hariç",
 "f": "rnd9_sonyolcu.mp4",
 "t": "2027-01-03T19:28+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Çöpü atıp hemen dönecektin, kapı arkandan kapandı. Sizde yedek anahtar kimde?\n\nB",
-"f": "zincir_kapi.mp4",
-"t": "2027-01-03T20:00+03:00"
 },
 {
 "d": "scheduled",
@@ -1516,15 +1489,6 @@
 },
 {
 "d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "1815'te Tambora patladı, ses 2.600 kilometre öteden duyuldu. Ertesi yıl birçok y",
-"f": "s14_tambora.mp4",
-"t": "2027-01-14T20:00+03:00"
-},
-{
-"d": "scheduled",
 "s": "tiktok",
 "h": "randomaniatr",
 "k": "6b11120a8541f09ecb2b7ed0",
@@ -1543,15 +1507,6 @@
 },
 {
 "d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Teleferik 100 metre yukarıda, sisin içinde durdu. Kabinde yalnız olduğunu sanıyo",
-"f": "rnd8_teleferik.mp4",
-"t": "2027-01-23T20:00+03:00"
-},
-{
-"d": "scheduled",
 "s": "tiktok",
 "h": "randomaniatr",
 "k": "6b11120a8541f09ecb2b7ed0",
@@ -1567,15 +1522,6 @@
 "m": "Teleferik 100 metre yukarıda, sisin içinde durdu. Kabinde yalnız olduğunu sanıyo",
 "f": "rnd8_teleferik.mp4",
 "t": "2027-01-23T20:20+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Issız koyda dalarken kumların arasında taş bir merdiven buldun. Aşağısı kapkara.",
-"f": "rnd8_merdiven.mp4",
-"t": "2027-01-27T20:00+03:00"
 },
 {
 "d": "scheduled",
@@ -1615,15 +1561,6 @@
 },
 {
 "d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Çeviri uygulamasını boş duvara tuttun, ekranda şu çıktı: \"Seni fark ettiler.\"\n\nA",
-"f": "rnd8_ceviri.mp4",
-"t": "2027-02-03T20:00+03:00"
-},
-{
-"d": "scheduled",
 "s": "tiktok",
 "h": "randomaniatr",
 "k": "6b11120a8541f09ecb2b7ed0",
@@ -1639,15 +1576,6 @@
 "m": "Bit pazarından aldığın makine 10 saniye sonrasını çekiyor. İçinde 4 poz var, ilk",
 "f": "rnd1_aninda_foto.mp4",
 "t": "2027-02-10T18:38+03:00"
-},
-{
-"d": "scheduled",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Bit pazarından aldığın makine 10 saniye sonrasını çekiyor. İçinde 4 poz var, ilk",
-"f": "rnd1_aninda_foto.mp4",
-"t": "2027-02-10T20:00+03:00"
 }
 ],
 "profil": {
