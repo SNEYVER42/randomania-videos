@@ -1382,7 +1382,7 @@
 "u": "2026-12-23T08:28:02.451Z"
 }
 ],
-"plan_zaman": "2026-12-31T01:56+03:00",
+"plan_zaman": "2026-12-31T03:48+03:00",
 "plan": [
 {
 "d": "scheduled",
@@ -1617,6 +1617,42 @@
 "m": "Mimar Sinan Selimiye'yi ileri yaşında bitirdi. Koca kubbe sekiz ayağın üstünde d",
 "f": "v11_selimiye.mp4",
 "t": "2027-01-08T19:11+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Sinan, Süleymaniye için \"kalfalık eserim\" demiş. Peki ustalık eseri hangisi?\n\n#m",
+"f": "v11_suleymaniye.mp4",
+"t": "2027-01-08T19:40+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "Teleferik 100 metre yukarıda, sisin içinde durdu. Kabinde yalnız olduğunu sanıyo",
+"f": "rnd8_teleferik.mp4",
+"t": "2027-01-09T18:43+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Yedi yaşındaki kardeşin mahallenin haritasını çizmiş. Sizin evin altında kırmızı",
+"f": "rnd8_harita.mp4",
+"t": "2027-01-09T19:25+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Tanımadığın bir numara \"Evdesin değil mi?\" yazdı. Cevap vermedin. Bir dakika son",
+"f": "s40_mesaj.mp4",
+"t": "2027-01-09T20:12+03:00"
 }
 ],
 "profil": {
