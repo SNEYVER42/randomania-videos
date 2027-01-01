@@ -1358,7 +1358,7 @@
 "u": "2026-12-27T00:09:41.805Z"
 }
 ],
-"plan_zaman": "2027-01-01T04:05+03:00",
+"plan_zaman": "2027-01-01T04:42+03:00",
 "plan": [
 {
 "d": "error",
@@ -1441,6 +1441,24 @@
 "m": "Ev yarı fiyatına ama bir şartı var: bodrum kapısı açılmayacak. Sen de bir yıllık",
 "f": "rnd11_kiralik.mp4",
 "t": "2027-01-04T20:13+03:00"
+},
+{
+"d": "scheduled",
+"s": "tiktok",
+"h": "randomaniatr",
+"k": "6b11120a8541f09ecb2b7ed0",
+"m": "Salı gecesi uyudun, perşembe uyandın. İş yerinde herkes sana gülümsüyor. Çarşamb",
+"f": "rnd6_carsamba.mp4",
+"t": "2027-01-05T17:57+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "randomaniatr",
+"k": "6b1082e68541f09ecb22fd00",
+"m": "Salı gecesi uyudun, perşembe uyandın. İş yerinde herkes sana gülümsüyor. Çarşamb",
+"f": "rnd6_carsamba.mp4",
+"t": "2027-01-05T17:57+03:00"
 },
 {
 "d": "scheduled",
