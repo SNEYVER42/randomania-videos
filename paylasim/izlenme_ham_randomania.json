@@ -1358,26 +1358,8 @@
 "u": "2026-12-27T00:09:41.805Z"
 }
 ],
-"plan_zaman": "2026-12-31T23:37+03:00",
+"plan_zaman": "2027-01-01T04:05+03:00",
 "plan": [
-{
-"d": "sent",
-"s": "tiktok",
-"h": "randomaniatr",
-"k": "6b11120a8541f09ecb2b7ed0",
-"m": "Dedenin dolabından otuz yıllık bir kaset çıktı, üstünde senin adın yazıyor. Teyb",
-"f": "7725224544692210951",
-"t": "2026-12-31T01:16+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "randomaniatr",
-"k": "6b1082e68541f09ecb22fd00",
-"m": "",
-"f": "AQM3qwbXMRf1XFKNrtDGJf_IzrtWocBMGHGMBASre244CL9-b4DR5-kIoAX1rQOn1EEhBfcLOAydoFEkLLCnIahp_CQDr2MPJor-g_o.mp4",
-"t": "2026-12-31T01:18+03:00"
-},
 {
 "d": "error",
 "s": "youtube",
@@ -1387,33 +1369,6 @@
 "n": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
 "f": "s26_svalbard.mp4",
 "t": "2026-12-31T20:00+03:00"
-},
-{
-"d": "sent",
-"s": "tiktok",
-"h": "randomaniatr",
-"k": "6b11120a8541f09ecb2b7ed0",
-"m": "Otelde 13 numaralı odayı verdiler. Kapı zaten aralık, içeride sarı bir ışık yanı",
-"f": "6b3057463b7750b7ea393a9c_video.mp4",
-"t": "2026-12-31T20:00+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "randomaniatr",
-"k": "6b1082e68541f09ecb22fd00",
-"m": "Otelde 13 numaralı odayı verdiler. Kapı zaten aralık, içeride sarı bir ışık yanı",
-"f": "s30_oda13_ab.mp4",
-"t": "2026-12-31T20:00+03:00"
-},
-{
-"d": "sent",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Dünyanın yedek tohumları Kuzey Kutbu'na yakın bir dağın içinde. Bir ülke tohumun",
-"f": "GKNvmddwpyo",
-"t": "2026-12-31T22:00+03:00"
 },
 {
 "d": "scheduled",

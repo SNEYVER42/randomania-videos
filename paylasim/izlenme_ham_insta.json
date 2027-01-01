@@ -1466,62 +1466,8 @@
 "u": "2026-12-23T08:27:49.361Z"
 }
 ],
-"plan_zaman": "2026-12-31T23:37+03:00",
+"plan_zaman": "2027-01-01T04:05+03:00",
 "plan": [
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Gece üçte fırın yanıyor, çöp kamyonu geziyor, bir eczane nöbette. Gece çalışanla",
-"f": "AQOMGr3Sg4xrr2kmD0dvOk23EJcEOOFckxXXBJas3uC4AjAwrOssUmC30cHwkcPLKEpWWa9Dt12OgpsoGW5y3WLT8E2gG0EDGNVXxVA.mp4",
-"t": "2026-12-31T01:21+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "İki bin kişi rüyasında aynı adamı gördüğünü söyledi. Bu yüz sana tanıdık geliyor",
-"f": "AQOISf4QWh6kniRRQW_jKbkSAOdJLqXU0zDFmT_-hKhFwlRGQpDExmuUiGgSz0KDlHZWVahtAVYD5Z8sqwS8ZiTSYmTxUFno8AFzJzc.mp4",
-"t": "2026-12-31T01:24+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Yerin altında 20 bin kişilik şehir: Derinkuyu. Kapıları içeriden taşla kapanıyor",
-"f": "AQPJvmcFASaaFTUsvcfE_21cfKmiVXGMFHpmb6dWCZMVJI61wIbGQGHuaF8tGvLVxFjHTfd288RWt46cG3dz5iEZHyq7MoFaN37R4iE.mp4",
-"t": "2026-12-31T01:26+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver401",
-"k": "6b1653855ead0a865d40671a",
-"m": "Can son vapuru kaçırdı. Sisin içinden çıkan kayıkçı para istemedi, bir anısını i",
-"f": "rnd10_kayikci.mp4",
-"t": "2026-12-31T19:02+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver301",
-"k": "6b16533b5ead0a865d4064c9",
-"m": "Kedin mırlıyor diye hep keyfi yerinde sanma. Korkunca, canı yanınca da mırlıyorl",
-"f": "s34_kedi.mp4",
-"t": "2026-12-31T19:08+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "sneyver201",
-"k": "6b1652f05ead0a865d4062ac",
-"m": "Güneş şu an yok olsa bunu 8 dakika sonra öğrenirdik. Işığı buraya o kadar sürede",
-"f": "v10_gunes.mp4",
-"t": "2026-12-31T19:34+03:00"
-},
 {
 "d": "scheduled",
 "s": "instagram",
@@ -1764,6 +1710,33 @@
 "m": "Tanımadığın bir numara \"Evdesin değil mi?\" yazdı. Cevap vermedin. Bir dakika son",
 "f": "s40_mesaj.mp4",
 "t": "2027-01-09T20:12+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Hesabına 1 milyon 800 bin lira yattı. Göndereni tanımıyorsun, açıklamada \"Sakla\"",
+"f": "rnd7_havale.mp4",
+"t": "2027-01-10T18:29+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Hiç tanımadığın amcan ölmüş, noterdesin. Yanında oturan kardeşin borç içinde.\n\nA",
+"f": "rnd7_vasiyet.mp4",
+"t": "2027-01-10T19:06+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "Haritadaki o dümdüz sınırlar gerçekten cetvelle çizilmiş.\n\n#ilginçbilgiler #keşf",
+"f": "s18_sinir.mp4",
+"t": "2027-01-10T19:52+03:00"
 }
 ],
 "profil": {
