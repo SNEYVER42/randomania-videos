@@ -8,6 +8,7 @@ rnd2_otopark_kaydi.mp4
 rnd3_kapidaki_paket.mp4
 rnd4_market_fisi.mp4
 rnd5_otel_havuzu.mp4
+rnd6_ayakizleri.mp4
 rnd6_carsamba.mp4
 rnd7_piyango.mp4
 rnd7_yzkardes.mp4
