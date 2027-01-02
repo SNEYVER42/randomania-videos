@@ -1502,7 +1502,7 @@
 "u": "2026-12-23T08:27:50.637Z"
 }
 ],
-"plan_zaman": "2027-01-02T03:50+03:00",
+"plan_zaman": "2027-01-02T04:01+03:00",
 "plan": [
 {
 "d": "scheduled",
@@ -1746,6 +1746,33 @@
 "m": "Haritadaki o dümdüz sınırlar gerçekten cetvelle çizilmiş.\n\n#ilginçbilgiler #keşf",
 "f": "s18_sinir.mp4",
 "t": "2027-01-10T19:52+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver301",
+"k": "6b16533b5ead0a865d4064c9",
+"m": "Salı gecesi uyudun, perşembe uyandın. İş yerinde herkes sana gülümsüyor. Çarşamb",
+"f": "rnd6_carsamba.mp4",
+"t": "2027-01-11T17:42+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver201",
+"k": "6b1652f05ead0a865d4062ac",
+"m": "Mariana Çukuru'nun dibi yaklaşık 11 kilometre. Işık yok, basınç yüzeyin bin katı",
+"f": "s37_okyanus.mp4",
+"t": "2027-01-11T19:21+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "sneyver401",
+"k": "6b1653855ead0a865d40671a",
+"m": "Dünyayı bir uçtan öbürüne delip atlasan merkeze kadar hızlanır, sonra yavaşlayıp",
+"f": "s36_tunel.mp4",
+"t": "2027-01-11T19:31+03:00"
 }
 ],
 "profil": {
