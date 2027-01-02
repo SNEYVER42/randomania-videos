@@ -1430,7 +1430,7 @@
 "u": "2026-12-28T00:20:12.052Z"
 }
 ],
-"plan_zaman": "2027-01-02T04:01+03:00",
+"plan_zaman": "2027-01-02T04:43+03:00",
 "plan": [
 {
 "d": "error",
@@ -1513,6 +1513,24 @@
 "m": "Salı gecesi uyudun, perşembe uyandın. İş yerinde herkes sana gülümsüyor. Çarşamb",
 "f": "rnd6_carsamba.mp4",
 "t": "2027-01-05T17:57+03:00"
+},
+{
+"d": "scheduled",
+"s": "tiktok",
+"h": "randomaniatr",
+"k": "6b11120a8541f09ecb2b7ed0",
+"m": "Gece kar yağmış. Kapından ormana giden ayak izleri var, dönen yok.\n\nA: Feneri al",
+"f": "rnd6_ayakizleri.mp4",
+"t": "2027-01-06T17:36+03:00"
+},
+{
+"d": "scheduled",
+"s": "instagram",
+"h": "randomaniatr",
+"k": "6b1082e68541f09ecb22fd00",
+"m": "Gece kar yağmış. Kapından ormana giden ayak izleri var, dönen yok.\n\nA: Feneri al",
+"f": "rnd6_ayakizleri.mp4",
+"t": "2027-01-06T17:36+03:00"
 },
 {
 "d": "scheduled",
