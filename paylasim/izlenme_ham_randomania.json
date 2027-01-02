@@ -1430,7 +1430,7 @@
 "u": "2026-12-28T00:20:12.052Z"
 }
 ],
-"plan_zaman": "2027-01-01T22:44+03:00",
+"plan_zaman": "2027-01-02T03:50+03:00",
 "plan": [
 {
 "d": "error",
@@ -1441,42 +1441,6 @@
 "n": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
 "f": "s26_svalbard.mp4",
 "t": "2026-12-31T20:00+03:00"
-},
-{
-"d": "sent",
-"s": "tiktok",
-"h": "randomaniatr",
-"k": "6b11120a8541f09ecb2b7ed0",
-"m": "Ölünün ardından ailesi, malı ve ameli gider. Ailesi ve malı geri döner, mezarda ",
-"f": "7725752216933436680",
-"t": "2027-01-01T11:24+03:00"
-},
-{
-"d": "sent",
-"s": "youtube",
-"h": "randomaniatr",
-"k": "6b11125b8541f09ecb2b80d3",
-"m": "Ölen komşunun sana bıraktığı bilete kırk milyon çıktı. \"Bunu sakla, zamanı gelin",
-"f": "8Uu5yPg8i8w",
-"t": "2027-01-01T17:30+03:00"
-},
-{
-"d": "sent",
-"s": "tiktok",
-"h": "randomaniatr",
-"k": "6b11120a8541f09ecb2b7ed0",
-"m": "Ölen komşunun sana bıraktığı bilete kırk milyon çıktı. \"Bunu sakla, zamanı gelin",
-"f": "6b31ab3d7b4f623d92adcc54_video.mp4",
-"t": "2027-01-01T20:20+03:00"
-},
-{
-"d": "sent",
-"s": "instagram",
-"h": "randomaniatr",
-"k": "6b1082e68541f09ecb22fd00",
-"m": "Ölen komşunun sana bıraktığı bilete kırk milyon çıktı. \"Bunu sakla, zamanı gelin",
-"f": "rnd7_piyango.mp4",
-"t": "2027-01-01T20:20+03:00"
 },
 {
 "d": "scheduled",
