@@ -1430,7 +1430,7 @@
 "u": "2027-01-01T21:13:42.545Z"
 }
 ],
-"plan_zaman": "2027-01-02T10:53+03:00",
+"plan_zaman": "2027-01-02T18:31+03:00",
 "plan": [
 {
 "d": "error",
@@ -1443,16 +1443,16 @@
 "t": "2026-12-31T20:00+03:00"
 },
 {
-"d": "scheduled",
+"d": "sent",
 "s": "tiktok",
 "h": "randomaniatr",
 "k": "6b11120a8541f09ecb2b7ed0",
 "m": "Dünyanın yedek tohumları Kuzey Kutbu'na yakın bir dağın içinde. Bir ülke tohumun",
-"f": "s26_svalbard.mp4",
+"f": "6b33260df01cea63a0cd4856_video.mp4",
 "t": "2027-01-02T18:01+03:00"
 },
 {
-"d": "scheduled",
+"d": "sent",
 "s": "instagram",
 "h": "randomaniatr",
 "k": "6b1082e68541f09ecb22fd00",
